@@ -1,10 +1,10 @@
 {
   "meta": {
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "papers_tracked": 15,
-    "technologies_discovered": 6,
+    "technologies_discovered": 7,
     "opportunities_identified": 0,
-    "last_update": "2026-11-28 14:27 UTC",
+    "last_update": "2026-11-29 14:29 UTC",
     "backend": "llm7",
     "model": "Research Curator v1"
   },
@@ -13,17 +13,17 @@
     {
       "id": "new_technologies",
       "title": "New Technologies",
-      "value": "6",
+      "value": "7",
       "label": "discovered this scan",
-      "detail": "Transformer, Multimodal, Multi-Agent, Vision-Language, Attention, Bayesian",
+      "detail": "Multimodal, Vision-Language, Multi-Agent, Attention, Bayesian, Transformer, Reinforcement Learning",
       "color": "accent"
     },
     {
       "id": "emerging_trends",
       "title": "Emerging Trends",
-      "value": "6",
+      "value": "7",
       "label": "active trend clusters",
-      "detail": "Transformer, Multimodal, Multi-Agent, Vision-Language, Attention",
+      "detail": "Multimodal, Vision-Language, Multi-Agent, Attention, Bayesian",
       "color": "green"
     },
     {
@@ -53,51 +53,13 @@
     {
       "id": "most_innovative",
       "title": "Most Innovative",
-      "value": "6",
+      "value": "7",
       "label": "early-stage technologies",
       "detail": "",
       "color": "blue"
     }
   ],
   "papers": [
-    {
-      "id": "2603.21676",
-      "title": "Thinking Deeper, Not Longer: Memory-Efficient Latent Chain-of-Thought with Depth-Recurrent Transformers for Compositional Generalization",
-      "authors": [],
-      "categories": [
-        "cs.AI"
-      ],
-      "published": "2026-11-27",
-      "updated": "2026-11-27",
-      "summary": "arXiv:2603.21676v3 Announce Type: replace-cross Abstract: Standard Transformers have a fixed computational depth, limiting their ability to generalize to tasks that require variable-depth reasoning. The usual remedy, Chain-of-Thought (CoT), spends tokens to reason, inflating the key--value cache, so memory becomes the limiting cost when reasoning is served over large query batches. We study a depth-recurrent Transformer that decouples computational depth from parameter count by iterating a shared-weight block, so that adding reasoning steps leaves peak inference memory unchanged and grows latency only linearly, with no token generation. Three ingredients support the recurrence over 20+ thinking steps: a silent thinking objective that supervises only the final output, LayerScale initialization, and an identity-biased gate that opens a gradient highway across steps. We characterize it on three compositional domains with decreasing structural bias: graph reachability (adjacency masking), nested boolean logic (relative positioning), and unstructured relational text (no structural positional cue). We find a \\emph{computational frontier}: accuracy climbs once the thinking-step count meets the task's complexity, reaching near-perfect performance on the two structured tasks and a lower plateau on unstructured text. How it climbs depends on the structural bias---abruptly from chance on the graph task, gradually on the other two. Depth recurrence extrapolates beyond the training range: it succeeds on the graph task where fixed-depth models barely extrapolate, and on the two sequence tasks comes within two points of fixed-depth Transformers that use $4$--$6.4\\times$ more parameters. On the graph task, whose adjacency mask makes propagation depth verifiable, intermediate per-step supervision---a standard recipe for deep iterative models---consistently \\emph{harms} this extrapolation at widths $d \\geq 256$. We release the code for reproducibility.",
-      "pdf_url": "https://arxiv.org/abs/2603.21676",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.6,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2611.34303",
-      "title": "IRTIQA: Evolving in English, Evaluated in Urdu -- Does Agent Self-Evolution Transfer from English to Urdu and Code-Switched Input?",
-      "authors": [],
-      "categories": [
-        "cs.CL"
-      ],
-      "published": "2026-11-27",
-      "updated": "2026-11-27",
-      "summary": "arXiv:2611.34303v1 Announce Type: new Abstract: As LLM agents increasingly learn from their own experience, the tasks they learn from and are evaluated on are almost always in English. We ask whether self-evolution transfers from English to Urdu, and release IRTIQA, a benchmark of aligned English, Urdu-translated, and Urdu code-switched variants of DROP, SNIPS, AppWorld, and SkillsBench, built with a matrix-language code-switching pipeline and human verification. Using IRTIQA, we evaluate three self-evolving frameworks, Tool-R0 (self-play RL), AgentEvolver (experience-guided RL), and Autogenesis (protocol-level evolution), against their unevolved backbones. Self-evolution often raises capability: AgentEvolver lifts AppWorld goal completion from near zero to 20-36% across all conditions, and Autogenesis improves SkillsBench pass rate from 16.48% to 22.22%. But it rarely closes the language gap. Evolved systems remain stronger in English, by up to 0.26 DROP F1, the gap is largest on multi-step tasks, and code-switching behaves as a distinct condition rather than degraded translation. On a shared Gemma-4 31B backbone, the gap exists before evolution, and RL-based evolution can hurt Urdu reasoning more than English. Language parity must therefore be an explicit design target, as it does not emerge from self-improvement alone.",
-      "pdf_url": "https://arxiv.org/abs/2611.34303",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.6,
-      "product_potential": [],
-      "domain_applications": []
-    },
     {
       "id": "2611.33751",
       "title": "VAPOR: Improving Multimodal Reasoning with Sparse Visual Updates",
@@ -109,25 +71,6 @@
       "updated": "2026-11-26",
       "summary": "arXiv:2611.33751v1 Announce Type: new Abstract: Multimodal large language models (MLLMs) have made substantial progress in visual reasoning, but extended generation over large visual contexts remains computationally expensive. During autoregressive decoding, visual attention is recomputed for every generated token, even when consecutive tokens rely on similar visual evidence. We introduce VAPOR (Visual Attention Persistence with On-demand Refresh), a training-free framework that reduces this redundancy by reusing visual attention outputs across decoding steps and refreshing them when needed. VAPOR caches the visual attention output while continuing to update textual attention at every step, helping reduce visual grounding drift during extended reasoning. To decide when to reuse cached outputs, VAPOR estimates visual attention mass using a low-rank approximation. It also uses prefill-based attention consistency and cache age to make independent Persist and Refresh decisions for each attention head. VAPOR retains the full visual key-value (KV) cache, so all visual tokens remain available when new evidence is needed. Experiments on eight image and four video reasoning benchmarks across two MLLM families show that VAPOR improves accuracy over dense attention on nearly all benchmarks while achieving 1.11-1.21x decoding speedups. Compared with the strongest state-of-the-art acceleration baseline in each setting, VAPOR further improves accuracy by 0.35-2.15 percentage points while achieving comparable or lower decoding latency. Our code is available at https://github.com/Su-my/VAPOR.",
       "pdf_url": "https://arxiv.org/abs/2611.33751",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.5,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2511.21460",
-      "title": "MADRA: Multi-Agent Debate for Risk-Aware Embodied Planning",
-      "authors": [],
-      "categories": [
-        "cs.AI"
-      ],
-      "published": "2026-11-25",
-      "updated": "2026-11-25",
-      "summary": "arXiv:2511.21460v2 Announce Type: replace Abstract: Large Language Models (LLMs) exhibit impressive reasoning capabilities but often suffer from \"Embodied Semantic Hallucinations\" - generating plans that are semantically fluent but physically unsafe due to a lack of grounded common sense. Existing safety alignment methods, such as RLHF or naive safety prompting, typically fall into a \"Safety-Utility Trade-off,\" resulting in severe over-rejection of benign household instructions. To address this, we propose MADRA (Multi-Agent Debate for Risk Awareness), a training-free cognitive architecture that mimics System-2 deliberation. MADRA introduces a meta-cognitive Critical Agent that evaluates peer debates using a structured argumentation framework derived from the Toulmin Model, effectively mitigating the \"herd mentality\" in multi-agent systems. We also introduce SafeAware-VH, a benchmark featuring adversarial safe instructions designed to probe agents' sensitivity to physical risks. Extensive experiments demonstrate that MADRA breaks the Pareto frontier, achieving over 90% rejection of unsafe tasks while maintaining high utility, significantly outperforming standard Chain-of-Thought and single-agent reflection baselines.",
-      "pdf_url": "https://arxiv.org/abs/2511.21460",
       "comment": "",
       "technologies": [],
       "maturity": "early",
@@ -186,30 +129,6 @@
       "summary": "arXiv:2509.16476v2 Announce Type: replace Abstract: Vision-language models (VLMs) achieve remarkable multimodal performance but introduce substantial computational cost due to the large number of visual tokens. Existing approaches typically rely on token pruning, sparse attention, or additional control modules, often introducing accuracy-efficiency trade-offs. This paper presents GazeVLM, a training-free framework that leverages human gaze as a natural guidance signal for efficient inference. GazeVLM allocates computation to gaze-relevant regions through a gaze-guided region-of-interest (ROI) representation and an optional two-scale design that preserves global context. We also construct GazeVLM-VQA, to the best of our knowledge, the first real-world wearable-gaze visual question answering (VQA) dataset specifically constructed for VLM inference, containing reference images, human gaze traces, and gaze-aligned question-answer pairs. Experiments on the GazeVLM-VQA benchmark demonstrate that GazeVLM improves both answer quality and efficiency across Qwen2.5-VL-3B/7B and Qwen3-VL-8B models. It reduces visual tokens by up to 84.2%, prefill FLOPs by up to 92.8%, and achieves up to 11.6 times prefill speedup, while improving answer-match accuracy by up to 8.6 percentage points (pp). These results show that aligning VLM computation with human visual attention provides a promising path toward efficient VLM inference. We publicly release the GazeVLM-VQA dataset (https://drive.google.com/drive/folders/1mdi-GezeIkmege3segUQCnvnK6P-skaw?usp=sharing).",
       "pdf_url": "https://arxiv.org/abs/2509.16476",
       "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.4,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2611.34635",
-      "title": "ZeroHero: Training Small Language Agents from Scratch",
-      "authors": [
-        "Nikita Sorokin",
-        "Zoya Volovikova",
-        "Alexey Skrynnik",
-        "Aleksandr Panov"
-      ],
-      "categories": [
-        "cs.AI"
-      ],
-      "published": "2026-11-25",
-      "updated": "2026-11-25",
-      "summary": "Large pretrained language models provide capable policies for interactive tasks, but how much model capacity is necessary for a specialized language agent? We introduce ZeroHero, a framework for training small language agents (SLAs) from scratch. In each environment, a large language model acts as the expert, and we collect its successful trajectories. We pretrain each SLA, which has fewer than 50 million parameters, to predict the expert's responses given the interaction history. We then post-train the agent on its own interactions using proximal policy optimization (PPO). During post-training, reasoning alignment supplements environment rewards with expert supervision on the language the agent generates alongside its actions. We evaluate the agents in three multistep environments where acting requires both understanding and generating language. In Crafter, agents interpret textual observations and generate reasoning before acting. In WebShop, they translate shopping instructions into search queries. In Alfworld-Dialogue, they ask clarifying questions and use the answers to guide household actions. The agents approach expert performance on WebShop and surpass their respective demonstration experts on Crafter training rollouts and held-out Alfworld-Dialogue tasks. An interactive demo is available at https://zoyav.github.io/-ZoyaV-zerohero-demo.",
-      "pdf_url": "https://arxiv.org/pdf/2611.34635v1",
-      "comment": "18 pages, 6 figures, 2 tables. Interactive demo: https://zoyav.github.io/-ZoyaV-zerohero-demo",
       "technologies": [],
       "maturity": "early",
       "confidence": 0.0,
@@ -332,43 +251,115 @@
       "domain_applications": []
     },
     {
-      "id": "2611.34881",
-      "title": "Stranger Things: When Objects Appear Without Their Typical Neighbors",
-      "authors": [
-        "Siddhartha Gairola",
-        "Jiahao Xie",
-        "Anna Kukleva",
-        "Francesco Locatello",
-        "Bernt Schiele"
-      ],
+      "id": "2603.21676",
+      "title": "Thinking Deeper, Not Longer: Memory-Efficient Latent Chain-of-Thought with Depth-Recurrent Transformers for Compositional Generalization",
+      "authors": [],
       "categories": [
-        "cs.CV",
-        "cs.LG"
+        "cs.AI"
       ],
-      "published": "2026-11-25",
-      "updated": "2026-11-25",
-      "summary": "Visual context is a powerful cue for object recognition: scenes inform what, where, and at what scale objects are likely to appear. Yet over-reliance on context becomes a failure mode when models predict objects based on their typical neighbors rather than the objects' own visual features, which we call typicality bias. While extensively studied in the pre-Transformer era, it has often been assumed that architectural and scale improvements would naturally solve it, and a systematic diagnostic across the modern vision stack remains absent. We provide such a diagnostic framework. We measure typicality bias via normalized pointwise mutual information (NPMI) over object pairs, and introduce STRANGE-Bench (Synthetic Typicality-RANked Grounded Evaluation Benchmark): a photorealistic, layout-controlled benchmark spanning 17 sub-tiers from typical to never-co-occurring object pairs. Across five model families (specialist detectors, open-vocabulary detectors, self-supervised, vision-language, and multimodal large language models) and three recognition tasks (supervised detection, open-vocabulary detection, and classification), the bias is prevalent: gaps of 5-11 p.p. persist when objects appear outside their typical company, and do not consistently shrink with scale. To mitigate it, we turn to data augmentation: existing augmentations are designed for visual diversity, not for breaking co-occurrence shortcuts, and sample from the very distribution that produces typicality bias. We propose Anchor-Atypicality Sampling (AAS), a simple sampling rule for paste-based augmentations that uses the NPMI signal to tilt the training-time co-occurrence distribution toward atypical partners. AAS reduces the typicality gap by up to 1.6 p.p. on natural-image COCO splits and 23.0 p.p. on synthetic STRANGE-Bench across three model families, without sacrificing overall performance.",
-      "pdf_url": "https://arxiv.org/pdf/2611.34881v1",
-      "comment": "This paper was accepted to the 40th Conference on Neural Information Processing Systems (NeurIPS 2026). Track on Evaluations and Datasets. Dataset: huggingface.co/datasets/sidgairo18/strange-bench",
+      "published": "2026-11-27",
+      "updated": "2026-11-27",
+      "summary": "arXiv:2603.21676v3 Announce Type: replace-cross Abstract: Standard Transformers have a fixed computational depth, limiting their ability to generalize to tasks that require variable-depth reasoning. The usual remedy, Chain-of-Thought (CoT), spends tokens to reason, inflating the key--value cache, so memory becomes the limiting cost when reasoning is served over large query batches. We study a depth-recurrent Transformer that decouples computational depth from parameter count by iterating a shared-weight block, so that adding reasoning steps leaves peak inference memory unchanged and grows latency only linearly, with no token generation. Three ingredients support the recurrence over 20+ thinking steps: a silent thinking objective that supervises only the final output, LayerScale initialization, and an identity-biased gate that opens a gradient highway across steps. We characterize it on three compositional domains with decreasing structural bias: graph reachability (adjacency masking), nested boolean logic (relative positioning), and unstructured relational text (no structural positional cue). We find a \\emph{computational frontier}: accuracy climbs once the thinking-step count meets the task's complexity, reaching near-perfect performance on the two structured tasks and a lower plateau on unstructured text. How it climbs depends on the structural bias---abruptly from chance on the graph task, gradually on the other two. Depth recurrence extrapolates beyond the training range: it succeeds on the graph task where fixed-depth models barely extrapolate, and on the two sequence tasks comes within two points of fixed-depth Transformers that use $4$--$6.4\\times$ more parameters. On the graph task, whose adjacency mask makes propagation depth verifiable, intermediate per-step supervision---a standard recipe for deep iterative models---consistently \\emph{harms} this extrapolation at widths $d \\geq 256$. We release the code for reproducibility.",
+      "pdf_url": "https://arxiv.org/abs/2603.21676",
+      "comment": "",
       "technologies": [],
       "maturity": "early",
       "confidence": 0.0,
-      "curator_score": 5.2,
+      "curator_score": 5.1,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2611.34303",
+      "title": "IRTIQA: Evolving in English, Evaluated in Urdu -- Does Agent Self-Evolution Transfer from English to Urdu and Code-Switched Input?",
+      "authors": [],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-11-27",
+      "updated": "2026-11-27",
+      "summary": "arXiv:2611.34303v1 Announce Type: new Abstract: As LLM agents increasingly learn from their own experience, the tasks they learn from and are evaluated on are almost always in English. We ask whether self-evolution transfers from English to Urdu, and release IRTIQA, a benchmark of aligned English, Urdu-translated, and Urdu code-switched variants of DROP, SNIPS, AppWorld, and SkillsBench, built with a matrix-language code-switching pipeline and human verification. Using IRTIQA, we evaluate three self-evolving frameworks, Tool-R0 (self-play RL), AgentEvolver (experience-guided RL), and Autogenesis (protocol-level evolution), against their unevolved backbones. Self-evolution often raises capability: AgentEvolver lifts AppWorld goal completion from near zero to 20-36% across all conditions, and Autogenesis improves SkillsBench pass rate from 16.48% to 22.22%. But it rarely closes the language gap. Evolved systems remain stronger in English, by up to 0.26 DROP F1, the gap is largest on multi-step tasks, and code-switching behaves as a distinct condition rather than degraded translation. On a shared Gemma-4 31B backbone, the gap exists before evolution, and RL-based evolution can hurt Urdu reasoning more than English. Language parity must therefore be an explicit design target, as it does not emerge from self-improvement alone.",
+      "pdf_url": "https://arxiv.org/abs/2611.34303",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.1,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2511.21460",
+      "title": "MADRA: Multi-Agent Debate for Risk-Aware Embodied Planning",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-11-25",
+      "updated": "2026-11-25",
+      "summary": "arXiv:2511.21460v2 Announce Type: replace Abstract: Large Language Models (LLMs) exhibit impressive reasoning capabilities but often suffer from \"Embodied Semantic Hallucinations\" - generating plans that are semantically fluent but physically unsafe due to a lack of grounded common sense. Existing safety alignment methods, such as RLHF or naive safety prompting, typically fall into a \"Safety-Utility Trade-off,\" resulting in severe over-rejection of benign household instructions. To address this, we propose MADRA (Multi-Agent Debate for Risk Awareness), a training-free cognitive architecture that mimics System-2 deliberation. MADRA introduces a meta-cognitive Critical Agent that evaluates peer debates using a structured argumentation framework derived from the Toulmin Model, effectively mitigating the \"herd mentality\" in multi-agent systems. We also introduce SafeAware-VH, a benchmark featuring adversarial safe instructions designed to probe agents' sensitivity to physical risks. Extensive experiments demonstrate that MADRA breaks the Pareto frontier, achieving over 90% rejection of unsafe tasks while maintaining high utility, significantly outperforming standard Chain-of-Thought and single-agent reflection baselines.",
+      "pdf_url": "https://arxiv.org/abs/2511.21460",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.0,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2611.29969",
+      "title": "CARE-3D: Reinforcement Learning for Evidence Grounded Agentic Reasoning in Situated 3D Scenes",
+      "authors": [
+        "Xiaoqian Hu",
+        "Ruihong Qiu",
+        "Yanran Tang",
+        "Sen Wang"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.situated_3D_reasonin",
+        "cs.embodied_agents",
+        "cs.grounded_reasoning"
+      ],
+      "published": "2026-11-23",
+      "updated": "2026-11-23",
+      "summary": "Situated 3D reasoning requires embodied agents to interpret objects, scene geometry, and viewpoint dependent spatial relations. Existing methods learn grounded interactions from supervised traces, but largely imitate prescribed evidence acquisition patterns rather than optimizing the support that the returned evidence provides for the correct answer. Moreover, outcome rewards provide limited credit for intermediate tool choices and may leave infrequent tools underexplored. An effective agent should instead adaptively decide what to ground, which tool to invoke, and how to assess the utility of returned evidence. To this end, this paper presents CARE-3D, a reinforcement post-training framework for adaptive grounded reasoning. Supervised fine-tuning (SFT) on grounding instructions first establishes valid interactions, after which Group Relative Policy Optimization (GRPO) optimizes the agent while keeping the 3D grounding module frozen. CARE-3D combines Counterfactual Attribution of Returned Evidence for evidence sensitive credit assignment, and Group Coverage Sampling to preserve tool coverage. Experiments on MSQA and Beacon3D show consistent gains over SFT and GRPO using only answer and format rewards, especially in spatial reasoning and grounding answer coherence. Our code is available at https://github.com/xiaoqian-UQ/CARE-3D{CARE-3D}.\n\nAI Summary: CARE-3D is a reinforcement post-training framework that combines supervised fine-tuning, Group Relative Policy Optimization, counterfactual evidence attribution, and group coverage sampling to improve adaptive grounded 3D reasoning and tool use.",
+      "pdf_url": "https://arxiv.org/pdf/2611.29969",
+      "comment": "https://github.com/xiaoqian-UQ/CARE-3D",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.0,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2611.34635",
+      "title": "ZeroHero: Training Small Language Agents from Scratch",
+      "authors": [
+        "Nikita Sorokin",
+        "Zoya Volovikova",
+        "Alexey Skrynnik",
+        "Aleksandr Panov"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-11-25",
+      "updated": "2026-11-25",
+      "summary": "Large pretrained language models provide capable policies for interactive tasks, but how much model capacity is necessary for a specialized language agent? We introduce ZeroHero, a framework for training small language agents (SLAs) from scratch. In each environment, a large language model acts as the expert, and we collect its successful trajectories. We pretrain each SLA, which has fewer than 50 million parameters, to predict the expert's responses given the interaction history. We then post-train the agent on its own interactions using proximal policy optimization (PPO). During post-training, reasoning alignment supplements environment rewards with expert supervision on the language the agent generates alongside its actions. We evaluate the agents in three multistep environments where acting requires both understanding and generating language. In Crafter, agents interpret textual observations and generate reasoning before acting. In WebShop, they translate shopping instructions into search queries. In Alfworld-Dialogue, they ask clarifying questions and use the answers to guide household actions. The agents approach expert performance on WebShop and surpass their respective demonstration experts on Crafter training rollouts and held-out Alfworld-Dialogue tasks. An interactive demo is available at https://zoyav.github.io/-ZoyaV-zerohero-demo.",
+      "pdf_url": "https://arxiv.org/pdf/2611.34635v1",
+      "comment": "18 pages, 6 figures, 2 tables. Interactive demo: https://zoyav.github.io/-ZoyaV-zerohero-demo",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 4.9,
       "product_potential": [],
       "domain_applications": []
     }
   ],
   "technologies": [
-    {
-      "name": "Transformer",
-      "papers": 1,
-      "maturity": "early",
-      "confidence": 0.5,
-      "trend": "emerging",
-      "applications": [
-        "general AI"
-      ]
-    },
     {
       "name": "Multimodal",
       "papers": 1,
@@ -380,7 +371,7 @@
       ]
     },
     {
-      "name": "Multi-Agent",
+      "name": "Vision-Language",
       "papers": 1,
       "maturity": "early",
       "confidence": 0.5,
@@ -390,7 +381,7 @@
       ]
     },
     {
-      "name": "Vision-Language",
+      "name": "Multi-Agent",
       "papers": 1,
       "maturity": "early",
       "confidence": 0.5,
@@ -411,6 +402,26 @@
     },
     {
       "name": "Bayesian",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Transformer",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Reinforcement Learning",
       "papers": 1,
       "maturity": "early",
       "confidence": 0.5,
