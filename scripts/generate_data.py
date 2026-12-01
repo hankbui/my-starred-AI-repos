@@ -8,11 +8,18 @@ import json
 import math
 import os
 import re
+import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
 from dotenv import load_dotenv
+
+try:
+    from curated_repos import merge_repos
+except ModuleNotFoundError:  # imported as scripts.generate_data from the repo root
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from curated_repos import merge_repos
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = REPO_ROOT / "data"
@@ -733,6 +740,9 @@ def build_payload(starred_repos, history, today):
     trending_repos = build_trending_repos(starred_repos)
     starred_repos = attach_readme_previews(starred_repos, trending_repos, today)
     trending_repos = build_trending_repos(starred_repos)
+    # Curated imports must survive the daily rebuild (agents/skills pages read
+    # trending_repos only). Existing repos are never overwritten.
+    trending_repos = merge_repos(trending_repos, "index")
     trending_mode = detect_trending_mode(starred_repos)
 
     payload = {
@@ -751,6 +761,7 @@ def build_payload(starred_repos, history, today):
 
 def save_data(starred_repos):
     """Save repos to JSON files for both data and website/data."""
+    starred_repos = merge_repos(starred_repos, "index")
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     WEBSITE_DATA_DIR.mkdir(parents=True, exist_ok=True)
 

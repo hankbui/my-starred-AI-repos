@@ -14,8 +14,15 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
+
+try:
+    from curated_repos import design_shape, for_page as curated_for_page
+except ModuleNotFoundError:  # imported as scripts.generate_agent_skills from the repo root
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from curated_repos import design_shape, for_page as curated_for_page
 
 ROOT = Path(__file__).resolve().parent.parent
 INPUT = ROOT / "website" / "data" / "repos.json"
@@ -129,6 +136,14 @@ def main():
     agents = [r for r in classified if r["is_agent"]]
     skills = [r for r in classified if r["is_skill"]]
 
+    # Curated UI/component repos belong on design-skills.html; keep them across rebuilds.
+    have = {(r.get("name") or "").lower() for r in skills}
+    for entry in curated_for_page("design-skills"):
+        name = (entry.get("name") or "").lower()
+        if name and name not in have:
+            skills.append(design_shape(entry))
+            have.add(name)
+
     # sort by stars desc
     agents.sort(key=lambda r: r["stars"], reverse=True)
     skills.sort(key=lambda r: r["stars"], reverse=True)
@@ -137,6 +152,7 @@ def main():
     all_use_cases = set()
     for r in classified:
         all_use_cases.update(r["use_cases"])
+    all_use_cases.add("design")
     all_use_cases = sorted(all_use_cases)
 
     print(f"  Agents: {len(agents)}")

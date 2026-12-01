@@ -20,6 +20,12 @@ from typing import Any, Dict, List
 import requests
 from dotenv import load_dotenv
 
+try:
+    from curated_repos import design_shape, for_page as curated_for_page, merge_repos
+except ModuleNotFoundError:  # imported as scripts.local_full_update from the repo root
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from curated_repos import design_shape, for_page as curated_for_page, merge_repos
+
 ROOT = Path(__file__).resolve().parent.parent
 ENV_FILE = ROOT / ".env"
 load_dotenv(ENV_FILE)
@@ -411,8 +417,8 @@ def main() -> None:
         print(f"  [LM Studio] using loaded model '{resolved}' (configured '{LLM_MODEL}' not loaded)")
     LLM_MODEL = resolved
 
-    # 1. Crawl GitHub
-    repos = fetch_github_repos()
+    # 1. Crawl GitHub, then add curated repos so they survive every rebuild
+    repos = merge_repos(fetch_github_repos(), "index")
 
     # Assign category + activity rule-based (fast, no LLM needed)
     for r in repos:
@@ -472,8 +478,21 @@ def main() -> None:
 
     print(f"  Classified: {len(classified)}/{len(repos)}")
 
-    # 4. Build payload
+    # 4. Build payload, then restore curated Design Skills entries
     payload = build_payload(classified)
+    skills = payload.get("skills") or []
+    have = {(r.get("name") or "").lower() for r in skills}
+    for entry in curated_for_page("design-skills"):
+        name = (entry.get("name") or "").lower()
+        if name and name not in have:
+            skills.append(design_shape(entry))
+            have.add(name)
+    payload["skills"] = skills
+    payload["stats"]["skills"] = len(skills)
+    use_cases = set(payload.get("use_cases") or [])
+    use_cases.add("design")
+    payload["use_cases"] = sorted(use_cases)
+    payload["stats"]["use_cases"] = len(payload["use_cases"])
     print(f"  Agents: {payload['stats']['agents']} | Skills: {payload['stats']['skills']} | Use-cases: {payload['stats']['use_cases']}")
 
     # 5. Append-only history (khong ghi de/xoa cu)
