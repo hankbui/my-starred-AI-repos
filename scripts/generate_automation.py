@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import urllib.request
 import urllib.error
 from collections import Counter
@@ -124,6 +125,27 @@ CURATED_REPOS: list[dict] = [
     {"name": "Significant-Gravitas/AutoGPT", "primary": "agent-framework", "reason": "Pioneer autonomous agent"},
     {"name": "nicepkg/gpt-runner", "primary": "agent-framework", "reason": "AI agent runner"},
 ]
+
+# Curated imports from lamngheedit.com/ghien-repo (web scraping + workflow/n8n).
+# Kept in a shared file so the importer and this generator cannot drift apart.
+try:
+    from curated_repos import for_page as _curated_for_page
+except ModuleNotFoundError:  # imported as scripts.generate_automation from the repo root
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from curated_repos import for_page as _curated_for_page
+
+_SECTION_BY_TOPIC = {
+    "Cào dữ liệu web": "browser-auto",
+    "Workflow & n8n": "workflow",
+}
+CURATED_REPOS.extend(
+    {
+        "name": entry["name"],
+        "primary": _SECTION_BY_TOPIC.get(entry.get("source_category"), "workflow"),
+        "reason": "Imported from lamngheedit.com/ghien-repo",
+    }
+    for entry in _curated_for_page("automation")
+)
 
 def fetch_github_repo(token: str | None, name: str) -> dict | None:
     try:
