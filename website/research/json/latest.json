@@ -1,10 +1,10 @@
 {
   "meta": {
-    "date": "2026-11-30",
+    "date": "2026-12-02",
     "papers_tracked": 15,
-    "technologies_discovered": 7,
+    "technologies_discovered": 4,
     "opportunities_identified": 0,
-    "last_update": "2026-11-30 17:16 UTC",
+    "last_update": "2026-12-02 00:08 UTC",
     "backend": "llm7",
     "model": "Research Curator v1"
   },
@@ -13,17 +13,17 @@
     {
       "id": "new_technologies",
       "title": "New Technologies",
-      "value": "7",
+      "value": "4",
       "label": "discovered this scan",
-      "detail": "RL, Multimodal, Multi-Agent, Reinforcement Learning, MoE, RAG, Diffusion",
+      "detail": "RL, ViT, Self-Supervised, Multimodal",
       "color": "accent"
     },
     {
       "id": "emerging_trends",
       "title": "Emerging Trends",
-      "value": "7",
+      "value": "4",
       "label": "active trend clusters",
-      "detail": "RL, Multimodal, Multi-Agent, Reinforcement Learning, MoE",
+      "detail": "RL, ViT, Self-Supervised, Multimodal",
       "color": "green"
     },
     {
@@ -53,7 +53,7 @@
     {
       "id": "most_innovative",
       "title": "Most Innovative",
-      "value": "7",
+      "value": "4",
       "label": "early-stage technologies",
       "detail": "",
       "color": "blue"
@@ -61,16 +61,35 @@
   ],
   "papers": [
     {
-      "id": "2611.35375",
-      "title": "VideoCoS: When Do Executable World States Help Video Reasoning and Generation?",
+      "id": "2611.39100",
+      "title": "VideoVera: Verifiable Process Reward for Video Reasoning",
+      "authors": [],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-02",
+      "updated": "2026-12-02",
+      "summary": "arXiv:2611.39100v1 Announce Type: new Abstract: A correct final answer can conceal errors in a multimodal foundation model's intermediate reasoning, yet final-answer rewards provide no direct feedback on these errors. We introduce VideoVera, an annotation-driven pipeline that generates video question-answer pairs and verifiable reasoning traces from existing dataset annotations. Across eight spatial, temporal, and route reasoning tasks, task-specific rules convert action segments, 3D object locations, camera poses, and navigation trajectories into reference answers and ordered reasoning steps. These traces enable deterministic checking of model-generated steps and support both process evaluation and graded reinforcement learning rewards, without per-example manual or LLM-based trace annotation. Using this pipeline, we construct VideoVera-27k for GRPO fine-tuning of Qwen3-VL-8B-Instruct and VideoVera-Bench, a benchmark of 1,000 examples with sampled human quality checks. Our trained model achieves the highest MCQ accuracy (55.8%) and joint trace-and-answer accuracy (22.9%) among evaluated models on VideoVera-Bench, with transfer gains on selected external spatial and temporal reasoning tasks. We plan to release the model weights and source code.",
+      "pdf_url": "https://arxiv.org/abs/2611.39100",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.2,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2611.39550",
+      "title": "A Subgoal-driven RL Framework for Improving Long-Horizon Web Agents",
       "authors": [],
       "categories": [
         "cs.AI"
       ],
-      "published": "2026-11-30",
-      "updated": "2026-11-30",
-      "summary": "arXiv:2611.35375v1 Announce Type: cross Abstract: Video reasoning and generation often depend on the underlying world state, e.g., scene entities, their spatial layouts, and object and camera motion. We investigate whether and when representing this state as an executable program improves video reasoning, generation, and embodied planning. We introduce a unified read-write formulation that casts reasoning as state queries and generation as state edits, alongside Video Reasoning and Generation via Code States (VideoCoS), a decoupled agentic framework operating via Blender code. A perception-grounded codification agent first reconstructs a reusable scene program from raw video. A separate reasoning agent then works from this program alone, isolating the effect of the state, and reads it to answer questions or writes to it via edits, simulation, and rendering. Across seven read and write task families, three findings emerge. (1) Executable states help when a task reduces to explicit geometric operations on 3D structure, such as imagined-viewpoint reasoning, novel-view rendering, and rigid object placement. (2) They fall short when answers combine several noisy state estimates (e.g., object order) or depend on physical realism, such as hand interaction, fluids, and photorealism. (3) Executable states outperform raw perception inputs, and their effectiveness in reasoning depends on the accuracy of task-relevant information rather than visual fidelity. Different tasks tolerate different levels of reconstruction error. We hope our study motivates hybrid world models that combine the complementary strengths of executable code and diffusion models, where code maintains persistent scene structure and supports planning, and diffusion models handle photorealistic and non-rigid rendering.",
-      "pdf_url": "https://arxiv.org/abs/2611.35375",
+      "published": "2026-12-02",
+      "updated": "2026-12-02",
+      "summary": "arXiv:2611.39550v1 Announce Type: new Abstract: Large language model (LLM)-based agents have emerged as powerful autonomous controllers for digital environments, spanning mobile interfaces, operating systems, and web browsers. Web navigation, for example, demands handling dynamic content and long action sequences, making it a particularly complex task. Existing LLM-backed agents exhibit weakened long-horizon planning abilities during RL fine-tuning, where sparse and delayed rewards from terminal Outcome Reward Models (ORMs) make it difficult for agents to identify the actions that lead to success, preventing them from sustaining coherent reasoning over extended tasks. We address this with two contributions: (1) a validated subgoal generation procedure that produces reliable, monotonically calibrated progress signals between the initial state and the terminal ORM reward; and (2) MiRA (Milestoning your Reinforcement Learning Enhanced Agent), an RL training framework using dense, milestone-based reward signals via a learned potential critic. Starting from the open Gemma3-12B base (6.4%), MiRA enables the agent to reach 43.0% on the WebArena-Lite benchmark. This performance surpasses proprietary systems such as GPT-4-Turbo (17.6%) and GPT-4o (13.9%), as well as the previous open-model state of the art, WebRL (38.8%). Our findings demonstrate that milestone-based reward shaping significantly boosts an agent's long-horizon abilities, paving the way for more robust, general-purpose autonomous systems.",
+      "pdf_url": "https://arxiv.org/abs/2611.39550",
       "comment": "",
       "technologies": [],
       "maturity": "early",
@@ -80,16 +99,16 @@
       "domain_applications": []
     },
     {
-      "id": "2611.36629",
-      "title": "Config But Verify! ReGeNet: A Reflective Multi-Agent Framework for Multimodal Intent-Based Networking",
+      "id": "2611.41729",
+      "title": "Navigation Code World Model: Decoupling Semantic Path Planning from Visual Rendering",
       "authors": [],
       "categories": [
         "cs.AI"
       ],
-      "published": "2026-11-30",
-      "updated": "2026-11-30",
-      "summary": "arXiv:2611.36629v1 Announce Type: cross Abstract: Communication network engineering in enterprise environments is complex and error-prone, since configuration mistakes or overlooked topology changes can disrupt operations and introduce security risks. Automation research has mainly targeted textual, device-level configuration, giving less attention to topology updates. Recent intent-based networking (IBN) approaches use large language models (LLMs) to simplify network engineering, and best practice recommends automated verification to reduce erroneous or hallucinated outputs; existing verification mainly analyzes device configurations, overlooking topology-level intents needed for holistic frameworks. We introduce Reflective-GeNet (ReGeNet), a multi-agent network copilot with a self-verification loop that reduces LLM-induced errors, extending GeNet, a multimodal copilot interpreting device configurations and visual diagrams to modify networks per user intent. Experiments with nine LLMs on topology image interpretation show GPT-4.1-mini and o4-mini outperform vision-oriented LLMs; verification mainly benefits non-reasoning models, letting an efficient one match a costlier reasoning model, while reasoning models gain only marginally. Evaluations on a Cisco-inspired multimodal IBN benchmark from GNS3Vault certification-style exercises show ReGeNet improves reliability and trustworthiness, though these scenarios do not fully capture the scale, heterogeneity, and constraints of production networks. Beyond ReGeNet, this work contributes a failure taxonomy of multimodal LLM-based IBN systems and a scalability characterization of LLM topology understanding across networks of up to 750 nodes.",
-      "pdf_url": "https://arxiv.org/abs/2611.36629",
+      "published": "2026-12-02",
+      "updated": "2026-12-02",
+      "summary": "arXiv:2611.41729v1 Announce Type: cross Abstract: Embodied navigation requires spatial reasoning to reach semantic goals, motivating world models that simulate future observations for planning. Yet current video world models often couple spatial state with visual appearance in pixel or latent rollouts, where mode collapse and limited cross-domain generalization remain persistent challenges. We introduce Navigation Code World Model (NavCWM), a training-free framework that decouples semantic path planning from visual rendering through executable 3D scene code. Given historical egocentric observations and a language instruction, its code front end synthesizes and visually refines a scene program against observed views before planning a collision-free path toward the instructed target. This code front end drives two interchangeable back ends: frozen video generators guided by structural proxies and 3D Gaussian Splatting for direct novel-view synthesis. In benchmark evaluation on Target-Bench, NavCWM lifts a frozen video renderer from 0.277 to 0.503 in weighted overall score, achieving state-of-the-art training-free performance and surpassing the fine-tuned reference. The same scene code and proxies also transfer zero-shot to two additional frozen video renderers with comparable results. Proxy ablations trace these gains to complete untextured 3D geometry rather than sparse landmarks, single-plane motion, or colored meshes. In real-world indoor and outdoor scenes, pairing executable spatial memory with Gaussian splatting outperforms episodic memory in long-horizon planning and enables instruction-driven data generation. To our knowledge, NavCWM is the first code world model for navigation, pointing toward interpretable, verifiable, and renderer-agnostic world representations for mobile robots.",
+      "pdf_url": "https://arxiv.org/abs/2611.41729",
       "comment": "",
       "technologies": [],
       "maturity": "early",
@@ -99,16 +118,16 @@
       "domain_applications": []
     },
     {
-      "id": "2609.11900",
-      "title": "MindTopo: Can Foundation Models Reason in Topological Space?",
+      "id": "2606.07995",
+      "title": "Customer-Agent: Overcoming Context Limitations in Ultra-Long Shopping Trajectories via Tool-Augmented Agents and RLVR",
       "authors": [],
       "categories": [
-        "cs.AI"
+        "cs.CL"
       ],
-      "published": "2026-11-30",
-      "updated": "2026-11-30",
-      "summary": "arXiv:2609.11900v3 Announce Type: replace Abstract: Spatial reasoning depends on metric properties such as distance, angle, and shape, and on topological relations that remain invariant under continuous deformation. Cognitive science identifies these relations as foundational to spatial understanding, yet foundation-model evaluations largely focus on metric or viewpoint-dependent relations. We introduce MindTopo, a benchmark of topological intuition across five properties grounded in cognitive science and formal topology, namely continuity, separation, order, enclosure, and knots. MindTopo evaluates each property at two cognitive levels. Reasoning asks a model to identify topological relations or infer how they change. Planning instantiates a foundation model as a closed-loop agent whose policy selects environment actions. MindTopo provides a Core Set of 3,900 instances across 13 procedurally generated task types, split into an Easy and a Hard level, and an Extended Set of 11,035 original instances. On the Core Set, we benchmark 13 multimodal large language models (MLLMs), and every MLLM performs better on reasoning than on planning. On the Easy level, the strongest model trails humans in both reasoning and planning. On Qwen3-VL-2B-Instruct, supervised fine-tuning followed by reinforcement learning raises average reasoning accuracy from 14.24% to 51.53% and open-loop planning success from 0.20% to 6.33%. We also study agent configurations augmented with image and video generation and evaluate rollouts from seven video generative models in planning environments. Generated videos achieve final-state success in up to 35.2% of rollouts, yet none of the 1,890 evaluated video rollouts passes all process-validity checks.",
-      "pdf_url": "https://arxiv.org/abs/2609.11900",
+      "published": "2026-12-02",
+      "updated": "2026-12-02",
+      "summary": "arXiv:2606.07995v2 Announce Type: replace Abstract: Understanding customer shopping trajectories is essential for enabling personalized shopping experiences. However, shopping records (i.e., customer's search, clicks, purchases, etc.) often span long time horizons over multiple years, resulting in extremely long trajectories that pose significant challenges for existing large language models (LLMs). Despite the importance of this problem, existing benchmarks are limited to short customer trajectories, while real-world trajectories from large e-commerce platforms are rarely accessible due to data privacy constraints. To address this gap, we introduce ShopTrajQA, a long-context evaluation benchmark constructed from real-world product information and simulated shopping trajectories. The dataset includes variants of up to 32k and 64k tokens, enabling systematic evaluation of model robustness under varying context lengths. Through comprehensive benchmarking of frontier LLMs, we identify critical performance gaps in reasoning over long shopping trajectory data. To address these challenges, we propose a Customer Agent Framework for ultra-long context management. Leveraging a Reinforcement Learning with Verifiable Rewards (RLVR) agentic training paradigm, our approach stores trajectories as external local files and trains the agent to autonomously retrieve and parse them through code-interpreter interactions (e.g., SQL queries), effectively bypassing the fixed in-context window constraints of LLMs. Experimental results demonstrate that our framework achieves strong performance for ShopTrajQA and shows generalization to other complex reasoning tasks.",
+      "pdf_url": "https://arxiv.org/abs/2606.07995",
       "comment": "",
       "technologies": [],
       "maturity": "early",
@@ -118,16 +137,16 @@
       "domain_applications": []
     },
     {
-      "id": "2607.19219",
-      "title": "Beyond Score Prediction: LLM-Based Essay Scoring and Feedback Generation via Reinforcement Learning with Rubric Rewards",
+      "id": "2611.39699",
+      "title": "CineCoder: Training Visual Coding Agents via Agentic RL for Consistent Multi-Shot Video Generation",
       "authors": [],
       "categories": [
-        "cs.AI"
+        "cs.CV"
       ],
-      "published": "2026-11-30",
-      "updated": "2026-11-30",
-      "summary": "arXiv:2607.19219v2 Announce Type: replace-cross Abstract: Large language models (LLMs) have been widely applied to automated essay scoring (AES) and automated feedback generation (AFG). However, existing studies rely primarily on prompt engineering or supervised fine-tuning, while systematic research on reinforcement learning (RL) post-training and automated evaluation of feedback quality remains limited. We propose RLAES, a unified LLM framework that jointly optimizes essay scoring and feedback generation through RL. To make feedback quality measurable, interpretable, and usable for training, we introduce Rubric-based Feedback Evaluation (RFE), an essay-grounded feedback evaluation framework comprising 166 fine-grained binary rubric items and an LLM-as-judge. Building on RFE, we propose Adaptive Gated Feedback Optimization (AGFO), which activates rubric-based feedback rewards on demand during RL, reducing evaluation overhead while improving feedback quality. We also propose Adjacent Contrastive Reasoning (ACR) to improve ordinal score calibration by explicitly contrasting adjacent score levels. Experimental results show that RFE rankings closely align with expert preferences. On the ASAP benchmark, RLAES achieves the best scoring performance among LLM-based methods (QWK = 0.803), while human pairwise evaluation favors its feedback over both the initialization and score-only RL. Code and RFE resources are available at https://github.com/hellomuyi/RLAES.",
-      "pdf_url": "https://arxiv.org/abs/2607.19219",
+      "published": "2026-12-02",
+      "updated": "2026-12-02",
+      "summary": "arXiv:2611.39699v1 Announce Type: new Abstract: Recent advances in video diffusion models and LLM-driven coding agents have enabled promising progress in automated video generation. However, generating coherent multi-shot narrative videos remains challenging: end-to-end diffusion models struggle to preserve object states across cuts and often alter the entire video when a single shot is edited, while existing 3D agents suffer from fragile spatial control and slow environment interaction that bottlenecks interactive coding. To provide a stable world state across cuts, we present CineCoder, a visual coding framework that anchors scenes, stateful objects, and characters in executable code before draft-aligned reference-to-video synthesis. When using draft videos as references, it utilize existing frozen DiT models to generate videos across multiple shots while maintaining consistency in draft scenes and motion. Furthermore, to overcome the slow feedback loop that limits reinforcement learning updates in existing agent environments, we develop CineCoder-Env in Three.js, a versatile agentic environment that combines diverse scenes, character actions, stateful assets, and camera controls with fast execution and visibility feedback. Building on CineCoder-Env, we post-train a 27B multimodal coding agent on real short dramas and synthesized multi-shot scripts, via supervised fine-tuning (SFT) without reasoning traces, followed by Group Relative Policy Optimization (GRPO) with chain-of-thought reasoning to strengthen 3D spatial planning. Finally, we construct DramaBench, a comprehensive multi-shot benchmark spanning diverse scene domains, task types, and difficulty levels, where CineCoder achieves promising performance across narrative faithfulness, visual quality, and local editing consistency.",
+      "pdf_url": "https://arxiv.org/abs/2611.39699",
       "comment": "",
       "technologies": [],
       "maturity": "early",
@@ -137,16 +156,35 @@
       "domain_applications": []
     },
     {
-      "id": "2611.35407",
-      "title": "MoEXViz: Interactive Visualizations of Sparse Mixture-of-Experts",
+      "id": "2611.41879",
+      "title": "Vision in the Era of Agents: Toward Recursive Self-Improvement",
+      "authors": [],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-02",
+      "updated": "2026-12-02",
+      "summary": "arXiv:2611.41879v1 Announce Type: new Abstract: Large language model (LLM) agents have emerged as a paradigm for goal-directed problem solving, leveraging reasoning, planning, and tool use to accomplish complex tasks. Beyond text-based applications, these capabilities are increasingly being extended to visual domains, where visual agents ground their decisions and actions in images, videos, and interactive feedback. This paper provides a systematic overview of recent advances in these visual agents. We first conceptualize visual agents as systems in which one or more models operate within an associated agent harness. We then categorize mechanisms for improving agent capabilities by the depth of experience-driven change in these systems, distinguishing within-task adaptation, self-evolution, and recursive self-improvement (RSI). For each level, we review representative methods across visual understanding, generation, computer use, and embodied interaction, examining their sources of experience, targets of change, and underlying mechanisms. Relevant benchmarks and evaluation protocols are also summarized, providing a reference for evaluating visual agents across diverse tasks and settings. To support further research, resources are available at http://visual-agent-survey.github.io",
+      "pdf_url": "https://arxiv.org/abs/2611.41879",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.0,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2611.39374",
+      "title": "Humanity's First Exam: Measuring the Reliability Floor of LLMs",
       "authors": [],
       "categories": [
         "cs.AI"
       ],
-      "published": "2026-11-30",
-      "updated": "2026-11-30",
-      "summary": "arXiv:2611.35407v1 Announce Type: cross Abstract: Sparse Mixture-of-Experts architectures have become a prominent strategy for scaling large language models without proportionally increasing inference cost. By routing each token through a sparse, input-dependent subset of expert subnetworks, these models increase total parameter capacity while limiting active computation. However, their fragmented routing pathways make them difficult to inspect, audit, and debug. We present MoEXViz, an open-source, browser-based visualization platform for analyzing sparse MoE models at the per-token and per-layer levels. MoEXViz separates model execution from visualization through a three-stage pipeline: offline PyTorch extraction, compact JSON serialization, and low-latency browser playback. This design removes the need for live GPU access during interactive analysis while preserving traceability to real model forward passes. MoEXViz supports multiple visualization views, including expert UMAP projections, per-layer expert activation grids, average activation trends, per-domain expert rankings, prompt-level inspection, and animated routing diagrams. The system dynamically derives layouts from model metadata rather than relying on hard-coded expert counts or routing widths. We demonstrate MoEXViz on three architecturally distinct open-weight MoE models: OLMoE-1B-7B, JetMoE-8B, and DeepSeek-MoE-16B. Code is available at https://github.com/Resource-Efficient-AI-Lab/MoEXViz and a live demo is available at https://resource-efficient-ai-lab.github.io/MoEXViz/",
-      "pdf_url": "https://arxiv.org/abs/2611.35407",
+      "published": "2026-12-02",
+      "updated": "2026-12-02",
+      "summary": "arXiv:2611.39374v1 Announce Type: new Abstract: Frontier Large Language Models (LLMs) now achieve breakthrough-level performance across domains such as mathematics, programming, and science. However, these same models can still occasionally fail on elementary tasks that humans can easily solve. We argue this is a byproduct of modern evaluation design. Standard benchmarks typically measure the \"ceiling\" capability of models via single-shot (pass@1) or multi-sample (pass@k) accuracy on increasingly specialized tasks, hiding deficits in floor reliability. To address this gap, we introduce Humanity's First Exam (HFE), a benchmark consisting of 544 text and multimodal prompts across 20 foundational subcategories. Prompts are organized into four-prompt families, each built from a seed prompt filtered through three overlapping criteria (Simplicity, Relatability, and Shock Value) so that they are easy to explain, straightforward to solve, and surprising when a frontier model fails. Evaluating 18 frontier and fast-tier models from leading providers, we find that high single-shot accuracy masks substantial reliability deficits when models must succeed consistently across repeated rollouts and closely related variants. The top five models reach 96% to 98% pass@1 and 100% family pass@4, yet average only 85.8% on family pass^4 (80.5% to 92.4%), with a 7.6 to 80.1 percentage-point Family Reliability Gap across all 18 models. Remaining failures are heavily concentrated in visual perception (73% of wrong answers), where extra test-time reasoning yields far smaller gains than on text and symbolic tasks. Real-world deployment requires evaluations that enable us to measure and raise the reliability floor, not just the capability ceiling. Therefore, we release the HFE benchmark leaderboard on Kaggle, alongside a stratified ~20% public subset of evaluation prompts.",
+      "pdf_url": "https://arxiv.org/abs/2611.39374",
       "comment": "",
       "technologies": [],
       "maturity": "early",
@@ -156,54 +194,54 @@
       "domain_applications": []
     },
     {
-      "id": "2611.35691",
-      "title": "VGR-Searcher: Enhancing Visually Grounded Reasoning for Multimodal Search Agents",
+      "id": "2611.38540",
+      "title": "Evaluating Neural Data Tokenizers: A Framework for Assessing Learned Representations of Spiking Activity",
       "authors": [],
       "categories": [
         "cs.AI"
       ],
-      "published": "2026-11-30",
-      "updated": "2026-11-30",
-      "summary": "arXiv:2611.35691v1 Announce Type: new Abstract: With recent advances in training data synthesis, multimodal deep search agents can integrate interleaved textual and visual evidence to guide subsequent searches and answer complex questions. Yet many questions in existing training datasets require little further visual reasoning once the agent identifies the entity depicted in the image. To encourage visual evidence gathering and multimodal reasoning, we introduce a novel data synthesis pipeline for questions that require agents to continuously resolve visual clues across successive searches. Specifically, we compare semantically related images to construct visual clues that distinguish the target image from plausible alternatives. To follow the clue, the agent must conduct close visual inspection and identify further search and reasoning directions. To increase the complexity of the reasoning paths, we further construct questions with complementary reasoning chains so that each chain alone leaves several plausible answers, while their combination uniquely determines the answer. Together, these mechanisms encourage close visual inspection and evidence integration across multiple searches. We use these questions to train a 9B multimodal search agent, VGR-Searcher, through supervised fine-tuning on teacher demonstrations followed by reinforcement learning. VGR-Searcher outperforms prior specialized search agents on all ten visual search benchmarks, with a substantial lead of 14.7 percentage points on BrowseComp-V$^3$. We will release the full stack of data construction and model training to support reproducible research on multimodal agentic search.",
-      "pdf_url": "https://arxiv.org/abs/2611.35691",
+      "published": "2026-12-02",
+      "updated": "2026-12-02",
+      "summary": "arXiv:2611.38540v1 Announce Type: cross Abstract: Foundation models of brain activity aim to learn representations from large-scale neural recordings that generalize across sessions, subjects, species, and downstream tasks. Transformer-based models have emerged as a promising architecture for this goal and all begin with the same first step - tokenization: transforming sparse neuronal data into vector representations that downstream networks can consume. In other areas of machine learning, tokenization is its own design problem, distinct from the downstream foundation model. Several mostly implicit tokenization approaches dominate the literature, but their impact on downstream performance has not been systematically evaluated. Here, we propose four explicit desiderata for a neural tokenizer - reconstruction fidelity, downstream utility, cross-instance generalization, and compression - and a framework of metrics spanning seven dimensions, including firing statistics, encoding and decoding, and latent structure and robustness. We assemble a benchmark of ten public datasets spanning diverse species, brain areas, recording technologies, and behavioral paradigms, and evaluate a representative set of discrete and continuous tokenizers, both single-neuron and population variants. Across the strategies evaluated, we show how tokenizers trained only on reconstruction can support downstream tasks. Yet reconstruction alone is misleading: reconstruction quality and downstream utility can be sharply dissociated. Our multi-axis framework is a response to this failure mode. These findings highlight tokenization as a critical and underexplored design axis in brain foundation models, and suggest that further progress will require continued systematic study of tokenization strategies. We release the data preparation code, training pipeline, evaluation suite, and trained tokenizers as a community resource.",
+      "pdf_url": "https://arxiv.org/abs/2611.38540",
       "comment": "",
       "technologies": [],
       "maturity": "early",
       "confidence": 0.0,
-      "curator_score": 5.7,
+      "curator_score": 5.9,
       "product_potential": [],
       "domain_applications": []
     },
     {
-      "id": "2611.36464",
-      "title": "EmbodiedExploreGym: Completing Embodied Tasks through Exploration, Interaction, and Memory",
+      "id": "2610.10388",
+      "title": "RoboQuest: Generalist Physical Agents that Search, Inspect and Test",
       "authors": [],
       "categories": [
         "cs.AI"
       ],
-      "published": "2026-11-30",
-      "updated": "2026-11-30",
-      "summary": "arXiv:2611.36464v1 Announce Type: new Abstract: Multimodal large language models (MLLMs) increasingly serve as embodied brains that plan tasks and invoke tools over extended interactions. Evaluating this role calls for diverse tasks that connect exploration, information acquisition, and subsequent decisions through a common execution interface. We introduce EmbodiedExploreGym, a configurable 3D interactive environment built on UnrealZoo for constructing and evaluating embodied tasks. The Gym provides first-person observations and a unified tool interface that handles spatial computation and path execution, so evaluation can focus on task planning. Within this environment, we construct EmbodiedExploreBench, comprising 307 validated tasks covering 12 task types in 11 indoor and outdoor scenes. Evaluation of 12 MLLMs on this benchmark measures sustained task execution, with the strongest model, Gemini-4-Argon, completing 67.43% of tasks. Long-term memory distinguishes model performance, and the rankings by subtask completion and overall task success reveal the importance of coordinating execution across task stages. These findings identify priorities for developing embodied agents powered by MLLMs that can reliably plan and complete these tasks.",
-      "pdf_url": "https://arxiv.org/abs/2611.36464",
+      "published": "2026-12-02",
+      "updated": "2026-12-02",
+      "summary": "arXiv:2610.10388v2 Announce Type: replace-cross Abstract: Recent advances in multimodal foundation models have made them capable generalist physical agents for a range of manipulation tasks. However, successful operation in an unfamiliar environment may require an agent to seek task-relevant information through interaction when it is absent from the observations: it may need to determine where a relevant object is, inspect an unobserved property, or discover the effect of an unfamiliar tool. We thus introduce RoboQuest, a benchmark for goal-directed embodied exploration, where agents must actively acquire task-relevant information through physical interaction, use the resulting evidence to adapt subsequent actions, and autonomously decide when to commit to task completion. RoboQuest comprises ten mobile manipulation tasks centered on three forms of uncertainty: search, manipulation-based inspection, and interactive testing. We evaluate six frontier multimodal agents and two smaller open models through a common visuomotor interface, as well as a $\\pi_{0.5}$ policy fine-tuned on the full-episode demonstrations we release. The best agent succeeds in only 24% of the episodes, and the fine-tuned policy almost never succeeds. Isolated tests of the execution skills the tasks are built from, with the hidden information supplied, show that the agents can carry out most of the required actions, and our failure analysis finds that execution is not the main bottleneck. Our failure analysis further finds that the agents often stop exploring too early as they make decisions before observing the required evidence for task completion. We also find that agents rarely prevent or repair the disturbances caused by their exploration. Moreover, learning by trial and error remains difficult for most models.",
+      "pdf_url": "https://arxiv.org/abs/2610.10388",
       "comment": "",
       "technologies": [],
       "maturity": "early",
       "confidence": 0.0,
-      "curator_score": 5.7,
+      "curator_score": 5.9,
       "product_potential": [],
       "domain_applications": []
     },
     {
-      "id": "2611.36517",
-      "title": "ZETA: Towards Real-time AGI in the Frontier AAA Game with Zeroth Embodied Task Agent",
+      "id": "2611.38796",
+      "title": "TeleMedBench: Evaluating Clinical Agents in Interactive Online Consultations",
       "authors": [],
       "categories": [
         "cs.AI"
       ],
-      "published": "2026-11-30",
-      "updated": "2026-11-30",
-      "summary": "arXiv:2611.36517v1 Announce Type: new Abstract: Frontier AAA games provide a challenging testbed for artificial general intelligence (AGI), requiring agents to master diverse skills, interact with dynamic environments in real time, and pursue complex objectives over extended temporal horizons. While recent game agents have demonstrated promising capabilities in small-scale games and isolated segments of AAA titles, sustained gameplay remains challenging due to highly state-dependent action semantics and the tension between real-time responsiveness and long-horizon reasoning. To address these challenges, we introduce ZETA (Zeroth Embodied Task Agent), a generalist embodied agent powered by our trained vision-language model, MOSS-ZETA-preview. ZETA adopts a dual-system architecture that decouples fast, reactive control (System 1) from long-horizon reasoning and memory management (System 2), allowing the agent to respond to immediate environmental changes while maintaining persistent task awareness. Furthermore, we introduce a dual-path inference infrastructure that addresses KV cache inconsistency arising from history compression, enabling efficient inference over prolonged interactions. ZETA successfully completes 20 hours of main-story gameplay in Grand Theft Auto V (GTA V) and demonstrates promising cross-game generalization to Grand Theft Auto VI (GTA VI) in live-streamed gameplay. We release our dual-system agent framework and inference infrastructure, with the model weights to follow upon the official model release. As a bonus, we release gameplay trajectories collected by ZETA in GTA VI to facilitate future research on world models.",
-      "pdf_url": "https://arxiv.org/abs/2611.36517",
+      "published": "2026-12-02",
+      "updated": "2026-12-02",
+      "summary": "arXiv:2611.38796v1 Announce Type: new Abstract: Online medical consultations require clinical agents to gather evidence, address patient concerns, and coordinate care across multiple turns. We introduce TeleMedBench, a multi-turn, tool-use benchmark evaluating these capabilities across 996 cases: a public split of 579 cases from NEJM and BMJ case reports and MedEdPORTAL teaching materials (to be publicly released), and a private split of 417 de-identified real-world Chinese teleconsultations. Each case includes a structured patient script combining source-grounded clinical facts, a speaker profile, consultation context, supporting materials, and an explicit patient agenda -- extracted from real consultations, adapted from matched private consultations for case-report scenarios, or derived from MedEdPORTAL role-play guidelines. A patient simulator responds and expresses concerns based on this script, while a doctor agent gathers evidence through dialogue and interacts with an environment supporting information retrieval, structured assessment, and persistent management of orders, referrals, and follow-up plans. We benchmark 12 model families on the public split under text-only and multimodal settings, evaluating Clinical Decisions, Consultation Quality, and Tool Use independently, with Overall success requiring all three to pass. Results reveal a wide gap between clinical competence and end-to-end reliability: even the top configuration in our main public-split comparison achieves only a 23.4% Overall pass rate under multimodal input (22.4% text-only), as models strong on Clinical Decisions frequently falter on Tool Use. At the model level, more extensive questioning correlates with both higher Clinical Decisions pass rates and more moderately misleading or potentially harmful statements, showing that reliable clinical agents must jointly achieve sound care planning, accurate communication, and dependable execution.",
+      "pdf_url": "https://arxiv.org/abs/2611.38796",
       "comment": "",
       "technologies": [],
       "maturity": "early",
@@ -213,16 +251,16 @@
       "domain_applications": []
     },
     {
-      "id": "2611.36621",
-      "title": "How Well Do Clinical Foundation Models Leverage Structured Health Data and Waveforms?",
+      "id": "2611.41910",
+      "title": "SelfGuard: Self-Supervised Deviation Modeling for Multi-Modal Jailbreak Detection",
       "authors": [],
       "categories": [
         "cs.AI"
       ],
-      "published": "2026-11-30",
-      "updated": "2026-11-30",
-      "summary": "arXiv:2611.36621v1 Announce Type: new Abstract: Multimodal Medical Large Language Models (MedLLMs) are increasingly being explored in various healthcare settings. So far, existing efforts have predominantly focused on integrating structured electronic health records (EHR) with medical imaging and text data. However, relatively little is known about the capability of such models to jointly leverage paired EHR data and physiological waveforms. This is particularly important given the broad real-world usage and availability of waveforms for diagnosis, monitoring, and risk assessment. In this work, WavEHR, we perform a systematic evaluation of open-source MedLLMs in this underexplored yet clinically relevant multimodal setting. We leverage two large-scale, publicly available patient datasets containing complementary ECG and PPG waveform modalities and examine conditional modality lift, i.e., the change in task performance when waveform inputs are added to EHR-only baselines. We find that the lift is inconsistent: open-source MedLLMs exhibit varied multimodal integration capabilities across EHR and waveform data. Further, we conduct counterfactual analyses to disentangle the contribution of the physiological information from the addition of an input modality. Additionally, through layer-wise attention analysis and linear probing of intermediate representations, we find that MedLLMs generally allocate more attention to EHR text inputs than to waveform tokens, and that waveform-directed attention does not consistently align with performance gains. Finally, we investigate multimodal in-context learning as a training-free adaptation strategy and find that a few labeled waveform-EHR examples can improve multimodal performance. Overall, WavEHR provides a systematic characterization of MedLLMs' ability to jointly leverage EHR data and waveforms, highlighting limitations and identifying opportunities for better multimodal learning.",
-      "pdf_url": "https://arxiv.org/abs/2611.36621",
+      "published": "2026-12-02",
+      "updated": "2026-12-02",
+      "summary": "arXiv:2611.41910v1 Announce Type: new Abstract: Multi-modal large language models (MLLMs) achieve strong vision-language reasoning ability but remain vulnerable to jailbreak attacks that exploit subtle cross-modal cues to bypass safety mechanisms. Detecting such attacks is difficult because harmful data are scarce and rapidly evolving, while detectors trained on known patterns often fail to generalize. In this paper, we cast multi-modal jailbreak detection as self-supervised deviation modeling and learn generalizable deviation signals from benign data only. We propose SelfGuard, a self-supervised framework, which models benign multi-modal regularities and learns to score structured violations via controlled pseudo-harmful deviations. SelfGuard synthesizes pseudo-harmful samples via controlled transformations that target three signature cues, cross-modal semantic inconsistency, format manipulation, and semantic toxicity. It then learns complementary deviation statistics through multi-task self-supervised learning, including misalignment discrimination, reconstruction-based toxicity modeling, and contrastive format modeling. At inference, SelfGuard performs multi-view deviation estimation by aggregating task-specific deviation scores to identify departures from benign multi-modal regularities. Extensive experiments on various benchmarks show the effectiveness of our method. The code is available at https://github.com/jingchenchen/SelfGuard.",
+      "pdf_url": "https://arxiv.org/abs/2611.41910",
       "comment": "",
       "technologies": [],
       "maturity": "early",
@@ -232,116 +270,78 @@
       "domain_applications": []
     },
     {
-      "id": "2611.36634",
-      "title": "Temporal Expert Caching for Accelerating Inference in MoE Diffusion Language Models",
-      "authors": [],
-      "categories": [
-        "cs.CL"
-      ],
-      "published": "2026-11-30",
-      "updated": "2026-11-30",
-      "summary": "arXiv:2611.36634v1 Announce Type: cross Abstract: Diffusion models have become the industry standard for image and video generation, with properties such as parallel decoding and bidirectional context distinguishing them from classical autoregressive alternatives. Diffusion language models (DLMs) bring the same principles to text, and recent models are competitive with autoregressive ones on code and mathematical reasoning. Sparse mixture-of-experts (MoE) variants such as the LLaDA series make these models more practical, offering large-model quality at a fraction of the per-token compute. On memory-constrained GPUs such as 12 GB consumer cards, however, the ~32 GB of expert weights do not fit, and each of the dozens of denoising steps reloads them from host memory. Weight transfer, not compute, then dominates generation time. We identify two properties of iterative denoising that make most of this cost avoidable: between consecutive steps, per-token hidden states barely change (cosine similarity 0.97), and each layer routes to nearly the same set of experts (Jaccard overlap 0.94-0.97). We exploit this temporal locality with three mechanisms: per-expert output caching that skips unchanged tokens, temporal weight prefetching driven by previous-step routing, and a CPU SwiGLU fallback for misses. Across two LLaDA-mini models, two GPU architectures (L40S and A6000), and seven benchmarks, the combined system is a median 9x faster end-to-end than HF Accelerate at a 12 GB budget, with task accuracy preserved within run-to-run variance.",
-      "pdf_url": "https://arxiv.org/abs/2611.36634",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.7,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2611.36731",
-      "title": "W$^3$Gaze VQA: Do Vision Large Language Models Know Who Looks at What, and When?",
-      "authors": [],
-      "categories": [
-        "cs.CV"
-      ],
-      "published": "2026-11-30",
-      "updated": "2026-11-30",
-      "summary": "arXiv:2611.36731v1 Announce Type: new Abstract: Social gaze understanding goes beyond the prediction of gaze direction. It requires knowing who is looking at what and how shared attention changes among people over time. Vision Large Language Models (VLLMs) can answer such questions. However, current gaze benchmarks do not test their capability since they mainly concentrate on gaze localisation in static images or use automatically annotated datasets, while overlooking the temporal nature of attention changes. In this work, we introduce W$^3$Gaze VQA, the first manually annotated video benchmark for social and temporal gaze reasoning, asking who looks at what and when. The dataset consists of 381 video clips, with around 7K manually annotated key frames that yield around 640K frame-level QA pairs across nine question types with around 16K video-level temporal questions. All appearance, gaze, and social attention annotations were created and verified by human annotators. We also provide ground truth corrections for the gaze annotations of 50 ChildPlay videos. Finally, we introduce a training-free gaze tracking agent that needs 85% fewer estimator calls than estimating gaze in every frame. Across 16 VLLMs, the strongest model answers only 41% of the questions correctly, and average accuracy falls from 32% on frame-level questions to 21% on temporal questions, showing that following gaze attention through time remains an open challenge. The code is publicly available at https://github.com/shayan137/GazeVQA.",
-      "pdf_url": "https://arxiv.org/abs/2611.36731",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.7,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2611.36732",
-      "title": "MedFrame-R1: Reliable Reinforcement Learning Framework for a Baseline Medical MLLM with Multimodal Reasoning",
-      "authors": [],
-      "categories": [
-        "cs.CV"
-      ],
-      "published": "2026-11-30",
-      "updated": "2026-11-30",
-      "summary": "arXiv:2611.36732v1 Announce Type: new Abstract: Reinforcement learning (RL) with rewards from LLM judges is increasingly used to improve medical multimodal large language models (MLLMs), yet the reliability and reproducibility of these pipelines remain insufficiently examined. We identify four fundamental limitations: uninformative reward groups when sampled answers receive identical scores, reward exploitation through listing multiple possible answers or repetitive reasoning, insufficient domain knowledge in the starting model, and evaluation bias from reliance on a single judge. We introduce MedFrame-R1, an open-source framework in an effort to make medical MLLM reinforcement learning more reliable and reproducible. MedFrame-R1 measures and addresses the aforementioned limitations of existing medical MLLMs through four complementary components: dynamic sampling based on judge decisions, an embedding gate and length reward to discourage reward exploitation, a supervised cold start with chain-of-thought (CoT) reasoning, and an evaluation protocol. In a fair comparison with state-of-the-art (SoTA) medical MLLMs, averaged over the 4B and 8B/9B variants and 17 medical benchmarks, MedFrame-R1 achieves 1.5 macro and 3.3 micro average points over the existing SoTA on Qwen3-VL, and 3.0 macro and 5.2 micro average points over Qwen3.5, where only its RL stage is used. Code and models are publicly available at https://github.com/shayan137/MedFrame-R1.",
-      "pdf_url": "https://arxiv.org/abs/2611.36732",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.7,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2611.37309",
-      "title": "MERLIN-DDx: Learning Clinical Diagnostic Reasoning from Reference-Filtered Traces",
+      "id": "2611.38041",
+      "title": "LongEarth-Seek: Keeping Long-Horizon Remote Sensing Reasoning on Track through Process-Guided Evidence Seeking",
       "authors": [],
       "categories": [
         "cs.AI"
       ],
-      "published": "2026-11-30",
-      "updated": "2026-11-30",
-      "summary": "arXiv:2611.37309v1 Announce Type: cross Abstract: Large language models reason step by step in mathematics and code, but in clinical differential diagnosis (DDx) they still map notes straight to answers. One reason is that the supervision needed to teach clinical reasoning is largely missing, because clinical notes record conclusions rather than the reasoning traces behind them. We present a four-stage generator-verifier pipeline that builds this supervision. It generates diagnostic reasoning traces over real hospital admissions and checks the structured answer of every intermediate step against an external clinical reference (WikiDoc) and the recorded patient outcome (MIMIC-IV). The result is MERLIN-DDx, a dataset of 124,510 stage records over 10,400 admissions whose discharge diagnosis WikiDoc covers, of which 117,580 carry a verifier score; clinicians confirm the reference diagnosis in 77% of reviewed cases (inter-rater kappa = 0.91). We evaluate two admission-time tasks, differential diagnosis and ICD coding, predicting discharge codes from what was known on arrival. This is harder than coding finished discharge summaries, and closer to real decision support. Fine-tuning Qwen3 models (0.6B-32B) on MERLIN-DDx improves long-tail ICD performance (macro-F1) over the untuned base at every scale. Case-matched label-only controls, trained on the same cases and gold codes without traces, isolate what the traces add: 1.7 to 6.9 macro-F1 points at every scale, though not consistently on micro-F1. A data ablation at 8B shows macro-F1 rising with verifier-filter strictness, although stricter filtering retains fewer traces. An error analysis shows the gain reaches every frequency stratum and is especially large on low-frequency codes, which are improved but not solved. We release the dataset, pipeline, and prompts.",
-      "pdf_url": "https://arxiv.org/abs/2611.37309",
+      "published": "2026-12-02",
+      "updated": "2026-12-02",
+      "summary": "arXiv:2611.38041v1 Announce Type: cross Abstract: Understanding long-term surface change from remote sensing imagery requires identifying critical observations and maintaining coherent reasoning across extended temporal sequences. However, existing approaches face two fundamental challenges: attention dispersion, where sparse but decisive change evidence is diluted by redundant or seasonal observations, and attention drift, where repeated inspections can shift the search away from the target region or the original task. To address these challenges, we propose LongEarth-Seek, a vision-language agent for process-guided active evidence seeking. Specifically, Dual-Path Temporal Selection identifies critical change observations through relation-guided temporal comparisons, distinguishing meaningful transitions from seasonal variations. Same-region Tracking anchors observations across dates to a consistent geographic target, preventing spatial drift during long-horizon evidence seeking. These components are integrated through Process-guided Memory, which maintains verified and unresolved change relations to guide subsequent observations and progressively refine the evolving interpretation. We further introduce LES-Bench, a benchmark covering diverse land-cover types and long-term change dynamics across four progressive reasoning levels. Extensive experiments demonstrate that LongEarth-Seek effectively identifies critical change stages and actively seeks missing observations to refine its interpretation.",
+      "pdf_url": "https://arxiv.org/abs/2611.38041",
       "comment": "",
       "technologies": [],
       "maturity": "early",
       "confidence": 0.0,
-      "curator_score": 5.6,
+      "curator_score": 5.7,
       "product_potential": [],
       "domain_applications": []
     },
     {
-      "id": "2608.07154",
-      "title": "Representation Handoffs for OpenArm-Based Laboratory Mobile Manipulation",
+      "id": "2611.39488",
+      "title": "DOMINO: A Cause-and-Effect-Aware Graph-based Agent and Real-World Benchmark for Physically Plausible Multi-Turn Image Editing",
       "authors": [],
       "categories": [
         "cs.AI"
       ],
-      "published": "2026-11-30",
-      "updated": "2026-11-30",
-      "summary": "arXiv:2608.07154v2 Announce Type: replace-cross Abstract: Open-source robotics and foundation models have lowered the barrier to embodied AI, yet language-guided laboratory automation still requires reliable alignment from instructions and observations to safe actions. This field report presents an OpenArm-based mobile manipulation prototype for laboratory-style tasks, built by integrating dual OpenArm manipulators with a mobile base, vertical slide, RGB-D sensing, lidar-based mapping, ROS2/MoveIt execution, and profile-defined skill interfaces. The system is organized around representation handoffs: natural language requests are constrained into registered skill calls, sensor observations are grounded into maps and object poses, object priors provide role and skill constraints, and runtime bindings compile validated skills into executable motion goals. We use dry-run traces and startup checks to evaluate this integration path, showing how the prototype exposes missing calibration, incomplete object assets, and unfinished real-scene visual grounding as explicit deployment blockers. These intermediate representations serve as practical debugging interfaces for integrating language, perception, planning, and robot safety in embodied systems.",
-      "pdf_url": "https://arxiv.org/abs/2608.07154",
+      "published": "2026-12-02",
+      "updated": "2026-12-02",
+      "summary": "arXiv:2611.39488v1 Announce Type: cross Abstract: Instruction-guided image editors can perform requested edits while overlooking their physical consequences. In multi-turn editing, these consequences depend on states established by earlier edits, requiring both physical updates and state preservation. To this end, we propose DOMINO, a training-free, cause-and-effect-aware graph-based agent for physically plausible multi-turn image editing. Our framework consists of two stages: cause-and-effect-aware planning (Stage 1) and physically plausible image editing (Stage 2). In Stage 1, Weaver builds a scene graph of physical states and interactions to support reasoning about physical consequences. Using this graph, Forecaster infers these consequences and constructs an editing plan specifying which attributes to update or preserve. Sentinel reviews the plan for physical plausibility and conflicts between update and preservation requirements, providing feedback for refinement. In Stage 2, Consequence-to-Region Attention (CRA) translates the reviewed plan into spatial guidance for a frozen editor. Each edited image provides the scene state for planning the next turn. We further construct DOMINO-Bench, a real-world benchmark comprising 151 editing sequences with single- and mixed-physics scenarios. It uses photographed outcomes to evaluate physical consequences and cause-and-effect continuity, testing how earlier changes affect later outcomes. Together, the framework and benchmark connect physical reasoning, spatial edit control, and real-world evaluation of state consistency across successive edits.",
+      "pdf_url": "https://arxiv.org/abs/2611.39488",
       "comment": "",
       "technologies": [],
       "maturity": "early",
       "confidence": 0.0,
-      "curator_score": 5.6,
+      "curator_score": 5.7,
       "product_potential": [],
       "domain_applications": []
     },
     {
-      "id": "2611.36000",
-      "title": "Identity-Conditioned Video Retrieval from Reference Photos and Descriptions",
+      "id": "2611.39967",
+      "title": "ViBES: Learning Budgeted Multimodal Evidence Selection for Agentic Reasoning",
       "authors": [],
       "categories": [
-        "cs.CV"
+        "cs.AI"
       ],
-      "published": "2026-11-30",
-      "updated": "2026-11-30",
-      "summary": "arXiv:2611.36000v1 Announce Type: new Abstract: Retrieving video shots in which specific people, identified by reference photos, perform particular actions requires jointly reasoning about identity and action. While existing person-centric retrieval benchmarks focus on single-person queries, retrieving interactions between multiple referenced people remains largely unexplored. We introduce CAST (Character-Aware Shot reTrieval), a benchmark for identity-conditioned video retrieval in which queries combine reference photographs with natural-language descriptions of actions or interactions. Built from LSMDC v2, CAST comprises 10,727 training queries and 783 test queries, including 195 multi-person queries, over a gallery of 5,210 test shots. Its hard negatives share either the queried identities or the described action, challenging models to account for both. We further investigate how multimodal embedding models can be adapted to this task by distilling a task-specific reranker and incorporating facial identity supervision during training. The resulting models retrieve shots through precomputed gallery embeddings without explicit face matching at inference. CAST-8B achieves 49.7% mAP, outperforming the strongest face-based baseline by 13.3 percentage points, while CAST-2B achieves 43.3% mAP at 66 ms per query, 1.7x faster than this baseline. Our training more than doubles the mAP of the zero-shot embedding models. On the ITCPR composed person retrieval benchmark, our framework achieves state-of-the-art R@1 and mAP with reranking. We will publicly release the benchmark, associated data, and trained models.",
-      "pdf_url": "https://arxiv.org/abs/2611.36000",
+      "published": "2026-12-02",
+      "updated": "2026-12-02",
+      "summary": "arXiv:2611.39967v1 Announce Type: cross Abstract: Recent advances in agentic retrieval-augmented generation (RAG) enable models to iteratively search and reason over external evidence, while multimodal agents further extend these capabilities through visual inspection. However, selecting relevant image-text records and fine-grained visual evidence under limited tool budgets remains challenging, and how these decisions affect the predictability of answer correctness is not well understood. We introduce ViBES, an open-weight multimodal agent for evidence-grounded reasoning over indexed image-text collections that integrates iterative retrieval, record inspection, and targeted visual cropping. We train the agent through supervised fine-tuning and reinforcement learning using a reward that combines answer correctness with recall of annotated supporting records. We further develop ViBES-Lens, a reasoning-conditioned visual region selector that combines the agent's reasoning state with image-patch features to identify informative regions without bounding-box annotations. We evaluate ViBES on two general-purpose benchmarks, MC-Search and WebQA, and SAGE, a specialized plant-disease benchmark that allows us to examine the value of fine-tuning smaller models for domain-specific reasoning. At the 8B scale, ViBES improves average answer accuracy by 13.6 percentage points and gold-evidence recall by 20.2 points over matched one-shot RAG, with gains largely retained across two external agent harnesses without retraining. Notably, on SAGE, our fine-tuned 8B agent outperforms all evaluated external agents, including a 32B model. ViBES-Lens's single-box variant improves trajectory-level correctness-discrimination AUROC by 0.061 on average across six dataset-model configurations while maintaining comparable accuracy.",
+      "pdf_url": "https://arxiv.org/abs/2611.39967",
       "comment": "",
       "technologies": [],
       "maturity": "early",
       "confidence": 0.0,
-      "curator_score": 5.6,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2611.41807",
+      "title": "Can Small Language Models Be Fine-Tuned to Reliably Reason about Cardinal Directions?",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-02",
+      "updated": "2026-12-02",
+      "summary": "arXiv:2611.41807v1 Announce Type: cross Abstract: Cohn and Blackwell (2024, 2025) found that small language models achieve substantially lower accuracy than large language models on cardinal direction reasoning tasks. This capability gap poses a substantial barrier to deploying spatially-aware autonomous agents on resource-constrained edge devices (e.g., real-time embodied robotics and local navigation agents). In this paper, we investigate whether small language models can be fine-tuned to reliably perform cardinal direction reasoning. Through a controlled, 11-part diagnostic ablation study on the benchmark of Cohn and Blackwell (2024) (hereafter referred to as the COSIT-CD benchmark), we evaluate a 1-billion-parameter model (gemma-3-1b-it) to reverse-engineer its spatial learning mechanics. We discover that text-based small language models do not possess an inherent capacity for cardinal direction reasoning; rather, their spatial deduction relies heavily on discrete syntactic pattern matching. We demonstrate that while In-Context Learning and generic spatial datasets (StepGame) fail to bridge this reasoning gap, targeted weight updates can teach the model to correctly apply conflicting spatial rules and ignore irrelevant vocabulary. Ultimately, we define the \"Minimum Viable Dataset\", a rigorously curated framework designed to isolate the exact syntactic thresholds required for cardinal direction reasoning. By explicitly mapping these syntactic structures, our model trained on this dataset achieves 100.00% accuracy on the COSIT-CD benchmark, demonstrating that reliable, domain-specific spatial logic can be embedded directly into highly constrained architectures. All scripts, datasets, and experimental results are publicly available at our GitHub repository (https://github.com/EncodedMind/Can-Small-Language-Models-reason-about-cardinal-directions).",
+      "pdf_url": "https://arxiv.org/abs/2611.41807",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
       "product_potential": [],
       "domain_applications": []
     }
@@ -358,57 +358,27 @@
       ]
     },
     {
+      "name": "ViT",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Self-Supervised",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
       "name": "Multimodal",
-      "papers": 1,
-      "maturity": "early",
-      "confidence": 0.5,
-      "trend": "emerging",
-      "applications": [
-        "general AI"
-      ]
-    },
-    {
-      "name": "Multi-Agent",
-      "papers": 1,
-      "maturity": "early",
-      "confidence": 0.5,
-      "trend": "emerging",
-      "applications": [
-        "general AI"
-      ]
-    },
-    {
-      "name": "Reinforcement Learning",
-      "papers": 1,
-      "maturity": "early",
-      "confidence": 0.5,
-      "trend": "emerging",
-      "applications": [
-        "general AI"
-      ]
-    },
-    {
-      "name": "MoE",
-      "papers": 1,
-      "maturity": "early",
-      "confidence": 0.5,
-      "trend": "emerging",
-      "applications": [
-        "general AI"
-      ]
-    },
-    {
-      "name": "RAG",
-      "papers": 1,
-      "maturity": "early",
-      "confidence": 0.5,
-      "trend": "emerging",
-      "applications": [
-        "general AI"
-      ]
-    },
-    {
-      "name": "Diffusion",
       "papers": 1,
       "maturity": "early",
       "confidence": 0.5,
