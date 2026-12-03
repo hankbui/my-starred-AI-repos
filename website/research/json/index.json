@@ -1,10 +1,10 @@
 {
   "meta": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "papers_tracked": 15,
-    "technologies_discovered": 4,
+    "technologies_discovered": 7,
     "opportunities_identified": 0,
-    "last_update": "2026-12-02 00:08 UTC",
+    "last_update": "2026-12-03 05:26 UTC",
     "backend": "llm7",
     "model": "Research Curator v1"
   },
@@ -13,17 +13,17 @@
     {
       "id": "new_technologies",
       "title": "New Technologies",
-      "value": "4",
+      "value": "7",
       "label": "discovered this scan",
-      "detail": "RL, ViT, Self-Supervised, Multimodal",
+      "detail": "RL, Quantization, MoE, Multimodal, ViT, Vision-Language, Self-Supervised",
       "color": "accent"
     },
     {
       "id": "emerging_trends",
       "title": "Emerging Trends",
-      "value": "4",
+      "value": "7",
       "label": "active trend clusters",
-      "detail": "RL, ViT, Self-Supervised, Multimodal",
+      "detail": "RL, Quantization, MoE, Multimodal, ViT",
       "color": "green"
     },
     {
@@ -53,7 +53,7 @@
     {
       "id": "most_innovative",
       "title": "Most Innovative",
-      "value": "4",
+      "value": "7",
       "label": "early-stage technologies",
       "detail": "",
       "color": "blue"
@@ -71,6 +71,25 @@
       "updated": "2026-12-02",
       "summary": "arXiv:2611.39100v1 Announce Type: new Abstract: A correct final answer can conceal errors in a multimodal foundation model's intermediate reasoning, yet final-answer rewards provide no direct feedback on these errors. We introduce VideoVera, an annotation-driven pipeline that generates video question-answer pairs and verifiable reasoning traces from existing dataset annotations. Across eight spatial, temporal, and route reasoning tasks, task-specific rules convert action segments, 3D object locations, camera poses, and navigation trajectories into reference answers and ordered reasoning steps. These traces enable deterministic checking of model-generated steps and support both process evaluation and graded reinforcement learning rewards, without per-example manual or LLM-based trace annotation. Using this pipeline, we construct VideoVera-27k for GRPO fine-tuning of Qwen3-VL-8B-Instruct and VideoVera-Bench, a benchmark of 1,000 examples with sampled human quality checks. Our trained model achieves the highest MCQ accuracy (55.8%) and joint trace-and-answer accuracy (22.9%) among evaluated models on VideoVera-Bench, with transfer gains on selected external spatial and temporal reasoning tasks. We plan to release the model weights and source code.",
       "pdf_url": "https://arxiv.org/abs/2611.39100",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.2,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2611.41874",
+      "title": "Millie 2: Streaming a 177-Billion-Parameter Language Model on Phones at Million-Token Context",
+      "authors": [],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
+      "summary": "arXiv:2611.41874v2 Announce Type: replace Abstract: Millie 2 runs a 177-billion-parameter language model with a million-token context on a phone with 12 GB of RAM. At that length, its compressed weights and attention data occupy 69.5 GB. On an iPhone 18 Pro, it generates 14.1 tokens/s at short context and 9.9 tokens/s when answering a question about a million-token document. Millie 2 streams model weights by predicting which experts a layer will use and favoring experts whose weights are already in RAM. We propose Residency-Biased Attention (RBA) for streaming attention data. Millie 2 uses an earlier layer's state to score a compact index of the full history, giving a bonus to blocks whose keys and values are already in RAM. The model fetches missing blocks while earlier layers compute. The destination layer then computes attention with the per-token keys and values of its selected blocks. To recover model quality, we keep the compressed weights fixed and train their shared scales under the same expert-selection constraints used on the phone. The resulting model scores close to its parent across reasoning, coding, instruction-following, and agentic benchmarks. We also evaluate browser and Android agents with model inference on the phones. These methods make it practical to run a large language model at long context on a phone even when its compressed weights and attention history together far exceed the phone's RAM. We release the model weights and inference code.",
+      "pdf_url": "https://arxiv.org/abs/2611.41874",
       "comment": "",
       "technologies": [],
       "maturity": "early",
@@ -175,6 +194,25 @@
       "domain_applications": []
     },
     {
+      "id": "2607.20981",
+      "title": "Beyond Independent Optimization: Compression, MoE Routing, and Quantization Interactions in Multimodal Edge Intelligence",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
+      "summary": "arXiv:2607.20981v2 Announce Type: replace Abstract: Large vision-language models (VLMs), multimodal large language models (MLLMs), and sparse mixture-of-experts (MoE) architectures face growing costs in moving, storing, routing, and quantizing multimodal representations under tight latency, memory, and energy budgets. This paper surveys over 100 works on efficient multimodal intelligence across five themes: visual token compression, token management in MLLMs and video, KV-cache optimisation, MoE routing and quantization, and hardware-aware edge deployment. A cross-stage framework distinguishes relationships supported by direct evidence from indirect evidence and open questions. We complement the survey with two empirical studies. First, evaluations on DeepSeek-VL2-Tiny, InternVL3.5-30B-A3B, Qwen3.5-35B-A3B, and Qwen3.5-122B-A10B across ScienceQA, MMMU-Pro, and MathVista show that L2-based visual-token selection consistently causes less expert-routing change than random selection across tested pruning budgets. However, lower routing change does not consistently yield higher task accuracy. Second, we introduce Temporal Routing Consistency (TRC), a measure of expert-assignment overlap across adjacent visual inputs. Sequence-order and clip-coherence controls validate its expected response on DeepSeek-VL2-Tiny and InternVL3.5-30B-A3B, but natural TRC variation shows no reliable association with answer correctness in either sample. Finally, we synthesise key design tensions in deployable multimodal systems: accuracy versus token budget, static versus adaptive compression, routing efficiency versus expert collapse, low-bit serving versus modality-specific degradation, and benchmark convenience versus end-to-end edge realism. The survey highlights the need to evaluate how efficiency interventions at one stage affect downstream model behaviour.",
+      "pdf_url": "https://arxiv.org/abs/2607.20981",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.0,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
       "id": "2611.39374",
       "title": "Humanity's First Exam: Measuring the Reliability Floor of LLMs",
       "authors": [],
@@ -223,6 +261,25 @@
       "updated": "2026-12-02",
       "summary": "arXiv:2610.10388v2 Announce Type: replace-cross Abstract: Recent advances in multimodal foundation models have made them capable generalist physical agents for a range of manipulation tasks. However, successful operation in an unfamiliar environment may require an agent to seek task-relevant information through interaction when it is absent from the observations: it may need to determine where a relevant object is, inspect an unobserved property, or discover the effect of an unfamiliar tool. We thus introduce RoboQuest, a benchmark for goal-directed embodied exploration, where agents must actively acquire task-relevant information through physical interaction, use the resulting evidence to adapt subsequent actions, and autonomously decide when to commit to task completion. RoboQuest comprises ten mobile manipulation tasks centered on three forms of uncertainty: search, manipulation-based inspection, and interactive testing. We evaluate six frontier multimodal agents and two smaller open models through a common visuomotor interface, as well as a $\\pi_{0.5}$ policy fine-tuned on the full-episode demonstrations we release. The best agent succeeds in only 24% of the episodes, and the fine-tuned policy almost never succeeds. Isolated tests of the execution skills the tasks are built from, with the hidden information supplied, show that the agents can carry out most of the required actions, and our failure analysis finds that execution is not the main bottleneck. Our failure analysis further finds that the agents often stop exploring too early as they make decisions before observing the required evidence for task completion. We also find that agents rarely prevent or repair the disturbances caused by their exploration. Moreover, learning by trial and error remains difficult for most models.",
       "pdf_url": "https://arxiv.org/abs/2610.10388",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.9,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2611.06433",
+      "title": "DreamRealm: Exploring and Materializing Hallucination Worlds for Trustworthy Vision-Language Models",
+      "authors": [],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
+      "summary": "arXiv:2611.06433v4 Announce Type: replace Abstract: Multimodal large language models (MLLMs) remain prone to visual hallucinations when correct responses depend on subtle visual details. One line of post-training methods constructs visual contrasts through image retrieval, generation, or editing to improve fine-grained perception. However, these contrasts are not built around the model's own hallucinations, making it difficult to ensure that supervision targets its actual perceptual confusions. Another line suppresses hallucinated outputs through response correction or preference learning under fixed image conditions. We introduce DreamRealm, a post-training framework that explores diverse latent hallucinated responses, minimally edits original images to make them valid, and trains the model to assign each response to its supporting image. Our data construction pipeline, RealmForgePipe, mines observed and latent hallucinations from a target model and materializes them through image editing. Using hallucinations mined separately from each target model studied in this work, we construct the Realized Hallucination Dataset (RealmSet). Our training objective, RealmMatch, constructs a likelihood score matrix across image-response combinations and combines supervised fine-tuning on matched image-response pairs with bidirectional contrastive losses to reinforce correct matches and suppress mismatches. Across three target models and six visual perception and hallucination benchmarks, DreamRealm improves performance in 16 of 18 model-benchmark settings. On Qwen3.5-9B, DreamRealm improves aAcc on the hallucination benchmark HallusionBench by 8.4 percentage points. We will release code, weights, and RealmSet upon publication.",
+      "pdf_url": "https://arxiv.org/abs/2611.06433",
       "comment": "",
       "technologies": [],
       "maturity": "early",
@@ -287,68 +344,41 @@
       "curator_score": 5.7,
       "product_potential": [],
       "domain_applications": []
-    },
-    {
-      "id": "2611.39488",
-      "title": "DOMINO: A Cause-and-Effect-Aware Graph-based Agent and Real-World Benchmark for Physically Plausible Multi-Turn Image Editing",
-      "authors": [],
-      "categories": [
-        "cs.AI"
-      ],
-      "published": "2026-12-02",
-      "updated": "2026-12-02",
-      "summary": "arXiv:2611.39488v1 Announce Type: cross Abstract: Instruction-guided image editors can perform requested edits while overlooking their physical consequences. In multi-turn editing, these consequences depend on states established by earlier edits, requiring both physical updates and state preservation. To this end, we propose DOMINO, a training-free, cause-and-effect-aware graph-based agent for physically plausible multi-turn image editing. Our framework consists of two stages: cause-and-effect-aware planning (Stage 1) and physically plausible image editing (Stage 2). In Stage 1, Weaver builds a scene graph of physical states and interactions to support reasoning about physical consequences. Using this graph, Forecaster infers these consequences and constructs an editing plan specifying which attributes to update or preserve. Sentinel reviews the plan for physical plausibility and conflicts between update and preservation requirements, providing feedback for refinement. In Stage 2, Consequence-to-Region Attention (CRA) translates the reviewed plan into spatial guidance for a frozen editor. Each edited image provides the scene state for planning the next turn. We further construct DOMINO-Bench, a real-world benchmark comprising 151 editing sequences with single- and mixed-physics scenarios. It uses photographed outcomes to evaluate physical consequences and cause-and-effect continuity, testing how earlier changes affect later outcomes. Together, the framework and benchmark connect physical reasoning, spatial edit control, and real-world evaluation of state consistency across successive edits.",
-      "pdf_url": "https://arxiv.org/abs/2611.39488",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.7,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2611.39967",
-      "title": "ViBES: Learning Budgeted Multimodal Evidence Selection for Agentic Reasoning",
-      "authors": [],
-      "categories": [
-        "cs.AI"
-      ],
-      "published": "2026-12-02",
-      "updated": "2026-12-02",
-      "summary": "arXiv:2611.39967v1 Announce Type: cross Abstract: Recent advances in agentic retrieval-augmented generation (RAG) enable models to iteratively search and reason over external evidence, while multimodal agents further extend these capabilities through visual inspection. However, selecting relevant image-text records and fine-grained visual evidence under limited tool budgets remains challenging, and how these decisions affect the predictability of answer correctness is not well understood. We introduce ViBES, an open-weight multimodal agent for evidence-grounded reasoning over indexed image-text collections that integrates iterative retrieval, record inspection, and targeted visual cropping. We train the agent through supervised fine-tuning and reinforcement learning using a reward that combines answer correctness with recall of annotated supporting records. We further develop ViBES-Lens, a reasoning-conditioned visual region selector that combines the agent's reasoning state with image-patch features to identify informative regions without bounding-box annotations. We evaluate ViBES on two general-purpose benchmarks, MC-Search and WebQA, and SAGE, a specialized plant-disease benchmark that allows us to examine the value of fine-tuning smaller models for domain-specific reasoning. At the 8B scale, ViBES improves average answer accuracy by 13.6 percentage points and gold-evidence recall by 20.2 points over matched one-shot RAG, with gains largely retained across two external agent harnesses without retraining. Notably, on SAGE, our fine-tuned 8B agent outperforms all evaluated external agents, including a 32B model. ViBES-Lens's single-box variant improves trajectory-level correctness-discrimination AUROC by 0.061 on average across six dataset-model configurations while maintaining comparable accuracy.",
-      "pdf_url": "https://arxiv.org/abs/2611.39967",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.7,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2611.41807",
-      "title": "Can Small Language Models Be Fine-Tuned to Reliably Reason about Cardinal Directions?",
-      "authors": [],
-      "categories": [
-        "cs.AI"
-      ],
-      "published": "2026-12-02",
-      "updated": "2026-12-02",
-      "summary": "arXiv:2611.41807v1 Announce Type: cross Abstract: Cohn and Blackwell (2024, 2025) found that small language models achieve substantially lower accuracy than large language models on cardinal direction reasoning tasks. This capability gap poses a substantial barrier to deploying spatially-aware autonomous agents on resource-constrained edge devices (e.g., real-time embodied robotics and local navigation agents). In this paper, we investigate whether small language models can be fine-tuned to reliably perform cardinal direction reasoning. Through a controlled, 11-part diagnostic ablation study on the benchmark of Cohn and Blackwell (2024) (hereafter referred to as the COSIT-CD benchmark), we evaluate a 1-billion-parameter model (gemma-3-1b-it) to reverse-engineer its spatial learning mechanics. We discover that text-based small language models do not possess an inherent capacity for cardinal direction reasoning; rather, their spatial deduction relies heavily on discrete syntactic pattern matching. We demonstrate that while In-Context Learning and generic spatial datasets (StepGame) fail to bridge this reasoning gap, targeted weight updates can teach the model to correctly apply conflicting spatial rules and ignore irrelevant vocabulary. Ultimately, we define the \"Minimum Viable Dataset\", a rigorously curated framework designed to isolate the exact syntactic thresholds required for cardinal direction reasoning. By explicitly mapping these syntactic structures, our model trained on this dataset achieves 100.00% accuracy on the COSIT-CD benchmark, demonstrating that reliable, domain-specific spatial logic can be embedded directly into highly constrained architectures. All scripts, datasets, and experimental results are publicly available at our GitHub repository (https://github.com/EncodedMind/Can-Small-Language-Models-reason-about-cardinal-directions).",
-      "pdf_url": "https://arxiv.org/abs/2611.41807",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.7,
-      "product_potential": [],
-      "domain_applications": []
     }
   ],
   "technologies": [
     {
       "name": "RL",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Quantization",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "MoE",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Multimodal",
       "papers": 1,
       "maturity": "early",
       "confidence": 0.5,
@@ -368,7 +398,7 @@
       ]
     },
     {
-      "name": "Self-Supervised",
+      "name": "Vision-Language",
       "papers": 1,
       "maturity": "early",
       "confidence": 0.5,
@@ -378,7 +408,7 @@
       ]
     },
     {
-      "name": "Multimodal",
+      "name": "Self-Supervised",
       "papers": 1,
       "maturity": "early",
       "confidence": 0.5,
