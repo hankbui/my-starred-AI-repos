@@ -281,56 +281,186 @@ function getRepoThumbnail(repo) {
     return `https://opengraph.githubassets.com/${repo.id || 1}/${encodeURIComponent(repo.owner)}/${encodeURIComponent(repo.repo_name)}`;
 }
 
-function renderBasicMarkdown(text) {
-    let html = text
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-    html = html
-        .replace(/```[\s\S]*?```/g, '<pre><code>[code block]</code></pre>')
-        .replace(/`([^`]+)`/g, '<code>$1</code>')
-        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-        .replace(/__([^_]+)__/g, '<strong>$1</strong>')
-        .replace(/\*([^*]+)\*/g, '<em>$1</em>')
-        .replace(/_([^_]+)_/g, '<em>$1</em>')
-        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
-        .replace(/^### (.+)/gm, '<h6>$1</h6>')
-        .replace(/^## (.+)/gm, '<h5>$1</h5>')
-        .replace(/^# (.+)/gm, '<h4>$1</h4>')
-        .replace(/^\s*[-*]\s+(.+)/gm, '• $1');
-    const parts = html.split(/\n\n+/);
-    return parts.map(p => {
-        const t = p.trim();
-        if (!t) return '';
-        if (/^<h[456]/.test(t) || /^<pre/.test(t)) return t;
-        return `<p>${t}</p>`;
-    }).join('\n');
+// ── README rendering ──────────────────────────────────────────────────────
+// README sources are messy: cached excerpts may contain raw HTML and the
+// GitHub fallback returns raw Markdown (often wrapped in HTML divs/badges).
+// Everything is normalised to plain text first, then rendered from Markdown
+// into a small, safe HTML subset so no markup leaks into the visible text.
+
+const README_RENDER_LIMIT = 6000;
+
+function decodeHtmlEntities(text) {
+    return text
+        .replace(/&lt;/gi, '<')
+        .replace(/&gt;/gi, '>')
+        .replace(/&quot;/gi, '"')
+        .replace(/&#0*39;|&apos;/gi, "'")
+        .replace(/&nbsp;/gi, ' ')
+        .replace(/&amp;/gi, '&');
 }
 
-async function fetchReadmeFallback(repo, readmeEl) {
-    const branch = repo.default_branch || 'main';
-    const url = `https://raw.githubusercontent.com/${repo.owner}/${repo.repo_name}/${branch}/README.md`;
-    try {
-        const res = await fetch(url);
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const text = await res.text();
-        const cleaned = text
-            .replace(/\r\n/g, '\n')
-            .replace(/<!--[\s\S]*?-->/g, '')
-            .replace(/!\[[^\]]*\]\([^)]+\)/g, '')
-            .replace(/<img[^>]*>/gi, '');
-        const lines = cleaned.split('\n').filter(l => l.trim());
-        let excerpt = '';
-        let count = 0;
-        for (const line of lines) {
-            if (count > 300) break;
-            excerpt += line + '\n';
-            count++;
-        }
-        readmeEl.innerHTML = renderBasicMarkdown(excerpt.trim());
-    } catch {
-        readmeEl.innerHTML = '<span class="drawer-muted">README preview unavailable.</span>';
+function stripReadmeHtml(text) {
+    return text
+        .replace(/<!--[\s\S]*?-->/g, '')
+        .replace(/<(script|style|svg|iframe)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
+        .replace(/<br\s*\/?>(?=\s)/gi, '\n')
+        .replace(/<\/(p|div|h[1-6]|li|tr|section|article|details|summary|blockquote|pre)>/gi, '\n\n')
+        .replace(/<img\b[^>]*>/gi, '')
+        .replace(/!\[[^\]]*\]\([^)]+\)/g, '')
+        .replace(/!\[[^\]]*\]\[[^\]]*\]/g, '')
+        .replace(/\[\]\([^)]+\)/g, '')
+        .replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi, (match, attrs, inner) => {
+            const label = inner.replace(/<[^>]*>/g, '').trim();
+            if (!label) return '';
+            const hrefMatch = attrs.match(/href\s*=\s*["']?([^"'\s>]+)/i);
+            const href = hrefMatch ? decodeHtmlEntities(hrefMatch[1]) : '';
+            return /^(https?:\/\/|mailto:)/i.test(href) ? `[${label}](${href})` : label;
+        })
+        .replace(/<[^>]+>/g, '');
+}
+
+function renderReadmeInline(text) {
+    const codeSpans = [];
+    let html = text.replace(/`([^`\n]+)`/g, (match, code) => {
+        codeSpans.push(`<code>${escapeHtml(code)}</code>`);
+        return `\u0000${codeSpans.length - 1}\u0000`;
+    });
+
+    html = escapeHtml(html);
+    html = html.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, (match, label, rawHref) => {
+        const href = decodeHtmlEntities(rawHref);
+        const safe = /^(https?:\/\/|mailto:|#)/i.test(href) || /^\.{0,2}\//.test(href);
+        if (!safe) return label;
+        return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+    });
+    html = html
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/__([^_]+)__/g, '<strong>$1</strong>')
+        .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>')
+        .replace(/(^|[^_])_([^_\n]+)_/g, '$1<em>$2</em>')
+        .replace(/~~([^~]+)~~/g, '<del>$1</del>');
+    html = html.replace(/\u0000(\d+)\u0000/g, (match, index) => codeSpans[Number(index)] || '');
+    return html;
+}
+
+function renderReadmeMarkdown(markdown) {
+    if (!markdown || !String(markdown).trim()) {
+        return '<span class="drawer-muted">No README preview available.</span>';
     }
+
+    let text = decodeHtmlEntities(stripReadmeHtml(String(markdown).replace(/\r\n?/g, '\n')));
+    if (text.length > README_RENDER_LIMIT) {
+        text = `${text.slice(0, README_RENDER_LIMIT).trimEnd()}\n\n_(preview truncated)_`;
+    }
+
+    const lines = text.split('\n');
+    const blocks = [];
+    let paragraph = [];
+    let i = 0;
+
+    const flushParagraph = () => {
+        if (!paragraph.length) return;
+        blocks.push(`<p>${renderReadmeInline(paragraph.join(' '))}</p>`);
+        paragraph = [];
+    };
+
+    while (i < lines.length) {
+        const line = lines[i];
+
+        const fence = line.match(/^\s*```([^`]*)\s*$/);
+        if (fence) {
+            flushParagraph();
+            const code = [];
+            i += 1;
+            while (i < lines.length && !/^\s*```\s*$/.test(lines[i])) {
+                code.push(lines[i]);
+                i += 1;
+            }
+            if (i < lines.length) i += 1;
+            blocks.push(`<pre><code>${escapeHtml(code.join('\n'))}</code></pre>`);
+            continue;
+        }
+
+        if (!line.trim()) {
+            flushParagraph();
+            i += 1;
+            continue;
+        }
+
+        const heading = line.match(/^\s*(#{1,6})\s+(.+?)\s*#*\s*$/);
+        if (heading) {
+            flushParagraph();
+            const level = Math.min(heading[1].length + 2, 6);
+            blocks.push(`<h${level}>${renderReadmeInline(heading[2])}</h${level}>`);
+            i += 1;
+            continue;
+        }
+
+        if (/^\s*([-*_])\s*\1\s*\1[\s\-*_]*$/.test(line)) {
+            flushParagraph();
+            blocks.push('<hr>');
+            i += 1;
+            continue;
+        }
+
+        if (/^\s*>\s?/.test(line)) {
+            flushParagraph();
+            const quote = [];
+            while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
+                quote.push(lines[i].replace(/^\s*>\s?/, ''));
+                i += 1;
+            }
+            blocks.push(`<blockquote>${renderReadmeInline(quote.join(' '))}</blockquote>`);
+            continue;
+        }
+
+        const listMatch = line.match(/^\s*([-*+]|\d+[.)])\s+(.+)$/);
+        if (listMatch) {
+            flushParagraph();
+            const ordered = /\d/.test(listMatch[1]);
+            const items = [];
+            while (i < lines.length) {
+                const item = lines[i].match(/^\s*([-*+]|\d+[.)])\s+(.+)$/);
+                if (!item) break;
+                items.push(`<li>${renderReadmeInline(item[2])}</li>`);
+                i += 1;
+            }
+            const tag = ordered ? 'ol' : 'ul';
+            blocks.push(`<${tag}>${items.join('')}</${tag}>`);
+            continue;
+        }
+
+        paragraph.push(line.trim());
+        i += 1;
+    }
+    flushParagraph();
+    return blocks.join('\n');
+}
+
+async function fetchReadmeMarkdown(repo) {
+    const branches = [repo.default_branch, 'main', 'master'].filter(Boolean);
+    for (const branch of [...new Set(branches)]) {
+        try {
+            const url = `https://raw.githubusercontent.com/${encodeURIComponent(repo.owner)}/${encodeURIComponent(repo.repo_name)}/${encodeURIComponent(branch)}/README.md`;
+            const res = await fetch(url);
+            if (!res.ok) continue;
+            return await res.text();
+        } catch {
+            // try the next branch
+        }
+    }
+    return '';
+}
+
+async function loadReadmeInto(repo, readmeEl) {
+    if (!readmeEl) return;
+    if (repo.readme_excerpt) {
+        readmeEl.innerHTML = renderReadmeMarkdown(repo.readme_excerpt);
+        return;
+    }
+    readmeEl.innerHTML = '<span class="drawer-muted">Loading README…</span>';
+    const markdown = await fetchReadmeMarkdown(repo);
+    readmeEl.innerHTML = renderReadmeMarkdown(markdown);
 }
 
 function normalizeRepo(repo) {
@@ -1144,7 +1274,11 @@ function bindAiAsk() {
     document.getElementById('top-ask-ai')?.addEventListener('click', openModal);
     document.getElementById('bottom-ask-ai')?.addEventListener('click', openModal);
     document.getElementById('ai-ask-close')?.addEventListener('click', closeAiAskModal);
+    document.getElementById('ai-ask-footer-close')?.addEventListener('click', closeAiAskModal);
     document.getElementById('ai-ask-backdrop')?.addEventListener('click', closeAiAskModal);
+    document.getElementById('ai-ask-gemini')?.addEventListener('click', () => {
+        window.open('https://gemini.google.com/', '_blank', 'noopener');
+    });
     document.getElementById('ai-ask-count')?.addEventListener('change', renderAiAskPreview);
     document.getElementById('ai-ask-include-desc')?.addEventListener('change', renderAiAskPreview);
     document.getElementById('ai-ask-question')?.addEventListener('input', renderAiAskPreview);
@@ -1412,9 +1546,6 @@ function openDrawer(repo, fromHistory = false) {
 
     const body = document.getElementById('drawer-body');
     const badgeTone = categoryTones[repo.category] || categoryTones.Other;
-    const readmeContent = repo.readme_excerpt
-        ? repo.readme_excerpt
-        : 'README preview is not cached for this repo yet. The generator will gradually cache popular and trending repos so the drawer stays static-friendly on GitHub Pages.';
     const homepage = repo.homepage
         ? `<a href="${escapeHtml(repo.homepage)}" target="_blank" rel="noreferrer">${escapeHtml(repo.homepage)}</a>`
         : '<span class="drawer-muted">Not set</span>';
@@ -1518,15 +1649,7 @@ function openDrawer(repo, fromHistory = false) {
         </div>
     `;
 
-    const readmeEl = body.querySelector('.drawer-readme');
-    if (readmeEl) {
-        if (repo.readme_excerpt) {
-            readmeEl.innerHTML = repo.readme_excerpt;
-        } else {
-            readmeEl.innerHTML = '<span class="drawer-muted">Loading README…</span>';
-            fetchReadmeFallback(repo, readmeEl);
-        }
-    }
+    loadReadmeInto(repo, body.querySelector('.drawer-readme'));
 
     // Back button handler
     const backBtn = document.getElementById('drawer-sim-back');
@@ -1543,9 +1666,10 @@ function openDrawer(repo, fromHistory = false) {
         askAiBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             const repoName = askAiBtn.dataset.askAiRepo;
-            const prompt = `I'm looking at the GitHub repository "${repoName}" (${repo.url}). ${repo.description ? repo.description + '. ' : ''}Can you give me a detailed overview of what this project does, its key features, who it's for, and how it compares to alternatives?`;
-            copyText(prompt);
-            window.open(`https://www.google.com/search?q=${encodeURIComponent(prompt)}&udm=50`, '_blank', 'noopener');
+            const question = `I'm looking at the GitHub repository "${repoName}" (${repo.url}). ${repo.description ? repo.description + '. ' : ''}Can you give me a detailed overview of what this project does, its key features, who it's for, and how it compares to alternatives?`;
+            const questionEl = document.getElementById('ai-ask-question');
+            if (questionEl) questionEl.value = question;
+            openAiAskModal();
         });
     }
 
@@ -2334,9 +2458,66 @@ function bindTableInteractions() {
     });
 }
 
+function bindDrawerResizer() {
+    const drawer = document.getElementById('repo-drawer');
+    const handle = document.getElementById('drawer-resizer');
+    if (!drawer || !handle) return;
+
+    const STORAGE_KEY = 'repoDrawerWidth';
+    const stored = Number(localStorage.getItem(STORAGE_KEY));
+    let currentWidth = Number.isFinite(stored) && stored > 0 ? stored : 720;
+
+    const applyWidth = (px) => {
+        const max = Math.max(360, window.innerWidth - 60);
+        const min = Math.min(440, max);
+        currentWidth = Math.min(Math.max(Math.round(px), min), max);
+        drawer.style.setProperty('--drawer-width', `${currentWidth}px`);
+        return currentWidth;
+    };
+
+    applyWidth(currentWidth);
+
+    handle.addEventListener('pointerdown', (event) => {
+        event.preventDefault();
+        handle.setPointerCapture(event.pointerId);
+        document.body.classList.add('drawer-resizing');
+    });
+
+    handle.addEventListener('pointermove', (event) => {
+        if (!handle.hasPointerCapture(event.pointerId)) return;
+        // The drawer is anchored to the right edge, so drag left = wider.
+        applyWidth(window.innerWidth - event.clientX);
+    });
+
+    const stopResize = (event) => {
+        if (!handle.hasPointerCapture(event.pointerId)) return;
+        handle.releasePointerCapture(event.pointerId);
+        document.body.classList.remove('drawer-resizing');
+        localStorage.setItem(STORAGE_KEY, String(currentWidth));
+    };
+    handle.addEventListener('pointerup', stopResize);
+    handle.addEventListener('pointercancel', stopResize);
+
+    handle.addEventListener('keydown', (event) => {
+        const step = event.shiftKey ? 80 : 24;
+        if (event.key === 'ArrowLeft') {
+            applyWidth(currentWidth + step);
+        } else if (event.key === 'ArrowRight') {
+            applyWidth(currentWidth - step);
+        } else {
+            return;
+        }
+        event.preventDefault();
+        localStorage.setItem(STORAGE_KEY, String(currentWidth));
+    });
+
+    window.addEventListener('resize', () => applyWidth(currentWidth));
+}
+
 function bindDrawer() {
     document.getElementById('drawer-close').addEventListener('click', closeDrawer);
     document.getElementById('drawer-backdrop').addEventListener('click', closeDrawer);
+    bindDrawerResizer();
 
     document.getElementById('drawer-body').addEventListener('click', async (event) => {
         const button = event.target.closest('[data-copy-clone]');

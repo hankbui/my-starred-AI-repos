@@ -13,7 +13,7 @@
     <meta name="twitter:title" content="AI Repositories — Curated Directory of 1,000+ Open Source AI Projects">
     <meta name="twitter:description" content="Discover trending AI/LLM repos with growth signals, sparkline charts, and one-click AI analysis. Updated daily.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=20261103-1">
+    <link rel="stylesheet" href="styles.css?v=20261124-1">
 </head>
 <body>
     <div class="site-shell">
@@ -521,6 +521,7 @@
     <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
     <div class="ai-ask-backdrop" id="ai-ask-backdrop" hidden></div>
     <aside class="repo-drawer" id="repo-drawer" aria-hidden="true">
+        <div class="drawer-resizer" id="drawer-resizer" role="separator" aria-orientation="vertical" aria-label="Resize details panel" title="Drag to resize" tabindex="0"></div>
         <div class="drawer-header">
             <div>
                 <div class="drawer-overline">Repository Details</div>
@@ -547,9 +548,9 @@
         <div class="ai-ask-body">
             <p class="ai-ask-context" id="ai-ask-context">-</p>
 
-            <label class="ai-ask-field">
+            <div class="ai-ask-field">
                 <div class="ai-ask-label-row">
-                    <span class="ai-ask-label">Your question</span>
+                    <label class="ai-ask-label" for="ai-ask-question">Your question</label>
                     <div class="ai-ask-prompts-wrapper">
                         <button class="ai-ask-prompts-btn" id="ask-prompts-btn" type="button">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
@@ -594,25 +595,25 @@
                 <textarea id="ai-ask-question" class="ai-ask-question" rows="3" spellcheck="false"></textarea>
 
                 <div class="ai-ask-controls">
-                    <label class="ai-ask-field ai-ask-field-inline">
-                        <span class="ai-ask-label">Repos to include</span>
+                    <div class="ai-ask-field ai-ask-field-inline">
+                        <label class="ai-ask-label" for="ai-ask-count">Repos to include</label>
                         <select id="ai-ask-count" class="ai-ask-select">
                             <option value="10">Top 10</option>
                             <option value="25" selected>Top 25</option>
                             <option value="50">Top 50</option>
                             <option value="0">All filtered</option>
                         </select>
-                    </label>
+                    </div>
                     <label class="ai-ask-toggle" for="ai-ask-include-desc">
                         <input type="checkbox" id="ai-ask-include-desc" checked>
                         <span>Include descriptions</span>
                     </label>
-                </label>
+                </div>
 
-                <label class="ai-ask-field">
-                    <span class="ai-ask-label">Prompt preview</span>
+                <div class="ai-ask-field">
+                    <label class="ai-ask-label" for="ai-ask-preview">Prompt preview</label>
                     <textarea id="ai-ask-preview" class="ai-ask-preview" rows="9" readonly spellcheck="false"></textarea>
-                </label>
+                </div>
 
                 <div class="ai-ask-meta">
                     <span class="ai-ask-meter" id="ai-ask-meter">-</span>
@@ -621,7 +622,9 @@
             </div>
 
             <div class="ai-ask-footer">
+                <button class="ai-ask-secondary" id="ai-ask-footer-close" type="button">Close panel</button>
                 <button class="ai-ask-secondary" id="ai-ask-copy" type="button">Copy prompt</button>
+                <button class="ai-ask-secondary" id="ai-ask-gemini" type="button" title="Open Gemini in a new tab">Gemini ↗</button>
                 <button class="ai-ask-primary" id="ai-ask-open" type="button">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
                     <span>Open in Google AI Mode</span>
@@ -635,7 +638,7 @@
         <span>Top</span>
     </button>
 
-    <script src="app.js?v=20261103-1"></script>
-    <script src="translate.js?v=20260723-3"></script>
+    <script src="app.js?v=20261124-1"></script>
+    <script src="translate.js?v=20261124-1"></script>
 </body>
 </html>
