@@ -1,0 +1,395 @@
+{
+  "meta": {
+    "date": "2026-12-07",
+    "papers_tracked": 15,
+    "technologies_discovered": 4,
+    "opportunities_identified": 0,
+    "last_update": "2026-12-07 17:24 UTC",
+    "backend": "llm7",
+    "model": "Research Curator v1"
+  },
+  "brief": [],
+  "top_cards": [
+    {
+      "id": "new_technologies",
+      "title": "New Technologies",
+      "value": "4",
+      "label": "discovered this scan",
+      "detail": "RL, Transformer, Reinforcement Learning, Multimodal",
+      "color": "accent"
+    },
+    {
+      "id": "emerging_trends",
+      "title": "Emerging Trends",
+      "value": "4",
+      "label": "active trend clusters",
+      "detail": "RL, Transformer, Reinforcement Learning, Multimodal",
+      "color": "green"
+    },
+    {
+      "id": "highest_potential",
+      "title": "Highest Potential",
+      "value": "0",
+      "label": "avg opportunity score",
+      "detail": "N/A",
+      "color": "amber"
+    },
+    {
+      "id": "biggest_surprise",
+      "title": "Biggest Surprise",
+      "value": "—",
+      "label": "",
+      "detail": "",
+      "color": "purple"
+    },
+    {
+      "id": "most_practical",
+      "title": "Most Practical",
+      "value": "—",
+      "label": "highest confidence paper",
+      "detail": "",
+      "color": "success"
+    },
+    {
+      "id": "most_innovative",
+      "title": "Most Innovative",
+      "value": "4",
+      "label": "early-stage technologies",
+      "detail": "",
+      "color": "blue"
+    }
+  ],
+  "papers": [
+    {
+      "id": "2612.07098",
+      "title": "Isaac 0.5: Percepts Scale Control",
+      "authors": [],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "summary": "arXiv:2612.07098v1 Announce Type: new Abstract: We introduce Isaac 0.5, a 36B-parameter open-weight embodied foundation model that unifies video perception, embodied visual reasoning, and robot control in one sparse backbone. Every output reads from one shared representation. The model emits language and grounding outputs, discrete FAST action tokens, and continuous actions through a dedicated Flow expert conditioned on backbone states. We also introduce null-expert routing, which lets each token use 0 to 8 of the model's 256 routed experts as needed. Teleoperation provides direct control supervision. Video is cheaper and more abundant but lacks robot actions and proprioception. Isaac 0.5 uses a proprietary self-supervised video objective that predicts the semantic content of future observations from preceding frames. We call the predicted task-relevant visible states and changes percepts. We construct targets automatically from video, without human annotation or action labels. The target construction and loss implementation remain proprietary. Video and autoregressive action supervision update the shared representation, while continuous actions train a Flow expert conditioned on its states. To our knowledge, this is the first study to scale general action-free video to one million hours alongside egocentric, handheld-gripper (UMI), and robot data. Increasing general video from 1,000 to one million hours at a fixed 80:30:30 ratio of general, egocentric, and UMI video moves the within-grid teleoperation crossing for a well-calibrated offline action-loss threshold from 5,884 hours to 28, a 210.3-fold reduction. The adjacent measured teleoperation rungs bound this ratio at 83 to 300. Additional video reduces action loss more when paired with more teleoperation data. We release the weights, inference and adaptation code, evaluation settings, and robot-specific deployment configurations for more than 35 embodiments represented in training.",
+      "pdf_url": "https://arxiv.org/abs/2612.07098",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.5,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.01144",
+      "title": "FastCWM: Streaming Code World Models That Learn from Their Own Renders",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "summary": "arXiv:2612.01144v2 Announce Type: replace-cross Abstract: Code world models combine executable scene programs with video diffusion for physically structured simulation, yet existing pipelines compile full scripts before offline rendering. Consequently, mid-stream user edits take minutes and force full prefix recomputation, while open-loop execution prevents the code policy from learning from rendered frames. We introduce FastCWM, a chunk-synchronized code world model that allows users to steer a simulation in seconds without re-rendering prefix history and learns from its own rendered feedback. At each $17$-frame causal chunk, a code agent emits compact state-transition patches $\\Delta c_t$ over explicit $3$D proxies, while a $4$-step streaming renderer synthesizes matching video frames over a sliding key-value cache so edits branch immediately from cached memory. One-to-one chunk alignment further enables render-in-the-loop learning during offline training, where physical and visual verifiers localize errors to individual patches and resample suffixes from cached states before distilling repairs into single-pass inference. Evaluated on our FastCWM-Bench suite across five rigid-body and articulated domains plus a held-out split, FastCWM runs at $0.38\\times$ real-time playback pacing ($1.85$ s per $0.71$ s chunk on five H$100$ GPUs) while keeping interactive edit latency to $3.73$ s ($4.3$ s warm start) and reaching $83.1\\%$ task success. We plan to release the model weights and source code.",
+      "pdf_url": "https://arxiv.org/abs/2612.01144",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.9,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.06392",
+      "title": "VideoPkg: Bringing Code-as-Action to Small Video Agents",
+      "authors": [],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "summary": "arXiv:2612.06392v1 Announce Type: new Abstract: Code-as-Action enables video agents to gather evidence and perform computations through executable Python code. Small vision-language models offer faster inference and enable deployment on memory-constrained devices. However, small models often struggle to write reliable Python code for tasks such as extracting video clips and cropping frames, preventing them from obtaining the visual evidence needed for reasoning. We introduce VideoPkg to reduce the burden of writing code for video reasoning. It includes an importable Python package of video processing and perception helpers that agents can call while remaining free to write code beyond the provided functions. We develop the Code-as-Action Video Harness (CAVH) to connect isolated code execution with video and perception services, preserve task state, and return feedback and selected visual observations. Within CAVH, we collect teacher trajectories for video understanding and video deep research, filter them for answer correctness and evidence grounding, and train a 2B video agent through supervised fine-tuning followed by reinforcement learning. Our framework improves the performance of a large pretrained model without additional training, while SFT followed by RL enables a 2B model to outperform its base model on long-video understanding and video deep research. An ablation study over action spaces further shows that the small model learns code-based workflows more effectively with VideoPkg than with Python alone. We release our code, data, and model checkpoints at https://github.com/HKU-MMLab/VideoPkg.",
+      "pdf_url": "https://arxiv.org/abs/2612.06392",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.9,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2609.30761",
+      "title": "RoKiFlow: What Rectified Flow Transformers Miss in Text-to-Motion",
+      "authors": [],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "summary": "arXiv:2609.30761v3 Announce Type: replace Abstract: Text-to-motion generators increasingly adopt the recipe of image and video generation: diffusion transformers trained with flow matching and conditioned on language through joint attention. We study what this recipe misses on articulated motion. First, a frame-wise reconstruction loss over joint rotations leaves unconstrained how each joint turns between frames: with few sampling steps, flow matching produces motion two to seven times as jerky as captured motion, while DDIM trained on the same data over-smooths and aligns worse with the text. Second, when caption tokens attend to the noisy motion, the model learns which action a caption describes but loses which side it names, a failure that R-precision barely registers. We introduce RoKiFlow, a flow-matching transformer over explicit body parameters that addresses both. Rotational kinematic supervision matches the angular velocity and acceleration of every joint, computed from the relative rotations of consecutive frames, and makes few-step flow human-like without damping fast movement. A one-way joint-attention mask lets motion read the caption while keeping the caption representation independent of the noisy motion, at no cost in parameters. Every component is isolated at matched parameters, data and compute. On a deduplicated 24,543-clip six-corpus benchmark, RoKiFlow has the best text alignment and the lowest foot skating of all compared systems and generates a 10 s motion in 0.68 s, 2.8 to 7 times faster; on HumanML3D and KIT-ML it is competitive with methods specialised for each benchmark. Project page and demo: https://rokiflow.pages.dev",
+      "pdf_url": "https://arxiv.org/abs/2609.30761",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.9,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.06351",
+      "title": "TRACE: Benchmarking Agentic Causal Estimation from Text under Covariate and Posterior Shift",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "summary": "arXiv:2612.06351v1 Announce Type: new Abstract: Average treatment effect (ATE) estimation is central to causal inference, but extending it to settings with open-ended text covariates is not straightforward. An estimator must connect information in individual narratives to a target-population effect, even when source and target populations differ in their covariates and causal mechanisms. Large language models (LLMs) can interpret text and perform mathematical reasoning, but those abilities alone do not ensure reliable effect estimates. To study this gap, we introduce TRACE-Bench, an end-to-end benchmark built from social narratives for evaluating ATE estimation across shifted source and target domains. Generic LLM agents, including direct estimation and planning-based approaches, are unreliable on this benchmark, while structured statistical estimators remain competitive. We therefore propose TRACE, a shift-adaptive framework that retains transferable source information and adapts the mechanisms that change. TRACE-AGENT learns and adapts natural-language contexts for causal estimation before doubly robust aggregation. TRACE-NN is an LLM-free, factor-augmented neural realization of the same framework. Across foundation models, TRACE-AGENT consistently improves ATE estimation over generic agent baselines, while TRACE-NN remains competitive with substantially larger LLMs. We finally prove that the proposed TRACE is doubly robust, which will give consistent estimation of ATE as long as either the propensity or outcome model is consistently estimated.",
+      "pdf_url": "https://arxiv.org/abs/2612.06351",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.06700",
+      "title": "Seeing is Not Necessary: Rethinking the Limitation of Visual Grounding in Multimodal Reinforcement Learning with Verifiable Rewards",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "summary": "arXiv:2612.06700v1 Announce Type: cross Abstract: Reinforcement learning with verifiable rewards (RLVR) has achieved impressive benchmark gains in multimodal large language models (MLLMs), yet whether these improvements reflect genuine visual grounding remains unclear. We investigate this through Blind RL, which removes visual inputs during training but restores them at evaluation. Surprisingly, Blind RL mostly improves performance even on vision-necessary tasks, sometimes rivaling standard RL. Through controlled ToySet experiments and behavioral analyses, we find that these gains are largely associated with language-side optimization, including reduced reasoning non-convergence and reinforced transferable answer completion patterns. Our findings demonstrate that benchmark accuracy can be substantially boosted without visual grounding during training. Moreover, our results reveal that language priors are not inherently harmful or necessarily associated with increased hallucination.",
+      "pdf_url": "https://arxiv.org/abs/2612.06700",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2611.34292",
+      "title": "WebVibe: Multimodal Interactive Website Generation via Reverse Synthesis and Visual Self-Distillation",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "summary": "arXiv:2611.34292v2 Announce Type: replace-cross Abstract: Although multimodal large language models translate single screenshots into static HTML, generating interactive functional websites from design specifications still struggles with multi-page routing and stateful widget transitions. Examining existing training pipelines reveals two bottlenecks: (1) in forward data synthesis (X -> Y), writing the specification X before code execution leaves unimplemented or altered requirements in X as supervision noise; and (2) in reinforcement learning, scalar rewards discard the rich state transitions observed during replay. Based on these findings, we introduce WebVibe and Interactive-SDPO to train InteractiveCoder. WebVibe reverses synthesis into Y -> X by verifying cross-page and in-page interactions in the browser before deriving multimodal inputs from replay-confirmed states to build the 31,542-site WebVibe-32K corpus with reusable execution contracts. Interactive-SDPO then conditions a weight-sharing self-teacher on the replay trace and a 2x2 state-transition montage to provide token-level supervision at zero inference-time overhead. On the public Vision2Web L2, one-shot InteractiveCoder-9B nearly 3x its base model's functional score (20.2 to 55.2 FS) and matches a 1T-parameter coding agent in a single pass with 111x fewer total parameters and 78x fewer tokens. On our WebVibeBench, InteractiveCoder-4B and 9B further outperform all evaluated baselines by over 23 points.",
+      "pdf_url": "https://arxiv.org/abs/2611.34292",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.07317",
+      "title": "EpiSelect: Episodic Memory-Based Selection for Long Video Moment Localization",
+      "authors": [],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "summary": "arXiv:2612.07317v1 Announce Type: new Abstract: Multimodal large language models (MLLMs) have shown potential for video understanding, yet long video moment localization remains challenging due to limited visual token budgets and context length. Existing MLLM-based approaches commonly adopt coarse-to-fine localization, where sparse observations at the coarse stage may fail to distinguish the target moment from temporally nearby or semantically similar hard negatives. To address this limitation, we propose \\textbf{EpiSelect}, an episodic memory-based selection framework for long video moment localization. EpiSelect first obtains a compact set of candidate segments from a conventional temporal localizer and then performs fine-grained reasoning with an MLLM. Each candidate is processed over multiple turns to construct episodic memory, which progressively preserves query-relevant and temporally organized evidence. The MLLM then jointly examines the candidate segments and their fine-grained episodic memories to select the best-matching segment. To optimize this long-horizon reasoning process, we further introduce a step-wise policy optimization strategy with confidence-aware scoring and localized credit assignment, providing dense supervision under group relative policy optimization (GRPO). Extensive experiments across three long-video localization benchmark settings demonstrate that EpiSelect achieves state-of-the-art performance while maintaining favorable efficiency and consistent gains across different candidate generators. Our code is available at https://github.com/Yisen-Feng/EpiSelect.",
+      "pdf_url": "https://arxiv.org/abs/2612.07317",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.05164",
+      "title": "GameStation: Benchmarking Multimodal Agents on Long-Horizon Modern Games",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-04",
+      "updated": "2026-12-04",
+      "summary": "arXiv:2612.05164v1 Announce Type: new Abstract: Advancements in multimodal large language models (MLLMs) have sparked growing interest in their ability to perform long-horizon agentic tasks, with an increasing demand for rigorous evaluation of frontier agents over extended interactions. In this context, video games continue to serve as evaluation platforms due to their inherently diverse challenges, dynamic environments, and measurable outcomes. However, existing game benchmarks often rely on symbolic observations, constrain interaction to fixed agent loops, or focus on short episodes, limiting their coverage of sustained multimodal decision-making and compatibility with modern agent harnesses. To bridge this gap, we introduce GameStation, a benchmark for fine-grained evaluation of multimodal agents on long-horizon tasks in modern video games. It comprises 130 tasks across nine games covering puzzle and spatial reasoning, strategic planning, compositional execution, and sensorimotor control, with task templates supporting further expansion. Furthermore, we introduce GameStationHarness (GSH), an extensible harness designed to support reliable agent execution on game tasks spanning hundreds or thousands of interaction rounds. Evaluations of frontier proprietary and open-source MLLMs and GUI-native models show that even the strongest models struggle to complete these tasks, while overall assessment scores vary by more than 40 points across models. Further experiments demonstrate the effectiveness of GSH compared with existing game harness, as well as provide insights into how harness design affects task performance and decision cost across models.",
+      "pdf_url": "https://arxiv.org/abs/2612.05164",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.5,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.07885",
+      "title": "No Silver Bullets for Top-Ranked ARC-AGI-2 & 3 Agents",
+      "authors": [
+        "Yi-Chia Chen",
+        "Simon Frieder"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-04",
+      "updated": "2026-12-04",
+      "summary": "We present a coding-agent system for the ARC-AGI-2 and ARC-AGI-3 Kaggle tracks of ARC Prize 2026, built on the open-source LLM Qwen3.8-Flash-Next and run without internet access on limited hardware and time. For ARC-AGI-2, independent agents construct and test transformation programs in separate workspaces, and a refiner inspects their solutions and revises candidate outputs. For ARC-AGI-3, test-time learning happens only through the context and the agent's own files: each agent tests hypotheses about a game's rules with short action batches and records confirmed rules, ruled-out hypotheses and reusable scripts in files that persist across context windows. No weights are trained on the test games, and there is no learned exploration policy. Both pipelines run on the Codex agent runtime. To deploy the 176B-parameter LLM alongside concurrent agent sessions, we combine expert pruning, three-bit expert quantization and quantization-aware distillation. We adapt SGLang to keep sparse-attention history in host memory and preserve session state across tool calls, reducing memory pressure and repeated prefill, and a speculative drafter trained on agent trajectories improves decoding throughput. A server-side trajectory recorder preserves exact token sequences and behavior probabilities, supporting distillation and offline reinforcement learning (RL) on trajectories from the deployed runtime. One selected submission per track uses RL-trained weights, loaded at start-up on ARC-AGI-2 and swapped in after six hours on ARC-AGI-3. Our highest-scoring submissions scored 87.22 on ARC-AGI-2 (four L4 GPUs, twelve hours) and 75.56 on ARC-AGI-3 (one RTX PRO 6000, nine hours) on the public leaderboards. Taken together, our results show that there is no silver bullet: top-ranked performance comes from many complementary design, inference and training choices, not from any single component.",
+      "pdf_url": "https://arxiv.org/pdf/2612.07885v1",
+      "comment": "72 pages, 13 figures",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.5,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2611.23045",
+      "title": "ForecastGym: A Live, Controlled, and Replayable Benchmark for Forecasting Agents",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-04",
+      "updated": "2026-12-04",
+      "summary": "arXiv:2611.23045v2 Announce Type: replace Abstract: Agents built on large language models (LLMs) increasingly forecast real-world events by searching the Web and reasoning over what they find. How well such an agent forecasts depends on both the retrieved evidence and the model, making control over that evidence essential for evaluation. Live evaluations can mix retrieval with reasoning when each system searches on its own, while retrospective search can leak later information through date filters or today's ranking of historical pages. Comparing models, search sources, and memory strategies requires both fixed evidence and a record of how it evolved before resolution. We introduce ForecastGym, which records what four commercial web search APIs return for open prediction-market questions every two days and replays this frozen evidence offline once outcomes are known, comparing models, memory, and captured search sources under a fixed evidence-acquisition policy. Its first release covers 150 questions, 614 evidence states, one per question and collection time, and 131k search results. Rerunning the same queries after settlement returns results that all but state the outcome for up to 92% of the questions, despite the tested date filters. On the frozen evidence, all tested LLMs trail the market in forecasting accuracy. Our diagnostic analysis suggests that missed public information contributes more to the gap in high-gap states than misreading does. Switching the search API changes a model's Brier score by up to 0.043, more than the spread across models, while persistent notes score similarly to rereading all evidence at half the input tokens. The evidence a forecaster sees can matter as much as the model that reads it.",
+      "pdf_url": "https://arxiv.org/abs/2611.23045",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.4,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.06903",
+      "title": "PAIRS: Causal Adaptation of World Model Agents through Test-time Paired Action Attribution",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "summary": "arXiv:2612.06903v1 Announce Type: new Abstract: Reliable action execution is increasingly important for task-oriented agents. Therefore, action-conditioned world models (AWMs) have been proposed to predict action outcomes for planning. Unfortunately, the environment dynamics in practical applications are usually changed, which makes it difficult for the agent to achieve adaptation during the employment time. Existing methods address this issue by continually recalibrating transition predictions from the observation under historical actions. However, indiscriminately applying an executed action would not attribute the accurate effect of environmental dynamics on the current state. To address this problem, we propose \\textbf{PAIRS}, a test-time adaptation framework that applies \\emph{executed counterfactual supervision} to adapt action selection under changed dynamics. Specifically, we apply the potential outcomes framework to compare alternative action sequences by executing them from the same restored decision context. Subsequently, we convert their measured outcome differences into preferences and then train a lightweight policy adapter while keeping the pretrained world model and base controller fixed. Overall, \\textbf{PAIRS} learns reusable action corrections from paired task outcomes, avoiding repeated alternative executions at subsequent decisions. Across eight tasks, \\textbf{PAIRS} achieves state-of-the-art average success among the compared AWM adaptation methods under changed dynamics, improving over frozen control by $13.2$ percentage points ($31.0\\%$ relative) while largely preserving nominal-task performance. Code is available at \\href{https://github.com/Pegasus1012/PAIRS}{\\textcolor{blue}{https://github.com/Pegasus1012/PAIRS}}",
+      "pdf_url": "https://arxiv.org/abs/2612.06903",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.4,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.07180",
+      "title": "AgentEOS-Bench: Benchmarking LLM Agents for Multi-Satellite Earth Observation Scheduling",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "summary": "arXiv:2612.07180v1 Announce Type: new Abstract: The multi-satellite Earth observation scheduling problem (MSEOSP) requires maximizing observation reward under coupled time-window, attitude slewing, and dynamic resource constraints. However, traditional solvers need manual tuning, while direct prompting, function-level evolution, and preset pipelines limit how large language models (LLMs) design solvers. To address these issues, we introduce AgentEOS-Bench, a benchmark for evaluating LLM agents on multi-satellite scheduling. AgentEOS-Bench provides a realistic scheduling model and multi-scale datasets with synthetic instances. Its evaluator returns detailed feedback, including objective scores, specific constraint violations, runtimes, and error messages. For fair comparison, the benchmark supports two modes: function-level generation and solver-level development from scratch. Using AgentEOS-Bench, we evaluate metaheuristics, deep reinforcement learning (DRL), evolutionary frameworks, and LLM agents. Without external optimization libraries, LLM agents build complete solvers from scratch using one to four formal evaluations. These solvers adapt to problem scale by combining greedy construction, dynamic programming, and local search. Our best agent achieves the highest mean reward across all six scales on development and unseen instances. Its frozen solvers also transfer well to larger scales without extra development. Compared with evolutionary baselines, it cuts formal evaluations by over tenfold and averages 0.54 hours per scale. Our code is available at https://github.com/YYan99/AgentEOS-Bench.",
+      "pdf_url": "https://arxiv.org/abs/2612.07180",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.4,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.07018",
+      "title": "Advancing Multimodal Large Language Models for Oracle Bone Inscription Interpretation via Grounded Chain-of-Thought",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "summary": "arXiv:2612.07018v1 Announce Type: cross Abstract: Accurate Oracle Bone Inscriptions (OBI) interpretation often involves progressive visual focusing and contextual reasoning, characteristics commonly observed in expert workflows. While recent Multimodal Large Language Models (MLLMs) demonstrate promising OBI understanding capabilities, their holistic perception paradigm tends to process the entire rubbing as a monolithic visual input, overlooking the intrinsic reading order of the inscribed characters. To address this problem, we construct OBI-GCoT, a large-scale grounded Chain-of-Thought (CoT) dataset for advancing MLLMs on OBI understanding tasks, which comprises 17,491 OBI rubbings with over 181k character-level annotations, featuring intermediate bounding boxes, punctuation, and reading orders highlighting key grammars essential for interpreting OBI sentences. Based on this, we build an instruction-tuning corpus with diverse step-wise reasoning styles as the intuitive basis for improving MLLMs' interpretation performance. Importantly, we propose OBIVR, a multi-stage training framework that models expert-style OBI interpretation by progressively attending to and rearranging OBI context regions. Extensive experiments demonstrate that our framework significantly outperforms cutting-edge MLLMs, achieving nearly doubled performance gain across multiple OBI tasks. These results validate the potential of OBI-GCoT and OBIVR in facilitating the development of trustworthy AI-assisted OBI interpretation systems. Dataset and code will be available at https://github.com/OBI-Future/OBI-GCoT.",
+      "pdf_url": "https://arxiv.org/abs/2612.07018",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.4,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.05127",
+      "title": "How to Create a Benchmark: Best Practices in the Agentic Era",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "summary": "arXiv:2612.05127v2 Announce Type: replace Abstract: Frontier AI systems have moved from single-turn instruction following and self-contained reasoning to autonomous, tool-using agents, and are beginning to approach self-evolving workflows. This transition has changed what evaluation must measure. Empirical audits show frequent construct-, task-, and outcome-validity flaws across widely used agent benchmarks, including brittle or incomplete verifiers, exploitable execution harnesses, data contamination, and missing statistical tests. Combining recent evaluation standards, surveys, and security audits with direct benchmark-building experience, this paper outlines a lifecycle methodology for designing agentic benchmarks. We defend four positions: tasks should reflect genuine business and industrial value, be authored and/or specified by domain experts, sit inside the frontier difficulty band, and produce diagnostic outputs rather than only an aggregate mean. We examine two primary engineering bottlenecks in detail: stateful reinforcement-learning (RL) execution environments (tool validity, state isolation, the time-invariance trade-off, and security hardening) and agentic rubric design. For rubrics, we introduce an orthogonal Four-Axis Agentic Rubric Taxonomy (Evaluation Surface, Verification Mechanism, Scoring Semantics, and Criterion Origin), paired with fairness rules, human-judge pilot validation, and control-submission quality assurance. Finally, we illustrate promising directions in practice through ExpertCrowd-SWE (executable multi-file software engineering) and Top-MC (advisory management consulting), and summarize our recommendations in a Five-Stage Agentic Benchmark Blueprint.",
+      "pdf_url": "https://arxiv.org/abs/2612.05127",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.4,
+      "product_potential": [],
+      "domain_applications": []
+    }
+  ],
+  "technologies": [
+    {
+      "name": "RL",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Transformer",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Reinforcement Learning",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Multimodal",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    }
+  ],
+  "product_opportunities": []
+}
