@@ -1,0 +1,402 @@
+{
+  "meta": {
+    "date": "2026-12-09",
+    "papers_tracked": 15,
+    "technologies_discovered": 5,
+    "opportunities_identified": 0,
+    "last_update": "2026-12-09 19:14 UTC",
+    "backend": "llm7",
+    "model": "Research Curator v1"
+  },
+  "brief": [],
+  "top_cards": [
+    {
+      "id": "new_technologies",
+      "title": "New Technologies",
+      "value": "5",
+      "label": "discovered this scan",
+      "detail": "Multimodal, Bayesian, Embedding, Multi-Agent, Segmentation",
+      "color": "accent"
+    },
+    {
+      "id": "emerging_trends",
+      "title": "Emerging Trends",
+      "value": "5",
+      "label": "active trend clusters",
+      "detail": "Multimodal, Bayesian, Embedding, Multi-Agent, Segmentation",
+      "color": "green"
+    },
+    {
+      "id": "highest_potential",
+      "title": "Highest Potential",
+      "value": "0",
+      "label": "avg opportunity score",
+      "detail": "N/A",
+      "color": "amber"
+    },
+    {
+      "id": "biggest_surprise",
+      "title": "Biggest Surprise",
+      "value": "—",
+      "label": "",
+      "detail": "",
+      "color": "purple"
+    },
+    {
+      "id": "most_practical",
+      "title": "Most Practical",
+      "value": "—",
+      "label": "highest confidence paper",
+      "detail": "",
+      "color": "success"
+    },
+    {
+      "id": "most_innovative",
+      "title": "Most Innovative",
+      "value": "5",
+      "label": "early-stage technologies",
+      "detail": "",
+      "color": "blue"
+    }
+  ],
+  "papers": [
+    {
+      "id": "2610.18792",
+      "title": "SEAR: Self-Evolving Agentic Robotics",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "summary": "arXiv:2610.18792v2 Announce Type: replace-cross Abstract: Frontier language-model agents can now improve robots on their own: they write control code, test it, and keep what works as skills and memories for the next task. We introduce SEAR (Self-Evolving Agentic Robotics), a framework and benchmark built around two questions. Is the agent really learning, or just trying more often? And does what it learns still help on new tasks, in a new simulator, and on a real robot? The framework runs an agent in three modes. It writes code that becomes the policy (code-as-policy), acts live in the control loop (agent-as-policy), or works as a researcher that fine-tunes a vision-language-action model (auto-research). The benchmark's controls separate what the agent retains from what it gets by trying more often, seeing familiar tasks, spending a larger budget, or being lucky. We test seven frontier language models on 330 simulated and five physical tasks, and highlight three findings. First, when we compare one long practice session with three short ones at the same total time, what decides the winner is how fast the model gets its first success. A skill library helps the models in the middle most: those that succeed sometimes, but not reliably, on their own. Second, control code and shared routines transfer across tasks and simulators, while task-specific solutions do not. Third, different models evolve more effectively in different ways. Some do best acting live, others writing code first. And on the hardest family, a text-only model beats a comparable multimodal one: images help the agent diagnose errors, but reasoning and tool use can matter more. We release the benchmark and codebase to support future research.",
+      "pdf_url": "https://arxiv.org/abs/2610.18792",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.2,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2611.41874",
+      "title": "Millie 2: Streaming a 177-Billion-Parameter Language Model on Phones at Million-Token Context",
+      "authors": [],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "summary": "arXiv:2611.41874v3 Announce Type: replace Abstract: Millie 2 is a family of 177-billion-parameter language models adapted from Qwen3.8-Flash-Next to run on phones with minimal accuracy loss. At a million tokens, its compressed weights and attention data occupy 69.5 GB. On an iPhone Pro with 12 GB of RAM, it generates 14.1 tokens/s at short context and 9.9 tokens/s when answering a question about a million-token document. To stream model weights efficiently, we use an earlier layer's state to decide which experts to make available to the next layer, favoring experts already in RAM. To stream the attention cache efficiently, we introduce Residency-Biased Attention (RBA), which scores a compact index of the full history and favors blocks whose keys and values are already in RAM when deciding what to load. To recover model quality, we keep the compressed weight codes fixed and train their shared scales under the same expert-selection constraints used on the phone. Millie 2 scores close to its parent across reasoning, coding, instruction-following, and agentic benchmarks, including browser and Android tasks where Millie 2 runs directly on phones. These methods make it practical to run a large language model at long context on a phone even when its compressed weights and attention history together far exceed the phone's RAM. We release the model weights and inference code.",
+      "pdf_url": "https://arxiv.org/abs/2611.41874",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.2,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2610.10343",
+      "title": "Real-Time Joint Audio-Video Generation by Parallel Adapter Composition",
+      "authors": [],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "summary": "arXiv:2610.10343v3 Announce Type: replace Abstract: Deploying a joint audio-video diffusion transformer for real-time, interactive generation normally requires two essential modifications: block-autoregressive attention, so frames can be emitted before the whole clip is finished, and few-step sampling, so each block is cheap. Conventionally, the streaming video literature obtains both capabilities from a chained pipeline. It first distills a bidirectional teacher into a causal student, then into a few-step one, or proceeds in reverse order. Each stage of such a chain fine-tunes the weights the previous one produced, so a later objective can undo an earlier capability. Following the idea of model merging, we show that on a packed audio-video backbone the two capabilities can be acquired in parallel. A causal adapter is trained against the frozen backbone, and an off-the-shelf few-step adapter provides the few-step capability. As the two edit different functional axes, we predict, and then verify, that their weight-update directions are near-orthogonal, without any explicit orthogonality constraint during training. Orthogonal updates should combine without interfering, so parallel composition is a direct sum. The two adapters are simply added at inference, with no joint training, yielding few-step, streaming audio-video whose image quality tracks the bidirectional teacher. On held-out and public talking-head sets, the composed model beats same budget sequential adaptation and holds visual fidelity better than multi-stage self-rollout distillation, trading modest lip-sync tightness and long-monologue timbre stability for single-stage simplicity, while transferring zero-shot to non-speech clips. The resulting streaming system generates joint audio-video in real time, ~26 fps at 480x832 without quantization and 1.6-1.7 s to the first packet, for interactive dialogue turns. Demo Page: https://pac-demo-2027.github.io/demo/",
+      "pdf_url": "https://arxiv.org/abs/2610.10343",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.2,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.07098",
+      "title": "Isaac 0.5: Percepts Scale Control",
+      "authors": [],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "summary": "arXiv:2612.07098v1 Announce Type: new Abstract: We introduce Isaac 0.5, a 36B-parameter open-weight embodied foundation model that unifies video perception, embodied visual reasoning, and robot control in one sparse backbone. Every output reads from one shared representation. The model emits language and grounding outputs, discrete FAST action tokens, and continuous actions through a dedicated Flow expert conditioned on backbone states. We also introduce null-expert routing, which lets each token use 0 to 8 of the model's 256 routed experts as needed. Teleoperation provides direct control supervision. Video is cheaper and more abundant but lacks robot actions and proprioception. Isaac 0.5 uses a proprietary self-supervised video objective that predicts the semantic content of future observations from preceding frames. We call the predicted task-relevant visible states and changes percepts. We construct targets automatically from video, without human annotation or action labels. The target construction and loss implementation remain proprietary. Video and autoregressive action supervision update the shared representation, while continuous actions train a Flow expert conditioned on its states. To our knowledge, this is the first study to scale general action-free video to one million hours alongside egocentric, handheld-gripper (UMI), and robot data. Increasing general video from 1,000 to one million hours at a fixed 80:30:30 ratio of general, egocentric, and UMI video moves the within-grid teleoperation crossing for a well-calibrated offline action-loss threshold from 5,884 hours to 28, a 210.3-fold reduction. The adjacent measured teleoperation rungs bound this ratio at 83 to 300. Additional video reduces action loss more when paired with more teleoperation data. We release the weights, inference and adaptation code, evaluation settings, and robot-specific deployment configurations for more than 35 embodiments represented in training.",
+      "pdf_url": "https://arxiv.org/abs/2612.07098",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.0,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.08034",
+      "title": "ERIBench: A Comprehensive Benchmark for Embodied Reference Interaction in Human-Robot Scenarios",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "summary": "arXiv:2612.08034v1 Announce Type: cross Abstract: With the remarkable advancements in Multimodal Large Language Models (MLLMs) in perception and generation, utilizing them as the central \"brain\" for embodied agents has emerged as a promising paradigm toward General Artificial Intelligence. While existing evaluation frameworks demonstrate the robust performance of MLLMs across non-interactive embodied tasks, they overlook the critical scenario of Embodied Reference Interaction (ERI). In real-world interactions, users naturally and efficiently combine linguistic and non-linguistic cues (\\textit{e.g.}, pointing gestures) to specify target objects and assign tasks. To bridge this gap, we introduce ERIBench, a comprehensive benchmark designed to systematically evaluate the performance of MLLMs in ERI. ERIBench defines five essential dimensions, \\textit{i.e.}, Visual Perception, Visual Reasoning, Intent Inference, Safety and Task Planning, covering 10 distinct tasks and 6,535 high-quality question-answer pairs. Extensive experiments conducted on 14 state-of-the-art (SOTA) MLLMs reveal several critical bottlenecks: insufficient capabilities in complex multimodal reference grounding, inadequate understanding of spatial relationships, and significantly struggle with distance-aware boundary safety judgment. While targeted fine-tuning yields certain improvements, it has not yet reached the satisfactory level required for reliable and safe deployment. In conclusion, ERIBench not only serves as a rigorous diagnostic tool for evaluating MLLMs in complex ERI environments, but also provides valuable directions and insights for the development of future safe and precise embodied AI systems. Our code and data are publicly available at https://github.com/HuayuGu/ERIBench",
+      "pdf_url": "https://arxiv.org/abs/2612.08034",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.0,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.09395",
+      "title": "TradeCraft: What Decision Processes Set Profitable Trading Agents Apart?",
+      "authors": [],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "summary": "arXiv:2612.09395v1 Announce Type: new Abstract: As large language models (LLMs) increasingly operate through agent harnesses that support planning, tool use, and long-horizon execution, evaluating models through static financial tasks provides an incomplete account of their decision-making capabilities. We introduce TradeCraft, a benchmark for evaluating LLM agents as financial decision makers under modern, general-purpose agent harnesses. Beyond realized returns, we propose CREDO (Contrastive Rubrics from Ex-post Decision Outcomes), which automatically induces process-evaluation criteria by contrasting trajectories that face identical market conditions but realize different outcomes. Our experiments demonstrate that it generalizes reliably across stocks, harnesses, models and markets, making it a reasonable proxy for outcome-based evaluation. We evaluate seven frontier models across three agent harnesses, yielding 21 model-harness systems on 100 tickers, 2,100 complete trajectories, and 18,837 allocation decisions. Overall, Claude Opus 4.8 with OpenClaw achieves the best performance, with particularly strong advantages over other model-harness combinations in dynamic risk management. Finally, we demonstrate that the CREDO-derived rubrics can be converted into actionable behavioral guidance, yielding higher average returns for previously unseen model families in a distinct market.",
+      "pdf_url": "https://arxiv.org/abs/2612.09395",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.0,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.10794",
+      "title": "When Do Agents Go Wrong: A Failure-Centric Evaluation of Agentic Systems",
+      "authors": [],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "summary": "arXiv:2612.10794v1 Announce Type: new Abstract: Large Language Model (LLM) based agentic systems are increasingly deployed for complex, long-horizon tasks involving reasoning, planning, and tool use. Current evaluation benchmarks rely almost exclusively on final task success, treating the agent's decision-making process as a black box. The outcome-centric approach fails to capture execution quality, masking how failures arise during intermediate steps, and obscuring why agents with similar success rates can exhibit substantially different failure dynamics. Our investigation shows that agent reliability must be evaluated at the execution trajectories by introducing a unified execution-level failure taxonomy that localizes breakdowns across the agent's decision pipeline, categorizing distinct execution pathologies without relying on task-specific ground truth. We propose a suite of reference-free trajectory meta-metrics, Tool Usage Entropy (TUE), Plan Distribution Divergence (PDD), and Reasoning-Action Correlation (RAC), to quantify critical execution properties such as tool-use diversity, planning stability, and reasoning-action alignment. Our empirical analysis across diverse agentic frameworks on the GAIA benchmark, with additional validation on WebVoyager, demonstrates that these metrics effectively diagnose execution health and isolate error propagation patterns that remain hidden under standard success rates. Validated by a human evaluation study that confirms strong alignment with expert judgment, this trajectory-level framework provides standardized diagnostics for evaluating and building more reliable autonomous systems.",
+      "pdf_url": "https://arxiv.org/abs/2612.10794",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.0,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2608.10796",
+      "title": "E$^3$mo-Bench: A Scalable Benchmark for Multimodal Evoked and Expressed Emotion Understanding via Bayesian Pairwise Alignment",
+      "authors": [],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "summary": "arXiv:2608.10796v2 Announce Type: replace Abstract: Understanding both expressed and evoked emotions is critical for multimodal large language models (MLLMs) to achieve comprehensive affect-aware interactions. However, existing benchmarks typically examine expressed and evoked emotions in isolation or are constrained to coarse-grained and incomplete affective characterizations. To bridge this gap, we introduce E$^3$mo-Bench, a scalable benchmark comprising $10{,}122$ question-answer pairs across $2{,}176$ videos with predefined affective perspectives. It evaluates evoked and expressed emotion understanding via $3$ complementary tasks: emotion perception, open-vocabulary recognition, and valence-arousal-dominance (VAD) assessment. To efficiently scale reliable continuous annotations, we propose Bayesian Pairwise Alignment, which aggregates sparse, low-burden pairwise judgments into anchor-referenced VAD estimates. Furthermore, we develop E$^3$mo-Score, a training-free agent that aggregates complementary judgments from a five-model committee to improve VAD estimation. Extensive experiments validate our framework and highlight perspective-specific challenges in affective perception and reasoning. These findings, together with MLLMs' limitations in fine-grained recognition and dimensional assessment, inform future advances in multimodal emotional intelligence. The code and dataset are available at https://github.com/workerred/E3moBench.",
+      "pdf_url": "https://arxiv.org/abs/2608.10796",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.0,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.09747",
+      "title": "Omni2Vec: From Omni-Modal Language Models to Unified Embeddings",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "summary": "arXiv:2612.09747v1 Announce Type: cross Abstract: Recent advances in omni-modal large language models (Omni LLMs) offer unprecedented opportunities for learning unified representations across text, images, videos, and audio. However, how to effectively transfer their capabilities into general-purpose embedding models remains underexplored. We introduce Omni2Vec, the first fully open framework for transforming Omni LLMs into unified embedding models for any-to-any multimodal retrieval. Our training recipe combines balanced data exposure, source-homogeneous batching, and multi-positive contrastive learning to accommodate heterogeneous retrieval tasks. Using approximately three million training exposures exclusively from public datasets, Omni2Vec achieves an overall score of 54.7 across 190 tasks on MMEB-V3, outperforming all baselines in our public-data and comparable-scale evaluation. Through systematic experiments, we characterize the interplay between data and model scaling and identify effective strategies for training omni-modal embeddings, including KL distillation, which yields a 3.27-point improvement on video tasks under a matched training budget. Comparisons with models trained on substantially larger corpora suggest considerable potential for further scaling. Beyond semantic alignment, we demonstrate that target-modality preferences can be effectively controlled through lightweight query calibration without modifying the encoder or candidate index. We release the complete training and evaluation pipeline, including data construction recipes, training data, training logs, intermediate checkpoints, model weights, and comprehensive evaluation results, providing a fully reproducible foundation for future research on omni-modal embeddings. Code and models are available at https://github.com/EIT-NLP/Omni2Vec",
+      "pdf_url": "https://arxiv.org/abs/2612.09747",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.9,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.08248",
+      "title": "What Do Language Models and Web Agents Reconstruct About Health and Living Conditions? Temporal Provenance and Multimodal Mapping in Africa",
+      "authors": [],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "summary": "arXiv:2612.08248v1 Announce Type: new Abstract: Because household surveys cover Africa sparsely, researchers have started using satellites, language models, and web agents to estimate local health and living conditions. Yet a model can perform well on held-out locations without measuring local conditions: it might extrapolate from regional geography, fetch web pages published after the survey, or recite memorized training data. To separate these possibilities across 68,603 wealth clusters and 44,137 malaria raster cell-years, we develop a benchmark comparing five predictor families: direct language models (with and without reasoning), live web agents, web agents restricted to evidence archived by the end of the target year, a probabilistic forecasting system, and Earth observation models. Even without web search, reasoning models leak post-target information, mentioning later dates, surveys, or papers in 8.6% of wealth and 46.1% of malaria thinking traces. On household wealth, satellites capture local physical signal while language models echo regional trends, as modality permutations confirm; live web agents add only 0.00463 in spatial $R^2$ beyond imagery, direct descriptions, and geography. On malaria prevalence, country-year averages lead standard holdouts yet extrapolate poorly to later years or unseen countries, where reasoning models overtake them; the calibrated live web agent achieves the lowest error in later years, and the uncalibrated live agent leads in unseen countries. Together, these results show that LLMs and web agents can leak post-target information into wealth and health maps, and that evaluating on held-out survey years that predate pretraining cutoffs can overstate genuine forecasting accuracy. To enable leakage-free prospective evaluation, we release retrospective 2024 anchor estimates and 2030, 2040, and 2050 wealth and malaria forecasts for 791,535 African OpenStreetMap settlements.",
+      "pdf_url": "https://arxiv.org/abs/2612.08248",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.9,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.09857",
+      "title": "Where Listening Matters Most: A Multi-Agent Framework for Adaptive Clinical Inquiry in Therapeutic Dialogue Systems",
+      "authors": [],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "summary": "arXiv:2612.09857v1 Announce Type: new Abstract: Large language models are increasingly used for mental-health support, yet existing alignment methods optimize therapist responses in isolation rather than the therapeutic interaction as a whole. As a result, they often generate empathic responses while providing advice before sufficiently exploring a patient's concerns. We propose TAO (Therapeutic Alignment Optimization), a framework that studies response-level alignment and session-level reinforcement learning for therapeutic dialogue. Built upon CARE, a clinically grounded six-dimensional therapeutic evaluator, TAO uses an ordinal expected-value reward for single-turn alignment and separately optimizes complete therapist-patient interactions through reinforcement learning in a multi-agent environment. Experiments reveal that optimizing isolated responses through supervised fine-tuning or single-turn reinforcement learning improves response-level metrics but degrades therapeutic quality over extended conversations. In contrast, TAO improves symptom coverage by 21.7 percentage points while preserving therapeutic quality, with consistent gains validated by CARE-independent automatic metrics, grader-free behavioral analyses, and blind evaluations by two independent licensed clinical psychologists. We further re-release ResPAIR, a clinically refined psychotherapy benchmark comprising 313 therapy sessions (16,748 utterances) with newly curated ordinal annotations across six therapeutic dimensions.",
+      "pdf_url": "https://arxiv.org/abs/2612.09857",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.9,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.11870",
+      "title": "Can Large Language Models Pilot UAVs? A Capability-Boundary Study",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "summary": "arXiv:2612.11870v1 Announce Type: new Abstract: Generalist language models are increasingly proposed as controllers for embodied agents, but their ability to pilot unmanned aerial vehicles (UAVs) on long-horizon, partially observed missions remains unclear. We introduce AeroLab, a frozen, latency-aware benchmark spanning bridge inspection, powerline inspection, industrial indoor navigation, and disaster response. Classical, learned, and language-model policies share a shaped-velocity interface above a conventional flight controller, with held-out mission splits and sensor-distribution shifts. Under a locked 130-run protocol, a persistent-map planner achieves 70.6% weighted progress and completes half the held-out missions, whereas language-model pilots remain below 10% progress and record 0/17 strict completions, failing at the first clearance-critical detour. The same models reliably decompose multi-stage missions (structural score 0.919) and ground scenes and intents, separating high-level mission reasoning from closed-loop navigation. An 18-episode frontier-model extension exposes a distinct throughput barrier: models score 0% progress, with 5-13 seconds per generation yielding only 2-3 seconds of simulated flight per mission budget, so they never reach the detour. These results locate the observed capability boundary at clearance-critical adaptive navigation, not low-level stabilization, and support placing language models in slow semantic layers above a fast controller-owned loop. Spatially grounded representations, controller-side clearance verification, and persistent external memory are promising interventions. We release the benchmark, frozen protocol manifests, harness adapters, and raw run traces. Project website: https://dineshresearch.github.io/aerolab/",
+      "pdf_url": "https://arxiv.org/abs/2612.11870",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.9,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2409.18142",
+      "title": "A Survey on Multimodal Benchmarks: In the Era of Large AI Models",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "summary": "arXiv:2409.18142v3 Announce Type: replace Abstract: The rapid evolution of Multimodal Large Language Models (MLLMs) has brought substantial advancements in artificial intelligence, significantly enhancing the capability to understand and generate multimodal content. As MLLMs advance toward omni-modal perception, reflective self-improvement, unified synthesis, and autonomous agency, evaluation has undergone a fundamental departure from traditional static, task-isolated leaderboards. In this paper, we present a systematic and comprehensive overview of 358 peer-reviewed multimodal benchmarks published between 2024 and 2026. Specifically, we structure this rapidly expanding landscape into five core evaluation pillars, namely understanding, reasoning, generation, trustworthiness and safety, and application, examining their task formulations, capability frontiers, and specialized evaluation metrics across diverse modalities and deployment scenarios. Beyond cataloging individual suites, we review end-to-end dataset construction and quality-control pipelines, and critically analyze key methodological pitfalls governing cross-benchmark comparison validity, including unimodal shortcuts, acausal decision protocols, closed-loop sandbox bottlenecks, and cross-stage biases in LLM-based data synthesis and judging. Building on this analysis, we distill actionable benchmark design blueprints and a pre-release validity checklist to guide reliable evaluation design. We hope that this survey will contribute to the ongoing advancement of MLLM research by offering a comprehensive overview of benchmarking practices and identifying promising directions for future work. An associated GitHub repository collecting the latest papers is available at https://github.com/HKUST-LongGroup/Awesome-MLLM-Benchmarks.",
+      "pdf_url": "https://arxiv.org/abs/2409.18142",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.9,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2506.23361",
+      "title": "OmniVCus: Feedforward Subject-driven Video Customization with Multimodal Control Conditions",
+      "authors": [],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "summary": "arXiv:2506.23361v5 Announce Type: replace Abstract: Existing feedforward subject-driven video customization methods mainly study single-subject scenarios due to the difficulty of constructing multi-subject training data pairs. Another challenging problem that how to use the signals such as depth, mask, camera, and text prompts to control and edit the subject in the customized video is still less explored. In this paper, we first propose a data construction pipeline, VideoCus-Factory, to produce training data pairs for multi-subject customization from raw videos without labels and control signals such as depth-to-video and mask-to-video pairs. Based on our constructed data, we develop an Image-Video Transfer Mixed (IVTM) training with image editing data to enable instructive editing for the subject in the customized video. Then we propose a diffusion Transformer framework, OmniVCus, with two embedding mechanisms, Lottery Embedding (LE) and Temporally Aligned Embedding (TAE). LE enables inference with more subjects by using the training subjects to activate more frame embeddings. TAE encourages the generation process to extract guidance from temporally aligned control signals by assigning the same frame embeddings to the control and noise tokens. Experiments demonstrate that our method significantly surpasses state-of-the-art methods in both quantitative and qualitative evaluations. The application of our method on Wan2.1 and Wan2.2 series base models also suggests its generalization ability. Video demos are at our project page: https://caiyuanhao1998.github.io/project/OmniVCus/. Our code, models, data are released at https://github.com/caiyuanhao1998/Open-OmniVCus . An online Gradio demo is publicly available on HuggingFace at https://huggingface.co/spaces/CaiYuanhao/OmniVCus",
+      "pdf_url": "https://arxiv.org/abs/2506.23361",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.9,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2512.20117",
+      "title": "Delayed Bidirectional Alignment via Disentangled Audio Semantics for Audio-Visual Segmentation",
+      "authors": [],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "summary": "arXiv:2512.20117v3 Announce Type: replace Abstract: Audio-Visual Segmentation (AVS) aims to localize sound-producing objects at the pixel level by integrating auditory and visual cues. However, existing methods often struggle with multi-source entanglement and audio-visual misalignment, leading to a dominance bias toward acoustically or visually salient objects (i.e., louder or larger ones) at the expense of subtler or co-occurring sources. To address these challenges, we propose DDAVS: Delayed Bidirectional Alignment via Disentangled Audio Semantics for Audio-Visual Segmentation. To mitigate multi-source entanglement, DDAVS employs learnable queries to extract audio semantics and anchor them within a structured semantic space derived from an audio prototype memory bank. This process is further optimized through contrastive learning to enhance discriminability and robustness. To alleviate audio-visual misalignment, DDAVS introduces dual cross attention with delayed modality interaction, improving the robustness of multimodal alignment. Extensive experiments on the AVS-Objects and VPO benchmarks demonstrate that DDAVS achieves state-of-the-art performance across single-source, multi-source, and multi-class multi-instance scenarios. These results validate the effectiveness and generalization ability of our framework under challenging real-world audio-visual segmentation conditions. Project page: https://trilarflagz.github.io/DDAVS-page/",
+      "pdf_url": "https://arxiv.org/abs/2512.20117",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.9,
+      "product_potential": [],
+      "domain_applications": []
+    }
+  ],
+  "technologies": [
+    {
+      "name": "Multimodal",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Bayesian",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Embedding",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Multi-Agent",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Segmentation",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    }
+  ],
+  "product_opportunities": []
+}
