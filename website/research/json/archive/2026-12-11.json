@@ -1,0 +1,428 @@
+{
+  "meta": {
+    "date": "2026-12-11",
+    "papers_tracked": 15,
+    "technologies_discovered": 6,
+    "opportunities_identified": 0,
+    "last_update": "2026-12-11 22:15 UTC",
+    "backend": "llm7",
+    "model": "Research Curator v1"
+  },
+  "brief": [],
+  "top_cards": [
+    {
+      "id": "new_technologies",
+      "title": "New Technologies",
+      "value": "6",
+      "label": "discovered this scan",
+      "detail": "Multimodal, Segmentation, Vision-Language, GAN, Attention, Graph Attention",
+      "color": "accent"
+    },
+    {
+      "id": "emerging_trends",
+      "title": "Emerging Trends",
+      "value": "6",
+      "label": "active trend clusters",
+      "detail": "Multimodal, Segmentation, Vision-Language, GAN, Attention",
+      "color": "green"
+    },
+    {
+      "id": "highest_potential",
+      "title": "Highest Potential",
+      "value": "0",
+      "label": "avg opportunity score",
+      "detail": "N/A",
+      "color": "amber"
+    },
+    {
+      "id": "biggest_surprise",
+      "title": "Biggest Surprise",
+      "value": "—",
+      "label": "",
+      "detail": "",
+      "color": "purple"
+    },
+    {
+      "id": "most_practical",
+      "title": "Most Practical",
+      "value": "—",
+      "label": "highest confidence paper",
+      "detail": "",
+      "color": "success"
+    },
+    {
+      "id": "most_innovative",
+      "title": "Most Innovative",
+      "value": "6",
+      "label": "early-stage technologies",
+      "detail": "",
+      "color": "blue"
+    }
+  ],
+  "papers": [
+    {
+      "id": "2612.14282",
+      "title": "Anymotion: A Dataset, Benchmark, and Baseline for Controllable Human Motion Editing",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-10",
+      "updated": "2026-12-10",
+      "summary": "arXiv:2612.14282v1 Announce Type: new Abstract: Human motion change is currently hindered by the lack of large-scale datasets, comprehensive benchmarks, and robust algorithms capable of handling diverse motion requirements. To address these gaps, we propose AnyMotion, a novel open-world paradigm for highly controllable and identity-consistent human motion editing across arbitrary scenes and actions. Our contributions are two-fold. First, we establish a hierarchical label taxonomy covering six major categories and 527 fine-grained classes, and curate HME-1M, a large-scale dataset containing 1.04 million editing quadruplets via systematic data balancing, cleaning, and reverse construction. Second, we introduce the Skeleton Chain-of-Thought (SCoT) framework, a two-stage pipeline consisting of motion reasoning and guided generation. In the reasoning stage, a multimodal large language model serves as a cognitive planner to derive target skeletal keypoints and MetaQueries. These outputs subsequently function as explicit structural and semantic priors, providing the necessary guidance for the diffusion transformer to perform high-fidelity motion generation. Finally, built upon our label taxonomy, we present Human Motion-Bench, the first motion-centric benchmark equipped with multi-category fine-grained evaluation metrics. Extensive experiments demonstrate that AnyMotion achieves state-of-the-art performance across diverse editing scenarios.",
+      "pdf_url": "https://arxiv.org/abs/2612.14282",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.0,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.13964",
+      "title": "Beyond Mask Confidence: Independent Multimodal Verification for Language-Grounded Segmentation",
+      "authors": [],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-10",
+      "updated": "2026-12-10",
+      "summary": "arXiv:2612.13964v1 Announce Type: new Abstract: Tool-calling agents depend on visual predictions for downstream reasoning and action, yet language-grounded segmenters can return confidently incorrect masks, including masks of the wrong object. This creates a verification problem at deployment: determine whether a candidate mask accurately covers the intended object without access to ground truth. We introduce an independent multimodal large language model (MLLM)-based auditor that estimates mask IoU from the image, referring expression, and candidate mask alone, without generator-specific information. On actual segmentation-model outputs, our task-trained 7B auditor outperforms native confidence scores, learned baselines, and general-purpose MLLMs used as zero-shot IoU judges. We further show that explicitly supplying a grounding signal derived from the original backbone's language-conditioned attention improves verification beyond fine-tuning alone. Trained on masks from a single segmentation model, the auditor also generalizes without retraining to unseen generators and datasets with more complex referring expressions. To evaluate its impact on downstream tasks, we use the auditor to check segmentation masks produced by SpatialClaw, rejecting unreliable masks and prompting the agent to try again. After additional fine-tuning on VISOR training data, the auditor improves hand-object contact task success from 39.8% to 47.4%, without retraining the agent. These results demonstrate that independent, language-aware mask verification can improve both the reliability of segmentation outputs and their use in downstream agentic tasks. Code: https://github.com/ParsaKhani/beyond-mask-confidence",
+      "pdf_url": "https://arxiv.org/abs/2612.13964",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.0,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.17347",
+      "title": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
+      "authors": [
+        "Kartik Narayan",
+        "Tian Cao",
+        "Zhen Yang",
+        "Peng Zhou",
+        "Vishal M. Patel",
+        "Lunbo Xu",
+        "Xiaohui Tao",
+        "Zhe Gan"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.IR"
+      ],
+      "published": "2026-12-10",
+      "updated": "2026-12-10",
+      "summary": "Multimodal large language models (MLLMs) are now capable of leveraging external search tools for visual question answering. However, existing multimodal deep research systems still exhibit shallow multimodal reasoning. Current benchmarks typically rely on a single image, after which retrieval and reasoning proceed largely in the textual domain. Likewise, most data generation pipelines remain text-centric, using images primarily as retrieval cues rather than integral components of reasoning. This setup fails to capture challenges such as cross-image evidence aggregation, visual disambiguation, and reasoning over distributed visual context. To quantify these limitations, we introduce MI-MMSearch, a benchmark of 339 questions spanning 1-image, 2-image, and 3-image settings. Our tasks require joint reasoning over interconnected visual and textual evidence distributed across multiple images and external knowledge sources, preventing reliance on single-image or text-only shortcuts. The evaluations of state-of-the-art multimodal search agents on our benchmark reveals significant performance degradation as image cardinality increases, exposing failures in cross-image grounding, planning, and multimodal tool use. These findings highlight the need for deeper integration of visual evidence in future MLLM-based research agents.",
+      "pdf_url": "https://arxiv.org/pdf/2612.17347v1",
+      "comment": "Dataset will be released soon",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.0,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.16148",
+      "title": "Adaptive Memory-Augmented Large Multimodal Model for Unified Video Segmentation and Understanding",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-11",
+      "updated": "2026-12-11",
+      "summary": "arXiv:2612.16148v1 Announce Type: cross Abstract: Multimodal large language models exhibit powerful open-ended reasoning for images and short videos. Yet for video segmentation and understanding, existing approaches mostly depend on instant observations or implicit temporal propagation within the backbone, failing to explicitly and efficiently leverage task-related historical visual cues. The limitation is aggravated under difficult conditions such as appearance shifts, occlusion, rapid motion and distracting objects. To mitigate this issue, we present an adaptive memory-augmented multimodal large model for video segmentation and understanding. We store previous observations in an object-centric memory bank and adopt a task-conditioned sparse retrieval scheme, which selectively fetches the most pertinent object-level historical features guided by current instructions and segmentation goals, eliminating costly dense attention over full history. Further, an adaptive gated fusion module dynamically adjusts the weight of retrieved historical information to filter out irrelevant content and prevent noise buildup. For better performance without hurting base-model robustness, we generalize query-driven temporal evidence usage for diverse tasks: object-centric memory retrieval for segmentation and adaptive visual resource allocation for video understanding. This plug-and-play memory component can be seamlessly embedded into general multimodal video systems. Comprehensive evaluations yield steady improvements over competitive baselines on various video segmentation and understanding benchmarks, with prominent boosts for hard cases suffering from occlusion, appearance variation and severe distractors. Our code is available at https://github.com/18180000/AMaSa2VA.",
+      "pdf_url": "https://arxiv.org/abs/2612.16148",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.0,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.07885",
+      "title": "No Silver Bullets for Top-Ranked ARC-AGI-2 & 3 Agents",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-11",
+      "updated": "2026-12-11",
+      "summary": "arXiv:2612.07885v2 Announce Type: replace Abstract: We present a coding-agent system for the ARC-AGI-2 and ARC-AGI-3 Kaggle tracks of ARC Prize 2026, built on the open-source LLM Qwen3.8-Flash-Next and run without internet access on limited hardware and time. For ARC-AGI-2, independent agents construct and test transformation programs in separate workspaces, and a refiner inspects their solutions and revises candidate outputs. For ARC-AGI-3, test-time learning happens only through the context and the agent's own files: each agent tests hypotheses about a game's rules with short action batches and records confirmed rules, ruled-out hypotheses and reusable scripts in files that persist across context windows. No weights are trained on the test games, and there is no learned exploration policy. Both pipelines run on the Codex agent runtime. To deploy the 176B-parameter LLM alongside concurrent agent sessions, we combine expert pruning, three-bit expert quantization and quantization-aware distillation. We adapt SGLang to keep sparse-attention history in host memory and preserve session state across tool calls, reducing memory pressure and repeated prefill, and a speculative drafter trained on agent trajectories improves decoding throughput. A server-side trajectory recorder preserves exact token sequences and behavior probabilities, supporting distillation and offline reinforcement learning (RL) on trajectories from the deployed runtime. One selected submission per track uses RL-trained weights, loaded at start-up on ARC-AGI-2 and swapped in after six hours on ARC-AGI-3. Our highest-scoring submissions scored 87.22 on ARC-AGI-2 (four L4 GPUs, twelve hours) and 75.56 on ARC-AGI-3 (one RTX PRO 6000, nine hours) on the public leaderboards. Taken together, our results show that there is no silver bullet: top-ranked performance comes from many complementary design, inference and training choices, not from any single component.",
+      "pdf_url": "https://arxiv.org/abs/2612.07885",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.0,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.15949",
+      "title": "FOLIA: A Vision-Language Foundation Model for Plant Disease Image Analysis",
+      "authors": [],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-11",
+      "updated": "2026-12-11",
+      "summary": "arXiv:2612.15949v1 Announce Type: new Abstract: Plant disease diagnosis from leaf images is limited by visual ambiguity, as distinct pathogens often produce near-identical symptoms that single-task vision models cannot resolve. Multimodal vision-language models offer a path forward, but progress remains constrained by scarce annotated datasets and architectures that treat classification, detection, and reasoning as separate problems. In this study, we developed FOLIA (FOundation model for pLant disease Image Analysis), a vision-language foundation model based on a Multimodal Mixture-of-Experts Transformer with Sigmoid-Based Contrastive Learning, designed to leverage large-scale plant pathological image and text data for plant disease detection and management. FOLIA was pretrained on the LeafMD dataset of 268,759 plant leaf images spanning 39 crops and 195 disease and healthy classes, each paired with a plant-pathology text description, using a soft-target sigmoid loss. With minimal or no further fine-tuning, FOLIA was evaluated in 19 settings across 12 independent benchmark datasets, spanning zero-shot multimodal retrieval, few-shot image classification, visual question answering, and object detection, and achieved the best performance in 16 of them. By effectively combining complementary information from plant leaf images and detailed symptom descriptions, FOLIA offers a promising tool for improving diagnostic accuracy and providing deeper insights into disease pathology to support more effective plant disease management.",
+      "pdf_url": "https://arxiv.org/abs/2612.15949",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.0,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2611.41874",
+      "title": "Millie 2: Streaming a 177-Billion-Parameter Language Model on Phones at Million-Token Context",
+      "authors": [],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "summary": "arXiv:2611.41874v3 Announce Type: replace Abstract: Millie 2 is a family of 177-billion-parameter language models adapted from Qwen3.8-Flash-Next to run on phones with minimal accuracy loss. At a million tokens, its compressed weights and attention data occupy 69.5 GB. On an iPhone Pro with 12 GB of RAM, it generates 14.1 tokens/s at short context and 9.9 tokens/s when answering a question about a million-token document. To stream model weights efficiently, we use an earlier layer's state to decide which experts to make available to the next layer, favoring experts already in RAM. To stream the attention cache efficiently, we introduce Residency-Biased Attention (RBA), which scores a compact index of the full history and favors blocks whose keys and values are already in RAM when deciding what to load. To recover model quality, we keep the compressed weight codes fixed and train their shared scales under the same expert-selection constraints used on the phone. Millie 2 scores close to its parent across reasoning, coding, instruction-following, and agentic benchmarks, including browser and Android tasks where Millie 2 runs directly on phones. These methods make it practical to run a large language model at long context on a phone even when its compressed weights and attention history together far exceed the phone's RAM. We release the model weights and inference code.",
+      "pdf_url": "https://arxiv.org/abs/2611.41874",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2610.10343",
+      "title": "Real-Time Joint Audio-Video Generation by Parallel Adapter Composition",
+      "authors": [],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-09",
+      "updated": "2026-12-09",
+      "summary": "arXiv:2610.10343v3 Announce Type: replace Abstract: Deploying a joint audio-video diffusion transformer for real-time, interactive generation normally requires two essential modifications: block-autoregressive attention, so frames can be emitted before the whole clip is finished, and few-step sampling, so each block is cheap. Conventionally, the streaming video literature obtains both capabilities from a chained pipeline. It first distills a bidirectional teacher into a causal student, then into a few-step one, or proceeds in reverse order. Each stage of such a chain fine-tunes the weights the previous one produced, so a later objective can undo an earlier capability. Following the idea of model merging, we show that on a packed audio-video backbone the two capabilities can be acquired in parallel. A causal adapter is trained against the frozen backbone, and an off-the-shelf few-step adapter provides the few-step capability. As the two edit different functional axes, we predict, and then verify, that their weight-update directions are near-orthogonal, without any explicit orthogonality constraint during training. Orthogonal updates should combine without interfering, so parallel composition is a direct sum. The two adapters are simply added at inference, with no joint training, yielding few-step, streaming audio-video whose image quality tracks the bidirectional teacher. On held-out and public talking-head sets, the composed model beats same budget sequential adaptation and holds visual fidelity better than multi-stage self-rollout distillation, trading modest lip-sync tightness and long-monologue timbre stability for single-stage simplicity, while transferring zero-shot to non-speech clips. The resulting streaming system generates joint audio-video in real time, ~26 fps at 480x832 without quantization and 1.6-1.7 s to the first packet, for interactive dialogue turns. Demo Page: https://pac-demo-2027.github.io/demo/",
+      "pdf_url": "https://arxiv.org/abs/2610.10343",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2610.18792",
+      "title": "SEAR: Self-Evolving Agentic Robotics",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "summary": "arXiv:2610.18792v2 Announce Type: replace-cross Abstract: Frontier language-model agents can now improve robots on their own: they write control code, test it, and keep what works as skills and memories for the next task. We introduce SEAR (Self-Evolving Agentic Robotics), a framework and benchmark built around two questions. Is the agent really learning, or just trying more often? And does what it learns still help on new tasks, in a new simulator, and on a real robot? The framework runs an agent in three modes. It writes code that becomes the policy (code-as-policy), acts live in the control loop (agent-as-policy), or works as a researcher that fine-tunes a vision-language-action model (auto-research). The benchmark's controls separate what the agent retains from what it gets by trying more often, seeing familiar tasks, spending a larger budget, or being lucky. We test seven frontier language models on 330 simulated and five physical tasks, and highlight three findings. First, when we compare one long practice session with three short ones at the same total time, what decides the winner is how fast the model gets its first success. A skill library helps the models in the middle most: those that succeed sometimes, but not reliably, on their own. Second, control code and shared routines transfer across tasks and simulators, while task-specific solutions do not. Third, different models evolve more effectively in different ways. Some do best acting live, others writing code first. And on the hardest family, a text-only model beats a comparable multimodal one: images help the agent diagnose errors, but reasoning and tool use can matter more. We release the benchmark and codebase to support future research.",
+      "pdf_url": "https://arxiv.org/abs/2610.18792",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.14725",
+      "title": "See Together, Understand Better, Drive Smarter: A Vision-Language Reasoning and Planning Benchmark for Cooperative Autonomous Driving",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-10",
+      "updated": "2026-12-10",
+      "summary": "arXiv:2612.14725v1 Announce Type: new Abstract: Multimodal Large Language Models (MLLMs) have opened a new frontier for individual-vehicle intelligence, yet their potential in vehicle-infrastructure cooperation remains conspicuously untapped. At the core of this gap lies the absence of a rigorous benchmark tailored for the coupled demand of cross-view understanding and trajectory generation. To this end, we introduce CoVL-Bench, the first vision-language reasoning and planning benchmark for cooperative driving. Specifically, a human-in-the-loop pipeline is developed for heterogeneous-view alignment, enrichment, annotation and verification, resulting in CoVL-QA dataset with more than 10K viewpoint-specific scene description and 164K Q&A pairs. On the top of it, we propose CoVL-Drive, an open-ended scene comprehension and end-to-end motion planning framework that incorporates cross-view grounding (CVG) for spatially-valid correspondence with adaptive interaction modeling (AIM) for jointly spatial-temporal association across multimodal tokens. Empirical studies demonstrate that CoVL-Drive achieves the state-of-the-art reasoning and planning performance against all counterparts, with particularly substantial relative reductions in average L2 error and collision rate by 35.8% and 95.0%, respectively.",
+      "pdf_url": "https://arxiv.org/abs/2612.14725",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.14193",
+      "title": "Optimizing Tutor LLMs for Pedagogy While Maintaining Student Engagement",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-10",
+      "updated": "2026-12-10",
+      "summary": "arXiv:2612.14193v1 Announce Type: cross Abstract: Large language models for education are optimized to follow effective pedagogy: they scaffold student learning and help students evaluate and self-correct their reasoning, without giving direct answers. These tutors are typically trained with supervised learning and reinforcement learning against a simulated student that is an assistant LLM. Such simulated students are always enthusiastic and respond at every turn, unlike real students. As a result, when a student becomes less cooperative, current tutors give away solutions too often and struggle to keep the learner engaged. To address this, we train tutors with reinforcement learning against a user model: an LLM trained to imitate human users, rather than being a helpful assistant. Like real students, it can lose interest and quit the conversation at any time, so the tutor must keep it engaged to teach it anything. We train using a combination of two rewards: an engagement reward to keep the student's attention, and a learning reward to maintain pedagogy. We find that the engagement reward is key to learning, as staying engaged enables longer conversations where learning happens in later turns. Overall, our tutors achieve higher judged learning than prior tutor models while leaking solutions less. We release two open-source tutors, one for easier and one for harder math problems.",
+      "pdf_url": "https://arxiv.org/abs/2612.14193",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.16825",
+      "title": "SportsMM: A Sports Multimodal Understanding Benchmark with Controller-Augmented Reasoning Agent",
+      "authors": [
+        "Shijie Zhang",
+        "Zongjian Wu",
+        "Tong Zhang",
+        "Lei Zhang"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-10",
+      "updated": "2026-12-10",
+      "summary": "Vision-Language Models (VLMs) have achieved remarkable progress across a wide range of general-purpose tasks. However, their performance degrades significantly when applied to specialized domains such as sports, where professional domain knowledge is essential. Although a few datasets have been recently introduced for sports scenarios, they are limited by narrow task coverage and insufficient diversity in sports categories. To address these limitations, we introduce SportsMM, a comprehensive sports-scene multimodal understanding benchmark encompassing six diverse tasks, along with a significantly broader range of sports categories. Furthermore, to mitigate the challenges faced by Multimodal Large Language Models (MLLMs) in sports understanding, including the lack of domain-specific knowledge and the omission of critical visual cues, we propose Controller-Augmented Sports Reasoning Agent (CASRA), a self-aware sports reasoning agent. CASRA decomposes complex queries into structured sub-problems and integrates external domain knowledge, enabling more accurate and context-aware sports understanding. Extensive experiments on both proposed SportsMM and other public benchmarks demonstrate that our approach substantially improves the multimodal understanding capabilities of existing MLLMs in sports scenarios, paving the way towards robust and generalizable sports multimodal intelligence.",
+      "pdf_url": "https://arxiv.org/pdf/2612.16825v1",
+      "comment": "Project page: https://shijiezhang-research.github.io/SportsMM-website/",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2610.00613",
+      "title": "Spatial Strategies, Not Actions: Vector-Quantized Geodesics as Tools for LLM-Driven Agents",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-11",
+      "updated": "2026-12-11",
+      "summary": "arXiv:2610.00613v2 Announce Type: replace Abstract: Large language model (LLM) based agents are often criticized for lacking spatial understanding and mainly exploiting statistical text patterns. We investigate their spatial comprehension through an architecture combining geometrical tools with an LLM serving as a high-level orchestrator in a grid-world environment. The agent first collects geodesic trajectories, which are then vector-quantized to extract a small set of representative prototypes. Offline, the LLM associates a natural language description with each prototype, which turns it into a tool. Online, the LLM chooses the appropriate tool conditioned on the current partial observation and goal, and primitive actions execute the multi-step trajectory associated with the chosen tool. From an agentic AI perspective, this approach separates learning into two levels: tool discovery handled through unsupervised quantization of trajectories, while reasoning and decision-making are handled by the LLM. We test the approach in a partially observable, dynamic 2D grid environment with an open vision-language model (Qwen3.6-35B-A3B). Without geometric tools, a non-reasoning configuration reaches the goal in 2\\% of 100 episodes. Adding the geometric tools with reasoning raises this to 66\\%, each decision taking about 5.5 minutes. The geometric toolkit also allows the construction of an efficient deterministic collision check that removes unsafe tools before the LLM decides. With this check, a non-reasoning configuration reaches 68\\% in about 5 seconds per decision, improving both quality and decision time. This is not significantly different from the reasoning configuration with the check (65\\%), nor from a non-LLM Monte Carlo planner that is also given the exact goal cell (75\\%). Choosing at random among the same safe tools reaches the goal in only 36\\% of episodes, so the LLM contributes beyond the filter.",
+      "pdf_url": "https://arxiv.org/abs/2610.00613",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2602.07092",
+      "title": "Lemon: Evidence-Risk-Aware Adaptive Organization for Long-Horizon LLM Agents",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-11",
+      "updated": "2026-12-11",
+      "summary": "arXiv:2602.07092v2 Announce Type: replace-cross Abstract: Large language model agents now combine tools, long context, memory, and multi-step workflows, yet they still fail when execution loses track of the evidence required for a reliable answer. Common failure modes include missing support, unresolved contradictions, and evidence lost under context pressure. We present Lemon, an evidence-risk-aware framework that uses evidence risk to guide execution-time organization. At the intra-instance level, a prompt-based, state-conditioned controller coordinates reasoning, tool invocation, worker expansion, and verification, while a recoverable evidence substrate pairs anchored context compression with reusable semantic memory, preserving raw tool outputs while storing transferable process fragments. We further extend Lemon to an inter-instance setting in which heterogeneous personalized agents expose expertise, exchange evidence-bearing proposals, critique unsupported claims, and internalize useful collaboration artifacts. Empirically, Lemon reaches 91.36% on the GAIA test leaderboard and 80% in an in-house xbench-DeepSearch-2510 evaluation. With a shared GPT-5 backbone, it uses 50-88% fewer tokens per task than three open-source agent systems, and on a 165-task collaboration stress set, inter-instance organization raises accuracy from 80.6% to 90.9% at about 3.4x the tokens per correct answer.",
+      "pdf_url": "https://arxiv.org/abs/2602.07092",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2610.11526",
+      "title": "MSGAT: Multi-Head Spiking Graph Attention with Similarity-Space Fusion for Image-Text Retrieval",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-11",
+      "updated": "2026-12-11",
+      "summary": "arXiv:2610.11526v3 Announce Type: replace-cross Abstract: Spiking neural networks (SNNs) offer an energy-efficient computing paradigm through sparse event-driven computation, showing great potential for efficient multimodal learning. However, applying SNNs to high-level multimodal tasks, such as image-text retrieval (ITR), remains challenging, since sparse spike representations make it difficult to capture semantic structures required for cross-modal alignment. Existing spiking ITR methods rely on local alignment and additional soft-label supervision during training, while lacking awareness of structural and multi-granularity relationships. To address these issues, we propose a Multi-head Spiking Graph Attention Network (MSGAT) for structural modeling and equip it with dynamic attention heads to capture complementary relational patterns and enable spike-driven graph reasoning and aggregation. However, within a two-branch multi-granularity fusion framework, the fine-grained spike representations generated by MSGAT are sparse and discrete, whereas the global representations are continuous, making conventional feature-level fusion susceptible to interference across heterogeneous representations. Therefore, we introduce Sim-Fuse, a similarity-space fusion alignment strategy integrating coarse- and fine-grained matching relations while avoiding direct fusion of heterogeneous representations. Experiments on Flickr30K and MSCOCO show our method outperforms ANN methods under matched settings and existing SNN retrieval baselines. Moreover, with only two time steps, our SNN achieves comparable or superior performance to its ANN counterpart while reducing the theoretical energy consumption of the graph attention module by 55\\%. The code is available at https://github.com/zxt6174/MSGAT.",
+      "pdf_url": "https://arxiv.org/abs/2610.11526",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    }
+  ],
+  "technologies": [
+    {
+      "name": "Multimodal",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Segmentation",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Vision-Language",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "GAN",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Attention",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Graph Attention",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    }
+  ],
+  "product_opportunities": []
+}
