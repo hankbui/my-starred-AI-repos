@@ -851,8 +851,21 @@ function bind() {
     document.getElementById('rep-share').addEventListener('click', async () => { const ok = await copyText(window.location.href); flash('rep-share', ok ? 'Copied' : 'Failed', 'Share'); });
     document.getElementById('rep-ask').addEventListener('click', async () => {
         const prompt = buildAiPrompt();
+        const googleUrl = (q) => 'https://www.google.com/search?q=' + encodeURIComponent(q) + '&udm=50';
+        // Too long for the URL: download a .md attachment and open AI Mode with a short prompt.
+        if (googleUrl(prompt).length > 7000) {
+            const d = new Date();
+            const p = (n) => String(n).padStart(2, '0');
+            const filename = `ai-report-${(state.meta.date || 'latest')}-${p(d.getHours())}${p(d.getMinutes())}.md`;
+            download(filename, `# Ask AI — Daily AI Opportunity Report\n\n${prompt}\n`);
+            const shortPrompt = `${prompt.split('\n')[0]}\n\nI have attached a markdown file (.md) containing the full opportunity list. Analyze the attached file.`;
+            await copyText(shortPrompt);
+            window.open(googleUrl(shortPrompt), '_blank', 'noopener');
+            flash('rep-ask', 'Downloaded .md', 'Ask AI');
+            return;
+        }
         await copyText(prompt);
-        window.open('https://www.google.com/search?q=' + encodeURIComponent(prompt) + '&udm=50', '_blank', 'noopener');
+        window.open(googleUrl(prompt), '_blank', 'noopener');
         flash('rep-ask', 'Opened ✓', 'Ask AI');
     });
     document.getElementById('rep-analyze-btn').addEventListener('click', runAnalyze);

@@ -5,18 +5,59 @@
  * Call `bindAskAi()` after page data is loaded.
  */
 
+const RD_URL_INLINE_LIMIT = 7000; // above this, send a .md attachment instead of an inline prompt
+
+function rdGoogleUrl(query) {
+    return 'https://www.google.com/search?q=' + encodeURIComponent(query.trim()) + '&udm=50';
+}
+
+function rdIsFileMode(prompt) {
+    return rdGoogleUrl(prompt).length > RD_URL_INLINE_LIMIT;
+}
+
+function rdMdFileName(count) {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, '0');
+    return `research-${count}-items-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.md`;
+}
+
+function rdDownloadMarkdown(filename, content) {
+    const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+// In file mode the URL carries a short instruction; the data itself goes in the .md attachment.
+function rdFileModeShortPrompt(prompt) {
+    const firstLine = (prompt.split('\n')[0] || '').trim();
+    return `${firstLine}\n\nI have attached a markdown file (.md) containing the full filtered list. Analyze the attached file.`;
+}
+
 function updateAiPreview() {
     const preview = document.getElementById('rd-ai-preview');
     const meter = document.getElementById('rd-ai-meter');
     const warning = document.getElementById('rd-ai-warning');
     if (!preview) return;
     const prompt = window.buildPrompt ? window.buildPrompt() : '';
-    preview.value = prompt;
+    const fileMode = rdIsFileMode(prompt);
+    preview.value = fileMode
+        ? `${prompt}\n\n— too long for a URL (${prompt.length.toLocaleString()} chars). Opening will download a .md file with this list; attach it in AI Mode. —`
+        : prompt;
     const chars = prompt.length;
-    const urlLength = chars + 'https://www.google.com/search?q=&udm=50'.length;
-    meter.textContent = `${chars.toLocaleString()} chars • URL ~${urlLength.toLocaleString()}`;
-    warning.hidden = urlLength < 29000;
-    warning.textContent = urlLength >= 29000 ? '⚠️ Prompt may exceed URL length limit' : '';
+    const urlLength = rdGoogleUrl(prompt).length;
+    meter.textContent = fileMode
+        ? `${chars.toLocaleString()} chars • sent as .md file`
+        : `${chars.toLocaleString()} chars • URL ~${urlLength.toLocaleString()}`;
+    warning.hidden = !fileMode;
+    warning.textContent = fileMode ? 'Too long for Google AI Mode URL — clicking “Open” downloads a .md file; attach it in AI Mode.' : '';
+    const goSpan = document.querySelector('#rd-ai-open span');
+    if (goSpan) goSpan.textContent = fileMode ? 'Download .md & open AI Mode' : 'Open in Google AI Mode';
 }
 
 function bindAskAi() {
@@ -59,25 +100,28 @@ function bindAskAi() {
     if (includeDesc) includeDesc.addEventListener('change', updateAiPreview);
 
     copyBtn.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(window.buildPrompt ? window.buildPrompt() : ''); copyBtn.textContent = 'Copied ✓'; setTimeout(() => { copyBtn.textContent = 'Copy prompt'; }, 1400); }
+        const prompt = window.buildPrompt ? window.buildPrompt() : '';
+        const text = rdIsFileMode(prompt) ? rdFileModeShortPrompt(prompt) : prompt;
+        try { await navigator.clipboard.writeText(text); copyBtn.textContent = 'Copied ✓'; setTimeout(() => { copyBtn.textContent = 'Copy prompt'; }, 1400); }
         catch { copyBtn.textContent = 'Failed'; setTimeout(() => { copyBtn.textContent = 'Copy prompt'; }, 1400); }
     });
     goBtn.addEventListener('click', async () => {
         const prompt = window.buildPrompt ? window.buildPrompt() : '';
-        const q = encodeURIComponent(prompt);
-        const url = 'https://www.google.com/search?q=' + q + '&udm=50';
+
+        // Too long for the URL: download a .md attachment and open AI Mode with a short prompt.
+        if (rdIsFileMode(prompt)) {
+            const count = (prompt.match(/^\d+\.\s/gm) || []).length;
+            const filename = rdMdFileName(count);
+            rdDownloadMarkdown(filename, `# Ask AI export\n\n${prompt}\n`);
+            const shortPrompt = rdFileModeShortPrompt(prompt);
+            try { await navigator.clipboard.writeText(shortPrompt); } catch {}
+            window.open(rdGoogleUrl(shortPrompt), '_blank', 'noopener');
+            return;
+        }
 
         // Always copy first as backup (same pattern as app.js)
         try { await navigator.clipboard.writeText(prompt); } catch {}
-
-        // If URL exceeds ~28K, trim by removing summaries and auto-copy full prompt
-        if (url.length > 28000) {
-            const short = window.buildPromptShort ? window.buildPromptShort() : prompt.slice(0, 2000);
-            const shortUrl = 'https://www.google.com/search?q=' + encodeURIComponent(short) + '&udm=50';
-            window.open(shortUrl, '_blank', 'noopener');
-        } else {
-            window.open(url, '_blank', 'noopener');
-        }
+        window.open(rdGoogleUrl(prompt), '_blank', 'noopener');
     });
 
     const promptsBtn = document.getElementById('rd-prompts-btn');
