@@ -1,10 +1,10 @@
 {
   "meta": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "papers_tracked": 15,
-    "technologies_discovered": 6,
+    "technologies_discovered": 7,
     "opportunities_identified": 0,
-    "last_update": "2026-12-11 22:15 UTC",
+    "last_update": "2026-12-12 20:58 UTC",
     "backend": "llm7",
     "model": "Research Curator v1"
   },
@@ -13,15 +13,15 @@
     {
       "id": "new_technologies",
       "title": "New Technologies",
-      "value": "6",
+      "value": "7",
       "label": "discovered this scan",
-      "detail": "Multimodal, Segmentation, Vision-Language, GAN, Attention, Graph Attention",
+      "detail": "Multimodal, Segmentation, Vision-Language, GAN, Attention, Graph Attention, Reinforcement Learning",
       "color": "accent"
     },
     {
       "id": "emerging_trends",
       "title": "Emerging Trends",
-      "value": "6",
+      "value": "7",
       "label": "active trend clusters",
       "detail": "Multimodal, Segmentation, Vision-Language, GAN, Attention",
       "color": "green"
@@ -53,81 +53,13 @@
     {
       "id": "most_innovative",
       "title": "Most Innovative",
-      "value": "6",
+      "value": "7",
       "label": "early-stage technologies",
       "detail": "",
       "color": "blue"
     }
   ],
   "papers": [
-    {
-      "id": "2612.14282",
-      "title": "Anymotion: A Dataset, Benchmark, and Baseline for Controllable Human Motion Editing",
-      "authors": [],
-      "categories": [
-        "cs.AI"
-      ],
-      "published": "2026-12-10",
-      "updated": "2026-12-10",
-      "summary": "arXiv:2612.14282v1 Announce Type: new Abstract: Human motion change is currently hindered by the lack of large-scale datasets, comprehensive benchmarks, and robust algorithms capable of handling diverse motion requirements. To address these gaps, we propose AnyMotion, a novel open-world paradigm for highly controllable and identity-consistent human motion editing across arbitrary scenes and actions. Our contributions are two-fold. First, we establish a hierarchical label taxonomy covering six major categories and 527 fine-grained classes, and curate HME-1M, a large-scale dataset containing 1.04 million editing quadruplets via systematic data balancing, cleaning, and reverse construction. Second, we introduce the Skeleton Chain-of-Thought (SCoT) framework, a two-stage pipeline consisting of motion reasoning and guided generation. In the reasoning stage, a multimodal large language model serves as a cognitive planner to derive target skeletal keypoints and MetaQueries. These outputs subsequently function as explicit structural and semantic priors, providing the necessary guidance for the diffusion transformer to perform high-fidelity motion generation. Finally, built upon our label taxonomy, we present Human Motion-Bench, the first motion-centric benchmark equipped with multi-category fine-grained evaluation metrics. Extensive experiments demonstrate that AnyMotion achieves state-of-the-art performance across diverse editing scenarios.",
-      "pdf_url": "https://arxiv.org/abs/2612.14282",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 6.0,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2612.13964",
-      "title": "Beyond Mask Confidence: Independent Multimodal Verification for Language-Grounded Segmentation",
-      "authors": [],
-      "categories": [
-        "cs.CV"
-      ],
-      "published": "2026-12-10",
-      "updated": "2026-12-10",
-      "summary": "arXiv:2612.13964v1 Announce Type: new Abstract: Tool-calling agents depend on visual predictions for downstream reasoning and action, yet language-grounded segmenters can return confidently incorrect masks, including masks of the wrong object. This creates a verification problem at deployment: determine whether a candidate mask accurately covers the intended object without access to ground truth. We introduce an independent multimodal large language model (MLLM)-based auditor that estimates mask IoU from the image, referring expression, and candidate mask alone, without generator-specific information. On actual segmentation-model outputs, our task-trained 7B auditor outperforms native confidence scores, learned baselines, and general-purpose MLLMs used as zero-shot IoU judges. We further show that explicitly supplying a grounding signal derived from the original backbone's language-conditioned attention improves verification beyond fine-tuning alone. Trained on masks from a single segmentation model, the auditor also generalizes without retraining to unseen generators and datasets with more complex referring expressions. To evaluate its impact on downstream tasks, we use the auditor to check segmentation masks produced by SpatialClaw, rejecting unreliable masks and prompting the agent to try again. After additional fine-tuning on VISOR training data, the auditor improves hand-object contact task success from 39.8% to 47.4%, without retraining the agent. These results demonstrate that independent, language-aware mask verification can improve both the reliability of segmentation outputs and their use in downstream agentic tasks. Code: https://github.com/ParsaKhani/beyond-mask-confidence",
-      "pdf_url": "https://arxiv.org/abs/2612.13964",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 6.0,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2612.17347",
-      "title": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
-      "authors": [
-        "Kartik Narayan",
-        "Tian Cao",
-        "Zhen Yang",
-        "Peng Zhou",
-        "Vishal M. Patel",
-        "Lunbo Xu",
-        "Xiaohui Tao",
-        "Zhe Gan"
-      ],
-      "categories": [
-        "cs.CV",
-        "cs.AI",
-        "cs.IR"
-      ],
-      "published": "2026-12-10",
-      "updated": "2026-12-10",
-      "summary": "Multimodal large language models (MLLMs) are now capable of leveraging external search tools for visual question answering. However, existing multimodal deep research systems still exhibit shallow multimodal reasoning. Current benchmarks typically rely on a single image, after which retrieval and reasoning proceed largely in the textual domain. Likewise, most data generation pipelines remain text-centric, using images primarily as retrieval cues rather than integral components of reasoning. This setup fails to capture challenges such as cross-image evidence aggregation, visual disambiguation, and reasoning over distributed visual context. To quantify these limitations, we introduce MI-MMSearch, a benchmark of 339 questions spanning 1-image, 2-image, and 3-image settings. Our tasks require joint reasoning over interconnected visual and textual evidence distributed across multiple images and external knowledge sources, preventing reliance on single-image or text-only shortcuts. The evaluations of state-of-the-art multimodal search agents on our benchmark reveals significant performance degradation as image cardinality increases, exposing failures in cross-image grounding, planning, and multimodal tool use. These findings highlight the need for deeper integration of visual evidence in future MLLM-based research agents.",
-      "pdf_url": "https://arxiv.org/pdf/2612.17347v1",
-      "comment": "Dataset will be released soon",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 6.0,
-      "product_potential": [],
-      "domain_applications": []
-    },
     {
       "id": "2612.16148",
       "title": "Adaptive Memory-Augmented Large Multimodal Model for Unified Video Segmentation and Understanding",
@@ -224,87 +156,6 @@
       "domain_applications": []
     },
     {
-      "id": "2610.18792",
-      "title": "SEAR: Self-Evolving Agentic Robotics",
-      "authors": [],
-      "categories": [
-        "cs.AI"
-      ],
-      "published": "2026-12-08",
-      "updated": "2026-12-08",
-      "summary": "arXiv:2610.18792v2 Announce Type: replace-cross Abstract: Frontier language-model agents can now improve robots on their own: they write control code, test it, and keep what works as skills and memories for the next task. We introduce SEAR (Self-Evolving Agentic Robotics), a framework and benchmark built around two questions. Is the agent really learning, or just trying more often? And does what it learns still help on new tasks, in a new simulator, and on a real robot? The framework runs an agent in three modes. It writes code that becomes the policy (code-as-policy), acts live in the control loop (agent-as-policy), or works as a researcher that fine-tunes a vision-language-action model (auto-research). The benchmark's controls separate what the agent retains from what it gets by trying more often, seeing familiar tasks, spending a larger budget, or being lucky. We test seven frontier language models on 330 simulated and five physical tasks, and highlight three findings. First, when we compare one long practice session with three short ones at the same total time, what decides the winner is how fast the model gets its first success. A skill library helps the models in the middle most: those that succeed sometimes, but not reliably, on their own. Second, control code and shared routines transfer across tasks and simulators, while task-specific solutions do not. Third, different models evolve more effectively in different ways. Some do best acting live, others writing code first. And on the hardest family, a text-only model beats a comparable multimodal one: images help the agent diagnose errors, but reasoning and tool use can matter more. We release the benchmark and codebase to support future research.",
-      "pdf_url": "https://arxiv.org/abs/2610.18792",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.7,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2612.14725",
-      "title": "See Together, Understand Better, Drive Smarter: A Vision-Language Reasoning and Planning Benchmark for Cooperative Autonomous Driving",
-      "authors": [],
-      "categories": [
-        "cs.AI"
-      ],
-      "published": "2026-12-10",
-      "updated": "2026-12-10",
-      "summary": "arXiv:2612.14725v1 Announce Type: new Abstract: Multimodal Large Language Models (MLLMs) have opened a new frontier for individual-vehicle intelligence, yet their potential in vehicle-infrastructure cooperation remains conspicuously untapped. At the core of this gap lies the absence of a rigorous benchmark tailored for the coupled demand of cross-view understanding and trajectory generation. To this end, we introduce CoVL-Bench, the first vision-language reasoning and planning benchmark for cooperative driving. Specifically, a human-in-the-loop pipeline is developed for heterogeneous-view alignment, enrichment, annotation and verification, resulting in CoVL-QA dataset with more than 10K viewpoint-specific scene description and 164K Q&A pairs. On the top of it, we propose CoVL-Drive, an open-ended scene comprehension and end-to-end motion planning framework that incorporates cross-view grounding (CVG) for spatially-valid correspondence with adaptive interaction modeling (AIM) for jointly spatial-temporal association across multimodal tokens. Empirical studies demonstrate that CoVL-Drive achieves the state-of-the-art reasoning and planning performance against all counterparts, with particularly substantial relative reductions in average L2 error and collision rate by 35.8% and 95.0%, respectively.",
-      "pdf_url": "https://arxiv.org/abs/2612.14725",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.7,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2612.14193",
-      "title": "Optimizing Tutor LLMs for Pedagogy While Maintaining Student Engagement",
-      "authors": [],
-      "categories": [
-        "cs.AI"
-      ],
-      "published": "2026-12-10",
-      "updated": "2026-12-10",
-      "summary": "arXiv:2612.14193v1 Announce Type: cross Abstract: Large language models for education are optimized to follow effective pedagogy: they scaffold student learning and help students evaluate and self-correct their reasoning, without giving direct answers. These tutors are typically trained with supervised learning and reinforcement learning against a simulated student that is an assistant LLM. Such simulated students are always enthusiastic and respond at every turn, unlike real students. As a result, when a student becomes less cooperative, current tutors give away solutions too often and struggle to keep the learner engaged. To address this, we train tutors with reinforcement learning against a user model: an LLM trained to imitate human users, rather than being a helpful assistant. Like real students, it can lose interest and quit the conversation at any time, so the tutor must keep it engaged to teach it anything. We train using a combination of two rewards: an engagement reward to keep the student's attention, and a learning reward to maintain pedagogy. We find that the engagement reward is key to learning, as staying engaged enables longer conversations where learning happens in later turns. Overall, our tutors achieve higher judged learning than prior tutor models while leaking solutions less. We release two open-source tutors, one for easier and one for harder math problems.",
-      "pdf_url": "https://arxiv.org/abs/2612.14193",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.7,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2612.16825",
-      "title": "SportsMM: A Sports Multimodal Understanding Benchmark with Controller-Augmented Reasoning Agent",
-      "authors": [
-        "Shijie Zhang",
-        "Zongjian Wu",
-        "Tong Zhang",
-        "Lei Zhang"
-      ],
-      "categories": [
-        "cs.CV"
-      ],
-      "published": "2026-12-10",
-      "updated": "2026-12-10",
-      "summary": "Vision-Language Models (VLMs) have achieved remarkable progress across a wide range of general-purpose tasks. However, their performance degrades significantly when applied to specialized domains such as sports, where professional domain knowledge is essential. Although a few datasets have been recently introduced for sports scenarios, they are limited by narrow task coverage and insufficient diversity in sports categories. To address these limitations, we introduce SportsMM, a comprehensive sports-scene multimodal understanding benchmark encompassing six diverse tasks, along with a significantly broader range of sports categories. Furthermore, to mitigate the challenges faced by Multimodal Large Language Models (MLLMs) in sports understanding, including the lack of domain-specific knowledge and the omission of critical visual cues, we propose Controller-Augmented Sports Reasoning Agent (CASRA), a self-aware sports reasoning agent. CASRA decomposes complex queries into structured sub-problems and integrates external domain knowledge, enabling more accurate and context-aware sports understanding. Extensive experiments on both proposed SportsMM and other public benchmarks demonstrate that our approach substantially improves the multimodal understanding capabilities of existing MLLMs in sports scenarios, paving the way towards robust and generalizable sports multimodal intelligence.",
-      "pdf_url": "https://arxiv.org/pdf/2612.16825v1",
-      "comment": "Project page: https://shijiezhang-research.github.io/SportsMM-website/",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.7,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
       "id": "2610.00613",
       "title": "Spatial Strategies, Not Actions: Vector-Quantized Geodesics as Tools for LLM-Driven Agents",
       "authors": [],
@@ -358,6 +209,150 @@
       "maturity": "early",
       "confidence": 0.0,
       "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.16496",
+      "title": "Unlocking Compositional Visual Generation via Reinforcement Learning",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "summary": "arXiv:2612.16496v1 Announce Type: cross Abstract: We introduce Imago, an online reinforcement learning (RL) post-training recipe for compositional text-to-image (T2I) generation. While online RL can unlock latent compositional capability in pretrained T2I models, prior work centers on policy objectives and leaves evaluation, rewards, prompt corpora, and rollout sampling insufficiently explored. We first audit existing benchmarks and aesthetic metrics to build a length-stratified evaluation suite with an independent visual-appeal metric. Under this controlled protocol, preference-trained rewards may induce reward hacking; what works instead is zero-shot probability-weighted scoring (ProbScore) from a compact multimodal LLM (MLLM), which outperforms preference-trained and prompt-likelihood rewards without requiring larger backbones. Treating the prompt corpus as the RL environment, we construct scene-graph-controlled corpora and show that a two-stage short-to-long curriculum outperforms single-stage training and naive mixing. To improve rollout efficiency and diversity, we combine prefix-sharing tree sampling with training-free feature modulation and velocity norm regularization, cutting compute and gradient variance while raising accuracy. Collectively, applying this recipe yields Imago-2B, -4B, -6B, and -8B without sacrificing visual appeal, establishing open-source state-of-the-art results at 6B and 8B while closely approaching Nano-Banana~2. We release our code, prompt corpora, evaluation infrastructure, and model weights as an open recipe for T2I RL post-training.",
+      "pdf_url": "https://arxiv.org/abs/2612.16496",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.6,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2609.12822",
+      "title": "Scaling Clinical Judgment to Evaluate Medical AI",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "summary": "arXiv:2609.12822v3 Announce Type: replace Abstract: Blinded physician evaluation has been considered by many to be the gold standard for assessing the clinical reasoning capabilities of large language models (LLMs). This is difficult to scale; thus, prior studies typically rely on small physician panels, often from a single institution or specialty, limiting the scientific questions investigated and making it unclear whether findings would be reproduced with different evaluators. Studies also increasingly use \"LLM-as-a-judge\" approaches, but little is known about how faithfully such approaches reflect physician assessments, and this approach often requires sending data to proprietary models. To address these challenges, we introduce PrecepTron, a local 32B model fine-tuned for physician-calibrated evaluation of open-ended responses. PrecepTron was trained using low-rank adaptation (LoRA) of a 32-billion-parameter model on a small number of physician examples. We also release GRAND-ROUNDS, a new large-scale physician-annotated benchmark of 9,217 scores from 160 clinicians across seven studies. We show that frontier LLMs in LLM-as-a-judge approaches often disagree with physicians and with each other, but fine-tuning PrecepTron on a small number of cases yields agreement with physicians similar to that between physicians themselves. We use PrecepTron to reproduce headline findings from five influential studies assessing LLMs for clinical care in JAMA, Science, and Nature Medicine without new human grading. We then use PrecepTron to answer new questions about how LLMs reason in medicine that would have been infeasible with human grading alone, including measuring the diagnostic accuracy of frontier LLMs when clinical cases are provided token by token. Together, PrecepTron and GRAND-ROUNDS provide a foundation for reproducible, large-scale study of how LLMs reason in medicine. All code, data, and labels are freely available for researchers.",
+      "pdf_url": "https://arxiv.org/abs/2609.12822",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.6,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.07644",
+      "title": "How Much Usable Scientific Knowledge Do Zero-Shot LLMs Bring? A Controlled Evaluation Protocol Applied to Tropical Cyclones",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "summary": "arXiv:2612.07644v2 Announce Type: replace Abstract: Large language model (LLM) agents now sit inside scientific workflows, where they weigh tool outputs and decide which evidence to trust, yet most evaluations use baselines too weak to show what the language model itself contributes. We introduce a controlled evaluation protocol to measure how much usable scientific knowledge a zero-shot LLM brings beyond its tools. Every policy reads the same tool briefing, acts inside one bounded contract, and is evaluated on a frozen test set against static, regime-conditioned, and supervised baselines built from the same inputs. We apply it to tropical cyclone forecasting on 1,433 cycles from two held-out seasons. We find that safety comes from the contract, not the language model. Without it, 43-45% of freely generated positions land more than 2,000 km off track. Inside it, zero-shot LLMs from 7B to 120B, including a reasoning model, add no measurable skill over static combinations, and decisive prompting makes them worse. Fine-tuning the same model on prior seasons matches the supervised baseline, so case-specific skill comes from supervision, not from the zero-shot LLM. We release the briefings, reference baselines, test manifest, and code as a tropical cyclone testbed and a reusable protocol for scientific LLM agents.",
+      "pdf_url": "https://arxiv.org/abs/2612.07644",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.6,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.14282",
+      "title": "Anymotion: A Dataset, Benchmark, and Baseline for Controllable Human Motion Editing",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-10",
+      "updated": "2026-12-10",
+      "summary": "arXiv:2612.14282v1 Announce Type: new Abstract: Human motion change is currently hindered by the lack of large-scale datasets, comprehensive benchmarks, and robust algorithms capable of handling diverse motion requirements. To address these gaps, we propose AnyMotion, a novel open-world paradigm for highly controllable and identity-consistent human motion editing across arbitrary scenes and actions. Our contributions are two-fold. First, we establish a hierarchical label taxonomy covering six major categories and 527 fine-grained classes, and curate HME-1M, a large-scale dataset containing 1.04 million editing quadruplets via systematic data balancing, cleaning, and reverse construction. Second, we introduce the Skeleton Chain-of-Thought (SCoT) framework, a two-stage pipeline consisting of motion reasoning and guided generation. In the reasoning stage, a multimodal large language model serves as a cognitive planner to derive target skeletal keypoints and MetaQueries. These outputs subsequently function as explicit structural and semantic priors, providing the necessary guidance for the diffusion transformer to perform high-fidelity motion generation. Finally, built upon our label taxonomy, we present Human Motion-Bench, the first motion-centric benchmark equipped with multi-category fine-grained evaluation metrics. Extensive experiments demonstrate that AnyMotion achieves state-of-the-art performance across diverse editing scenarios.",
+      "pdf_url": "https://arxiv.org/abs/2612.14282",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.5,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.13964",
+      "title": "Beyond Mask Confidence: Independent Multimodal Verification for Language-Grounded Segmentation",
+      "authors": [],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-10",
+      "updated": "2026-12-10",
+      "summary": "arXiv:2612.13964v1 Announce Type: new Abstract: Tool-calling agents depend on visual predictions for downstream reasoning and action, yet language-grounded segmenters can return confidently incorrect masks, including masks of the wrong object. This creates a verification problem at deployment: determine whether a candidate mask accurately covers the intended object without access to ground truth. We introduce an independent multimodal large language model (MLLM)-based auditor that estimates mask IoU from the image, referring expression, and candidate mask alone, without generator-specific information. On actual segmentation-model outputs, our task-trained 7B auditor outperforms native confidence scores, learned baselines, and general-purpose MLLMs used as zero-shot IoU judges. We further show that explicitly supplying a grounding signal derived from the original backbone's language-conditioned attention improves verification beyond fine-tuning alone. Trained on masks from a single segmentation model, the auditor also generalizes without retraining to unseen generators and datasets with more complex referring expressions. To evaluate its impact on downstream tasks, we use the auditor to check segmentation masks produced by SpatialClaw, rejecting unreliable masks and prompting the agent to try again. After additional fine-tuning on VISOR training data, the auditor improves hand-object contact task success from 39.8% to 47.4%, without retraining the agent. These results demonstrate that independent, language-aware mask verification can improve both the reliability of segmentation outputs and their use in downstream agentic tasks. Code: https://github.com/ParsaKhani/beyond-mask-confidence",
+      "pdf_url": "https://arxiv.org/abs/2612.13964",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.5,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.17347",
+      "title": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
+      "authors": [
+        "Kartik Narayan",
+        "Tian Cao",
+        "Zhen Yang",
+        "Peng Zhou",
+        "Vishal M. Patel",
+        "Lunbo Xu",
+        "Xiaohui Tao",
+        "Zhe Gan"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.IR"
+      ],
+      "published": "2026-12-10",
+      "updated": "2026-12-10",
+      "summary": "Multimodal large language models (MLLMs) are now capable of leveraging external search tools for visual question answering. However, existing multimodal deep research systems still exhibit shallow multimodal reasoning. Current benchmarks typically rely on a single image, after which retrieval and reasoning proceed largely in the textual domain. Likewise, most data generation pipelines remain text-centric, using images primarily as retrieval cues rather than integral components of reasoning. This setup fails to capture challenges such as cross-image evidence aggregation, visual disambiguation, and reasoning over distributed visual context. To quantify these limitations, we introduce MI-MMSearch, a benchmark of 339 questions spanning 1-image, 2-image, and 3-image settings. Our tasks require joint reasoning over interconnected visual and textual evidence distributed across multiple images and external knowledge sources, preventing reliance on single-image or text-only shortcuts. The evaluations of state-of-the-art multimodal search agents on our benchmark reveals significant performance degradation as image cardinality increases, exposing failures in cross-image grounding, planning, and multimodal tool use. These findings highlight the need for deeper integration of visual evidence in future MLLM-based research agents.",
+      "pdf_url": "https://arxiv.org/pdf/2612.17347v1",
+      "comment": "Dataset will be released soon",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.5,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.16751",
+      "title": "The Knowledge-Context Protocol for Chemistry",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "summary": "arXiv:2612.16751v1 Announce Type: new Abstract: Large language models are increasingly applied to diverse scientific tasks, but their performance degrades on knowledge outside their training data, and they rarely provide verifiable proof for their assertions. While retrieval-augmented generation supplies missing knowledge, it often returns disconnected text and offers little guarantee that a retrieved fact was actually used. We present the Knowledge- Context Protocol (KCP), a Model Context Protocol-based format that packages an ontology as a callable cartridge paired with search, query, and reasoning tools. This framework allows for assertions to be tracked and verified at inference time. We further pair KCP with automated natural language benchmark construction from the information in the ontologies. We evaluate nine open-weight and frontier models on 440 chemistry questions on acid base conjugation and reaction clas- sification. When evaluated on QA accuracy, access to the KCP cartridge shows clear improvement over the tested baselines. Tool use analysis shows that correct answers are predominantly those reaching the required ontological entities. While the KCP is only applied to chemistry in this case, we position it as a route to grounded, locally-deployable domain expertise for large language models.",
+      "pdf_url": "https://arxiv.org/abs/2612.16751",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.4,
       "product_potential": [],
       "domain_applications": []
     }
@@ -415,6 +410,16 @@
     },
     {
       "name": "Graph Attention",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Reinforcement Learning",
       "papers": 1,
       "maturity": "early",
       "confidence": 0.5,
