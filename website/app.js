@@ -1147,7 +1147,9 @@ function togglePromptsMenu() {
 const AI_ASK_DEFAULT_QUESTION =
     'I have a curated list of GitHub AI repositories below. Give me a concise overview of what each one does, group them by purpose, highlight the strongest options, and recommend which to try first for building an AI app.';
 const AI_ASK_DESC_LIMIT = 140;
-const AI_ASK_URL_SOFT_LIMIT = 7500;
+// Over ~7k chars Google AI Mode starts trimming/refusing URLs, so long result
+// sets are shipped as a downloadable .md file instead of inline text.
+const AI_ASK_URL_INLINE_LIMIT = 7000;
 
 function getAiAskRepos() {
     const limitRaw = Number(document.getElementById('ai-ask-count')?.value ?? 25);
@@ -1194,19 +1196,85 @@ function buildGoogleAiModeUrl(query) {
     return `https://www.google.com/search?q=${encodeURIComponent(query.trim())}&udm=50`;
 }
 
+function buildAiAskMarkdown(question, repos, ctx) {
+    const lines = [
+        '# Ask AI — Filtered repos',
+        '',
+        `- Date: ${new Date().toISOString().slice(0, 10)}`,
+        `- Filter: ${ctx || 'current view'}`,
+        `- Repos: ${repos.length}`,
+        '',
+        '## Question',
+        question,
+        '',
+        '## Repositories',
+    ];
+    repos.forEach((repo, index) => {
+        const stars = `${repo.stars.toLocaleString()}★`;
+        const url = `https://github.com/${repo.name}`;
+        const desc = String(repo.description || '').replace(/\s+/g, ' ').trim();
+        lines.push(`${index + 1}. ${repo.name} (${stars}) — ${url}`);
+        if (desc) lines.push(`   ${desc}`);
+    });
+    return lines.join('\n');
+}
+
+function downloadAskAiMarkdown(filename, content) {
+    const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+function askAiAskData() {
+    const questionEl = document.getElementById('ai-ask-question');
+    const question = (questionEl?.value || AI_ASK_DEFAULT_QUESTION).trim();
+    const repos = getAiAskRepos();
+    const ctx = buildAiAskFilterContext();
+    return { question, repos, ctx };
+}
+
+// In file mode the URL carries only a short instruction; the data itself goes in
+// the downloaded .md so Google AI Mode doesn't refuse a huge prompt.
+function buildFileModeShortPrompt(question, repoCount, ctx) {
+    return `${question}\n\nI have attached a markdown file (.md) containing ${repoCount} repositor${repoCount === 1 ? 'y' : 'ies'} matching this filter (${ctx || 'current view'}). Analyze the attached file.`;
+}
+
+function isAiAskFileMode(prompt) {
+    return buildGoogleAiModeUrl(prompt).length > AI_ASK_URL_INLINE_LIMIT;
+}
+
+function askAiMarkdownFilename(repoCount) {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, '0');
+    return `ask-ai-${repoCount}-repos-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.md`;
+}
+
 function renderAiAskPreview() {
     const prompt = buildAiAskPrompt();
     const repos = getAiAskRepos();
+    const fileMode = isAiAskFileMode(prompt);
     const preview = document.getElementById('ai-ask-preview');
     const meter = document.getElementById('ai-ask-meter');
     const warning = document.getElementById('ai-ask-warning');
     const context = document.getElementById('ai-ask-context');
 
-    if (preview) preview.value = prompt;
+    if (preview) {
+        preview.value = fileMode
+            ? `${prompt}\n\n— too long for a URL (${prompt.length.toLocaleString()} chars). Opening will download a .md file with this list; attach it in AI Mode. —`
+            : prompt;
+    }
 
     const urlLength = buildGoogleAiModeUrl(prompt).length;
     if (meter) {
-        meter.textContent = `${repos.length} repos • ${prompt.length.toLocaleString()} chars • URL ~${urlLength.toLocaleString()}`;
+        meter.textContent = fileMode
+            ? `${repos.length} repos • ${prompt.length.toLocaleString()} chars • sent as .md file`
+            : `${repos.length} repos • ${prompt.length.toLocaleString()} chars • URL ~${urlLength.toLocaleString()}`;
     }
 
     if (context) {
@@ -1216,14 +1284,13 @@ function renderAiAskPreview() {
     }
 
     if (warning) {
-        if (urlLength > AI_ASK_URL_SOFT_LIMIT) {
-            warning.hidden = false;
-            warning.textContent = 'Long prompt — Google may trim it in the URL. It is copied to your clipboard as a backup so you can paste it into AI Mode.';
-        } else {
-            warning.hidden = true;
-            warning.textContent = '';
-        }
+        warning.hidden = !fileMode;
+        warning.textContent = fileMode
+            ? 'Too long for Google AI Mode URL — clicking “Open” downloads a .md file; attach it in AI Mode (the short prompt is copied for you).'
+            : '';
     }
+    const openSpan = document.querySelector('#ai-ask-open span');
+    if (openSpan) openSpan.textContent = fileMode ? 'Download .md & open AI Mode' : 'Open in Google AI Mode';
 }
 
 function openAiAskModal() {
@@ -1256,7 +1323,24 @@ function setAiAskOpenFeedback(label) {
 async function launchAiAsk() {
     const prompt = buildAiAskPrompt();
 
-    // Always copy as a backup in case Google trims a long prompt from the URL.
+    if (isAiAskFileMode(prompt)) {
+        // Too long for the URL: download a .md attachment and open AI Mode with a short prompt.
+        const { question, repos, ctx } = askAiAskData();
+        const filename = askAiMarkdownFilename(repos.length);
+        downloadAskAiMarkdown(filename, buildAiAskMarkdown(question, repos, ctx));
+        const shortPrompt = buildFileModeShortPrompt(question, repos.length, ctx);
+        try {
+            await copyText(shortPrompt);
+        } catch (error) {
+            console.error(error);
+        }
+        window.open(buildGoogleAiModeUrl(shortPrompt), '_blank', 'noopener');
+        setAiAskOpenFeedback('Downloaded .md — attach it in AI Mode ✓');
+        window.setTimeout(() => setAiAskOpenFeedback('Download .md & open AI Mode'), 2400);
+        return;
+    }
+
+    // Short enough to inline: always copy as a backup in case Google trims the URL.
     try {
         await copyText(prompt);
     } catch (error) {
@@ -1309,8 +1393,14 @@ function bindAiAsk() {
 
     const copyBtn = document.getElementById('ai-ask-copy');
     copyBtn?.addEventListener('click', async () => {
+        const prompt = buildAiAskPrompt();
         try {
-            await copyText(buildAiAskPrompt());
+            if (isAiAskFileMode(prompt)) {
+                const { question, repos, ctx } = askAiAskData();
+                await copyText(buildFileModeShortPrompt(question, repos.length, ctx));
+            } else {
+                await copyText(prompt);
+            }
             copyBtn.textContent = 'Copied ✓';
         } catch (error) {
             console.error(error);

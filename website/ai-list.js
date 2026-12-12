@@ -600,7 +600,35 @@ function restoreUrl() {
 }
 
 // ── Ask AI ────────────────────────────────────────────────────────────────────
-const AI_URL_SOFT_LIMIT = 7500;
+const AI_URL_INLINE_LIMIT = 7000; // above this, send a .md attachment instead of an inline prompt
+
+function isAiFileMode(prompt) {
+    return aiUrl(prompt).length > AI_URL_INLINE_LIMIT;
+}
+
+function mdFileName(prefix, count) {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, '0');
+    return `${prefix}-${count}-items-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.md`;
+}
+
+function downloadAskAiMarkdown(filename, content) {
+    const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+// In file mode the URL carries a short instruction; the data itself goes in the .md attachment.
+function fileModeShortPrompt(prompt) {
+    const question = (prompt.split('\n')[0] || '').trim();
+    return `${question}\n\nI have attached a markdown file (.md) containing the full filtered list. Analyze the attached file.`;
+}
 const PROMPTS_STORAGE_KEY = 'ai-list-custom-prompts';
 const BUILTIN_PROMPTS = {
     repos: [
@@ -655,15 +683,22 @@ function aiUrl(query) { return 'https://www.google.com/search?q=' + encodeURICom
 function renderAiPreview() {
     const prompt = buildPrompt();
     const rows = aiRows();
-    document.getElementById('ail-ask-preview').value = prompt;
+    const fileMode = isAiFileMode(prompt);
+    document.getElementById('ail-ask-preview').value = fileMode
+        ? `${prompt}\n\n— too long for a URL (${prompt.length.toLocaleString()} chars). Opening will download a .md file with this list; attach it in AI Mode. —`
+        : prompt;
     const len = aiUrl(prompt).length;
-    document.getElementById('ail-ask-meter').textContent = `${rows.length} ${state.tab} • ${prompt.length.toLocaleString()} chars • URL ~${len.toLocaleString()}`;
+    document.getElementById('ail-ask-meter').textContent = fileMode
+        ? `${rows.length} ${state.tab} • ${prompt.length.toLocaleString()} chars • sent as .md file`
+        : `${rows.length} ${state.tab} • ${prompt.length.toLocaleString()} chars • URL ~${len.toLocaleString()}`;
     document.getElementById('ail-ask-context').textContent = state.filtered.length === rows.length
         ? `Asking about all ${rows.length} filtered ${state.tab}.`
         : `Asking about the top ${rows.length} of ${state.filtered.length} filtered ${state.tab}.`;
     const warn = document.getElementById('ail-ask-warning');
-    if (len > AI_URL_SOFT_LIMIT) { warn.hidden = false; warn.textContent = 'Long prompt — Google may trim it. It is copied to your clipboard as a backup.'; }
+    if (fileMode) { warn.hidden = false; warn.textContent = 'Too long for Google AI Mode URL — clicking “Open” downloads a .md file; attach it in AI Mode (the short prompt is copied for you).'; }
     else { warn.hidden = true; }
+    const openSpan = document.querySelector('#ail-ask-open span');
+    if (openSpan) openSpan.textContent = fileMode ? 'Download .md & open AI Mode' : 'Open in Google AI Mode';
 }
 function renderPromptsMenu() {
     const menu = document.getElementById('ail-prompts-menu');
@@ -716,9 +751,19 @@ function closeAsk() {
 }
 async function launchAsk() {
     const prompt = buildPrompt();
+    const span = document.querySelector('#ail-ask-open span');
+    if (isAiFileMode(prompt)) {
+        const count = aiRows().length;
+        const filename = mdFileName(`ai-list-${state.tab}`, count);
+        downloadAskAiMarkdown(filename, `# Ask AI — ${state.tab}\n\n${prompt}\n`);
+        const shortPrompt = fileModeShortPrompt(prompt);
+        await copyText(shortPrompt);
+        window.open(aiUrl(shortPrompt), '_blank', 'noopener');
+        if (span) { span.textContent = 'Downloaded .md — attach it in AI Mode ✓'; setTimeout(() => { span.textContent = 'Download .md & open AI Mode'; }, 2400); }
+        return;
+    }
     await copyText(prompt);
     window.open(aiUrl(prompt), '_blank', 'noopener');
-    const span = document.querySelector('#ail-ask-open span');
     if (span) { span.textContent = 'Opened ✓ (copied)'; setTimeout(() => { span.textContent = 'Open in Google AI Mode'; }, 1800); }
 }
 
@@ -790,7 +835,7 @@ function bind() {
     document.getElementById('ail-ask-count').addEventListener('change', renderAiPreview);
     document.getElementById('ail-ask-question').addEventListener('input', renderAiPreview);
     document.getElementById('ail-ask-open').addEventListener('click', launchAsk);
-    document.getElementById('ail-ask-copy').addEventListener('click', async () => { const ok = await copyText(buildPrompt()); flash('ail-ask-copy', ok ? 'Copied ✓' : 'Failed', 'Copy prompt'); });
+    document.getElementById('ail-ask-copy').addEventListener('click', async () => { const p = buildPrompt(); const ok = await copyText(isAiFileMode(p) ? fileModeShortPrompt(p) : p); flash('ail-ask-copy', ok ? 'Copied ✓' : 'Failed', 'Copy prompt'); });
     document.getElementById('ail-prompts-btn').addEventListener('click', (e) => { e.stopPropagation(); togglePromptsMenu(); });
     document.addEventListener('click', (e) => { const w = document.querySelector('.ai-ask-prompts-wrapper'); if (w && !w.contains(e.target)) closePromptsMenu(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.getElementById('ail-ask-modal').classList.contains('open')) closeAsk(); });

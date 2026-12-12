@@ -298,8 +298,42 @@ function buildAiAskPrompt() {
     return `${question}\n\nFilter: ${periodLabel} ranking${filters}\nRepositories (${repos.length}):\n${list}`;
 }
 
+const AI_URL_INLINE_LIMIT = 7000; // above this, send a .md attachment instead of an inline prompt
+
 function buildGoogleAiModeUrl(query) {
     return `https://www.google.com/search?q=${encodeURIComponent(query.trim())}&udm=50`;
+}
+
+function isAiFileMode(prompt) {
+    return buildGoogleAiModeUrl(prompt).length > AI_URL_INLINE_LIMIT;
+}
+
+function mdFileName(prefix, count) {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, '0');
+    return `${prefix}-${count}-items-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.md`;
+}
+
+function downloadAskAiMarkdown(filename, content) {
+    const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+// In file mode the URL carries a short instruction; the data itself goes in the .md attachment.
+function fileModeShortPrompt(prompt) {
+    const question = (prompt.split('\n')[0] || '').trim();
+    return `${question}\n\nI have attached a markdown file (.md) containing the full filtered list. Analyze the attached file.`;
+}
+
+function askAiMarkdownBody(prompt) {
+    return `# Ask AI — Weekly ranking export\n\n${prompt}\n`;
 }
 
 function renderAiAskPreview() {
@@ -310,8 +344,19 @@ function renderAiAskPreview() {
     const context = document.getElementById('wr-ai-context');
     const urlLength = buildGoogleAiModeUrl(prompt).length;
 
-    if (preview) preview.value = prompt;
-    if (meter) meter.textContent = `${repos.length} repos • ${prompt.length.toLocaleString()} chars • URL ~${urlLength.toLocaleString()}`;
+    const fileMode = isAiFileMode(prompt);
+    if (preview) {
+        preview.value = fileMode
+            ? `${prompt}\n\n— too long for a URL (${prompt.length.toLocaleString()} chars). Opening will download a .md file with this list; attach it in AI Mode. —`
+            : prompt;
+    }
+    if (meter) {
+        meter.textContent = fileMode
+            ? `${repos.length} repos • ${prompt.length.toLocaleString()} chars • sent as .md file`
+            : `${repos.length} repos • ${prompt.length.toLocaleString()} chars • URL ~${urlLength.toLocaleString()}`;
+    }
+    const openSpan = document.querySelector('#wr-ai-open span');
+    if (openSpan) openSpan.textContent = fileMode ? 'Download .md & open AI Mode' : 'Open in Google AI Mode';
     if (context) {
         context.textContent = state.filtered.length === repos.length
             ? `Asking about all ${repos.length} filtered repo${repos.length === 1 ? '' : 's'}.`
@@ -344,9 +389,20 @@ async function copyText(text) {
 
 async function launchAiAsk() {
     const prompt = buildAiAskPrompt();
+    const span = document.querySelector('#wr-ai-open span');
+    if (isAiFileMode(prompt)) {
+        const count = getAiAskRepos().length;
+        const filename = mdFileName('weekly-rank', count);
+        downloadAskAiMarkdown(filename, askAiMarkdownBody(prompt));
+        const shortPrompt = fileModeShortPrompt(prompt);
+        try { await copyText(shortPrompt); } catch {}
+        window.open(buildGoogleAiModeUrl(shortPrompt), '_blank', 'noopener');
+        if (span) span.textContent = 'Downloaded .md — attach it in AI Mode ✓';
+        setTimeout(() => { if (span) span.textContent = 'Download .md & open AI Mode'; }, 2400);
+        return;
+    }
     try { await copyText(prompt); } catch {}
     window.open(buildGoogleAiModeUrl(prompt), '_blank', 'noopener');
-    const span = document.querySelector('#wr-ai-open span');
     if (span) span.textContent = 'Opened ✓ (prompt copied)';
     setTimeout(() => { if (span) span.textContent = 'Open in Google AI Mode'; }, 1800);
 }
@@ -433,7 +489,7 @@ function bind() {
     document.getElementById('wr-ai-copy').addEventListener('click', async () => {
         const prompt = buildAiAskPrompt();
         try {
-            await copyText(prompt);
+            await copyText(isAiFileMode(prompt) ? fileModeShortPrompt(prompt) : prompt);
             const btn = document.getElementById('wr-ai-copy');
             btn.textContent = 'Copied!';
             setTimeout(() => { btn.textContent = 'Copy prompt'; }, 1200);
