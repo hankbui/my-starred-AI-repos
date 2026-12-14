@@ -1,10 +1,10 @@
 {
   "meta": {
-    "date": "2026-12-13",
+    "date": "2026-12-14",
     "papers_tracked": 15,
-    "technologies_discovered": 7,
+    "technologies_discovered": 8,
     "opportunities_identified": 0,
-    "last_update": "2026-12-13 20:11 UTC",
+    "last_update": "2026-12-14 23:05 UTC",
     "backend": "llm7",
     "model": "Research Curator v1"
   },
@@ -13,17 +13,17 @@
     {
       "id": "new_technologies",
       "title": "New Technologies",
-      "value": "7",
+      "value": "8",
       "label": "discovered this scan",
-      "detail": "Reinforcement Learning, Multimodal, Segmentation, Vision-Language, GAN, Attention, Graph Attention",
+      "detail": "Multimodal, Bayesian, Multi-Agent, Segmentation, Vision-Language, Reinforcement Learning, RL, Speculative Decoding",
       "color": "accent"
     },
     {
       "id": "emerging_trends",
       "title": "Emerging Trends",
-      "value": "7",
+      "value": "8",
       "label": "active trend clusters",
-      "detail": "Reinforcement Learning, Multimodal, Segmentation, Vision-Language, GAN",
+      "detail": "Multimodal, Bayesian, Multi-Agent, Segmentation, Vision-Language",
       "color": "green"
     },
     {
@@ -53,7 +53,7 @@
     {
       "id": "most_innovative",
       "title": "Most Innovative",
-      "value": "7",
+      "value": "8",
       "label": "early-stage technologies",
       "detail": "",
       "color": "blue"
@@ -61,59 +61,40 @@
   ],
   "papers": [
     {
-      "id": "2612.16496",
-      "title": "Unlocking Compositional Visual Generation via Reinforcement Learning",
+      "id": "2608.10796",
+      "title": "E$^3$mo-Bench: A Scalable Benchmark for Multimodal Evoked and Expressed Emotion Understanding via Bayesian Pairwise Alignment",
       "authors": [],
       "categories": [
-        "cs.AI"
+        "cs.CV"
       ],
-      "published": "2026-12-12",
-      "updated": "2026-12-12",
-      "summary": "arXiv:2612.16496v1 Announce Type: cross Abstract: We introduce Imago, an online reinforcement learning (RL) post-training recipe for compositional text-to-image (T2I) generation. While online RL can unlock latent compositional capability in pretrained T2I models, prior work centers on policy objectives and leaves evaluation, rewards, prompt corpora, and rollout sampling insufficiently explored. We first audit existing benchmarks and aesthetic metrics to build a length-stratified evaluation suite with an independent visual-appeal metric. Under this controlled protocol, preference-trained rewards may induce reward hacking; what works instead is zero-shot probability-weighted scoring (ProbScore) from a compact multimodal LLM (MLLM), which outperforms preference-trained and prompt-likelihood rewards without requiring larger backbones. Treating the prompt corpus as the RL environment, we construct scene-graph-controlled corpora and show that a two-stage short-to-long curriculum outperforms single-stage training and naive mixing. To improve rollout efficiency and diversity, we combine prefix-sharing tree sampling with training-free feature modulation and velocity norm regularization, cutting compute and gradient variance while raising accuracy. Collectively, applying this recipe yields Imago-2B, -4B, -6B, and -8B without sacrificing visual appeal, establishing open-source state-of-the-art results at 6B and 8B while closely approaching Nano-Banana~2. We release our code, prompt corpora, evaluation infrastructure, and model weights as an open recipe for T2I RL post-training.",
-      "pdf_url": "https://arxiv.org/abs/2612.16496",
+      "published": "2026-12-14",
+      "updated": "2026-12-14",
+      "summary": "arXiv:2608.10796v3 Announce Type: replace Abstract: Understanding both expressed and evoked emotions is critical for multimodal large language models (MLLMs) to achieve comprehensive affect-aware interactions. However, existing benchmarks typically examine expressed and evoked emotions in isolation or are constrained to coarse-grained and incomplete affective characterizations. To bridge this gap, we introduce E$^3$mo-Bench, a scalable benchmark comprising $10{,}122$ question-answer pairs across $2{,}176$ videos with predefined affective perspectives. It evaluates evoked and expressed emotion understanding via $3$ complementary tasks: emotion perception, open-vocabulary recognition, and valence-arousal-dominance (VAD) assessment. To efficiently scale reliable continuous annotations, we propose Bayesian Pairwise Alignment, which aggregates sparse, low-burden pairwise judgments into anchor-referenced VAD estimates. Furthermore, we develop E$^3$mo-Score, a training-free agent that aggregates complementary judgments from a five-model committee to improve VAD estimation. Extensive experiments validate our framework and highlight perspective-specific challenges in affective perception and reasoning. These findings, together with MLLMs' limitations in fine-grained recognition and dimensional assessment, inform future advances in multimodal emotional intelligence. The code and dataset are available at https://github.com/workerred/E3moBench.",
+      "pdf_url": "https://arxiv.org/abs/2608.10796",
       "comment": "",
       "technologies": [],
       "maturity": "early",
       "confidence": 0.0,
-      "curator_score": 5.6,
+      "curator_score": 6.0,
       "product_potential": [],
       "domain_applications": []
     },
     {
-      "id": "2609.12822",
-      "title": "Scaling Clinical Judgment to Evaluate Medical AI",
+      "id": "2605.25357",
+      "title": "Towards Reliable Fetal Ultrasound Interpretation with Multi-Agent Collaboration",
       "authors": [],
       "categories": [
-        "cs.AI"
+        "cs.CV"
       ],
-      "published": "2026-12-12",
-      "updated": "2026-12-12",
-      "summary": "arXiv:2609.12822v3 Announce Type: replace Abstract: Blinded physician evaluation has been considered by many to be the gold standard for assessing the clinical reasoning capabilities of large language models (LLMs). This is difficult to scale; thus, prior studies typically rely on small physician panels, often from a single institution or specialty, limiting the scientific questions investigated and making it unclear whether findings would be reproduced with different evaluators. Studies also increasingly use \"LLM-as-a-judge\" approaches, but little is known about how faithfully such approaches reflect physician assessments, and this approach often requires sending data to proprietary models. To address these challenges, we introduce PrecepTron, a local 32B model fine-tuned for physician-calibrated evaluation of open-ended responses. PrecepTron was trained using low-rank adaptation (LoRA) of a 32-billion-parameter model on a small number of physician examples. We also release GRAND-ROUNDS, a new large-scale physician-annotated benchmark of 9,217 scores from 160 clinicians across seven studies. We show that frontier LLMs in LLM-as-a-judge approaches often disagree with physicians and with each other, but fine-tuning PrecepTron on a small number of cases yields agreement with physicians similar to that between physicians themselves. We use PrecepTron to reproduce headline findings from five influential studies assessing LLMs for clinical care in JAMA, Science, and Nature Medicine without new human grading. We then use PrecepTron to answer new questions about how LLMs reason in medicine that would have been infeasible with human grading alone, including measuring the diagnostic accuracy of frontier LLMs when clinical cases are provided token by token. Together, PrecepTron and GRAND-ROUNDS provide a foundation for reproducible, large-scale study of how LLMs reason in medicine. All code, data, and labels are freely available for researchers.",
-      "pdf_url": "https://arxiv.org/abs/2609.12822",
+      "published": "2026-12-14",
+      "updated": "2026-12-14",
+      "summary": "arXiv:2605.25357v2 Announce Type: replace Abstract: Automated fetal ultrasound interpretation requires a workflow from visual perception, including plane recognition and anatomical segmentation, to clinical understanding, including biometric measurement and diagnostic reporting. However, the prevailing \"one-task, one-model\" paradigm limits systematic integration of evidence across this multi-step process. Although multimodal large language models (MLLMs) show promising visual understanding, their limited domain-specific grounding and hallucination risks restrict reliability in fetal ultrasound analysis. To address these limitations, we propose FetUSAgents, a tool-augmented multi-agent system for comprehensive fetal ultrasound interpretation, supporting visual question answering (VQA), report generation, image captioning, and video summarization. FetUSAgents coordinates task-specific visual tools through collaborative LLM agents and decomposes clinical queries into subtasks that progress from anatomical recognition to quantitative measurement. We further introduce Dual-Path Evidence Arbitration (DPEA), which integrates LLM-based deliberative reasoning with structured computational evidence from specialized visual tools. A retrieval-enhanced evidence bank consolidates intermediate findings to support traceable and clinically grounded conclusions. In addition, we construct FetUS-VQA, a dedicated VQA benchmark for fetal ultrasound, comprising 1,892 images and 3,205 question-answer pairs across 10 clinical tasks. Extensive out-of-distribution experiments show that FetUSAgents outperforms general and medical MLLMs, exceeding the strongest baseline by more than 25 percent in VQA accuracy. These results suggest a scalable route toward evidence-driven clinical assistants for prenatal imaging. Code is available.",
+      "pdf_url": "https://arxiv.org/abs/2605.25357",
       "comment": "",
       "technologies": [],
       "maturity": "early",
       "confidence": 0.0,
-      "curator_score": 5.6,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2612.07644",
-      "title": "How Much Usable Scientific Knowledge Do Zero-Shot LLMs Bring? A Controlled Evaluation Protocol Applied to Tropical Cyclones",
-      "authors": [],
-      "categories": [
-        "cs.AI"
-      ],
-      "published": "2026-12-12",
-      "updated": "2026-12-12",
-      "summary": "arXiv:2612.07644v2 Announce Type: replace Abstract: Large language model (LLM) agents now sit inside scientific workflows, where they weigh tool outputs and decide which evidence to trust, yet most evaluations use baselines too weak to show what the language model itself contributes. We introduce a controlled evaluation protocol to measure how much usable scientific knowledge a zero-shot LLM brings beyond its tools. Every policy reads the same tool briefing, acts inside one bounded contract, and is evaluated on a frozen test set against static, regime-conditioned, and supervised baselines built from the same inputs. We apply it to tropical cyclone forecasting on 1,433 cycles from two held-out seasons. We find that safety comes from the contract, not the language model. Without it, 43-45% of freely generated positions land more than 2,000 km off track. Inside it, zero-shot LLMs from 7B to 120B, including a reasoning model, add no measurable skill over static combinations, and decisive prompting makes them worse. Fine-tuning the same model on prior seasons matches the supervised baseline, so case-specific skill comes from supervision, not from the zero-shot LLM. We release the briefings, reference baselines, test manifest, and code as a tropical cyclone testbed and a reusable protocol for scientific LLM agents.",
-      "pdf_url": "https://arxiv.org/abs/2612.07644",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.6,
+      "curator_score": 5.7,
       "product_potential": [],
       "domain_applications": []
     },
@@ -175,16 +156,16 @@
       "domain_applications": []
     },
     {
-      "id": "2612.14282",
-      "title": "Anymotion: A Dataset, Benchmark, and Baseline for Controllable Human Motion Editing",
+      "id": "2511.14460",
+      "title": "Agent-R1: A Unified and Modular Framework for Agentic Reinforcement Learning",
       "authors": [],
       "categories": [
-        "cs.AI"
+        "cs.CL"
       ],
-      "published": "2026-12-10",
-      "updated": "2026-12-10",
-      "summary": "arXiv:2612.14282v1 Announce Type: new Abstract: Human motion change is currently hindered by the lack of large-scale datasets, comprehensive benchmarks, and robust algorithms capable of handling diverse motion requirements. To address these gaps, we propose AnyMotion, a novel open-world paradigm for highly controllable and identity-consistent human motion editing across arbitrary scenes and actions. Our contributions are two-fold. First, we establish a hierarchical label taxonomy covering six major categories and 527 fine-grained classes, and curate HME-1M, a large-scale dataset containing 1.04 million editing quadruplets via systematic data balancing, cleaning, and reverse construction. Second, we introduce the Skeleton Chain-of-Thought (SCoT) framework, a two-stage pipeline consisting of motion reasoning and guided generation. In the reasoning stage, a multimodal large language model serves as a cognitive planner to derive target skeletal keypoints and MetaQueries. These outputs subsequently function as explicit structural and semantic priors, providing the necessary guidance for the diffusion transformer to perform high-fidelity motion generation. Finally, built upon our label taxonomy, we present Human Motion-Bench, the first motion-centric benchmark equipped with multi-category fine-grained evaluation metrics. Extensive experiments demonstrate that AnyMotion achieves state-of-the-art performance across diverse editing scenarios.",
-      "pdf_url": "https://arxiv.org/abs/2612.14282",
+      "published": "2026-12-14",
+      "updated": "2026-12-14",
+      "summary": "arXiv:2511.14460v3 Announce Type: replace Abstract: Large language models (LLMs) have rapidly evolved from single-turn text generators into the foundation of increasingly capable agents. As these agents take on more complex reasoning, decision making, tool use, and long-horizon tasks, reinforcement learning (RL) is becoming increasingly important for shaping their behavior. This shift is especially visible in agentic RL, where models must interact with tools and environments across multiple rounds rather than produce a single standalone response. In this regime, the usual view of a trajectory as one ever-growing token sequence becomes increasingly inadequate: it makes context evolution rigid and creates representation mismatches between rollout and training. This paper presents Agent-R1, a unified and modular framework for agentic RL built around step-level trajectory representation, flexible context management, and layered interfaces for workflows, environments and optimization. The key idea is to treat each interaction step as the basic reinforcement-learning transition, while keeping the optimization layer flexible: once the interaction is modeled at the step level, the framework can support token-level credit assignment, step-level credit assignment, or other compatible designs. These design choices make the framework compatible with a range of optimization strategies rather than tying it to a single algorithm. Together, these components provide a principled, extensible, and reusable substrate for agentic RL.",
+      "pdf_url": "https://arxiv.org/abs/2511.14460",
       "comment": "",
       "technologies": [],
       "maturity": "early",
@@ -194,65 +175,16 @@
       "domain_applications": []
     },
     {
-      "id": "2612.13964",
-      "title": "Beyond Mask Confidence: Independent Multimodal Verification for Language-Grounded Segmentation",
-      "authors": [],
-      "categories": [
-        "cs.CV"
-      ],
-      "published": "2026-12-10",
-      "updated": "2026-12-10",
-      "summary": "arXiv:2612.13964v1 Announce Type: new Abstract: Tool-calling agents depend on visual predictions for downstream reasoning and action, yet language-grounded segmenters can return confidently incorrect masks, including masks of the wrong object. This creates a verification problem at deployment: determine whether a candidate mask accurately covers the intended object without access to ground truth. We introduce an independent multimodal large language model (MLLM)-based auditor that estimates mask IoU from the image, referring expression, and candidate mask alone, without generator-specific information. On actual segmentation-model outputs, our task-trained 7B auditor outperforms native confidence scores, learned baselines, and general-purpose MLLMs used as zero-shot IoU judges. We further show that explicitly supplying a grounding signal derived from the original backbone's language-conditioned attention improves verification beyond fine-tuning alone. Trained on masks from a single segmentation model, the auditor also generalizes without retraining to unseen generators and datasets with more complex referring expressions. To evaluate its impact on downstream tasks, we use the auditor to check segmentation masks produced by SpatialClaw, rejecting unreliable masks and prompting the agent to try again. After additional fine-tuning on VISOR training data, the auditor improves hand-object contact task success from 39.8% to 47.4%, without retraining the agent. These results demonstrate that independent, language-aware mask verification can improve both the reliability of segmentation outputs and their use in downstream agentic tasks. Code: https://github.com/ParsaKhani/beyond-mask-confidence",
-      "pdf_url": "https://arxiv.org/abs/2612.13964",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.5,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2612.17347",
-      "title": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
-      "authors": [
-        "Kartik Narayan",
-        "Tian Cao",
-        "Zhen Yang",
-        "Peng Zhou",
-        "Vishal M. Patel",
-        "Lunbo Xu",
-        "Xiaohui Tao",
-        "Zhe Gan"
-      ],
-      "categories": [
-        "cs.CV",
-        "cs.AI",
-        "cs.IR"
-      ],
-      "published": "2026-12-10",
-      "updated": "2026-12-10",
-      "summary": "Multimodal large language models (MLLMs) are now capable of leveraging external search tools for visual question answering. However, existing multimodal deep research systems still exhibit shallow multimodal reasoning. Current benchmarks typically rely on a single image, after which retrieval and reasoning proceed largely in the textual domain. Likewise, most data generation pipelines remain text-centric, using images primarily as retrieval cues rather than integral components of reasoning. This setup fails to capture challenges such as cross-image evidence aggregation, visual disambiguation, and reasoning over distributed visual context. To quantify these limitations, we introduce MI-MMSearch, a benchmark of 339 questions spanning 1-image, 2-image, and 3-image settings. Our tasks require joint reasoning over interconnected visual and textual evidence distributed across multiple images and external knowledge sources, preventing reliance on single-image or text-only shortcuts. The evaluations of state-of-the-art multimodal search agents on our benchmark reveals significant performance degradation as image cardinality increases, exposing failures in cross-image grounding, planning, and multimodal tool use. These findings highlight the need for deeper integration of visual evidence in future MLLM-based research agents.",
-      "pdf_url": "https://arxiv.org/pdf/2612.17347v1",
-      "comment": "Dataset will be released soon",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.5,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2612.16751",
-      "title": "The Knowledge-Context Protocol for Chemistry",
+      "id": "2612.17689",
+      "title": "Autonomous LLM-Guided Search Translates 2D Chemical Probing into Accurate 3D RNA Tertiary Ensembles",
       "authors": [],
       "categories": [
         "cs.AI"
       ],
-      "published": "2026-12-12",
-      "updated": "2026-12-12",
-      "summary": "arXiv:2612.16751v1 Announce Type: new Abstract: Large language models are increasingly applied to diverse scientific tasks, but their performance degrades on knowledge outside their training data, and they rarely provide verifiable proof for their assertions. While retrieval-augmented generation supplies missing knowledge, it often returns disconnected text and offers little guarantee that a retrieved fact was actually used. We present the Knowledge- Context Protocol (KCP), a Model Context Protocol-based format that packages an ontology as a callable cartridge paired with search, query, and reasoning tools. This framework allows for assertions to be tracked and verified at inference time. We further pair KCP with automated natural language benchmark construction from the information in the ontologies. We evaluate nine open-weight and frontier models on 440 chemistry questions on acid base conjugation and reaction clas- sification. When evaluated on QA accuracy, access to the KCP cartridge shows clear improvement over the tested baselines. Tool use analysis shows that correct answers are predominantly those reaching the required ontological entities. While the KCP is only applied to chemistry in this case, we position it as a route to grounded, locally-deployable domain expertise for large language models.",
-      "pdf_url": "https://arxiv.org/abs/2612.16751",
+      "published": "2026-12-14",
+      "updated": "2026-12-14",
+      "summary": "arXiv:2612.17689v1 Announce Type: new Abstract: Accurate 3D RNA structural models are vital for understanding biological function and designing RNA-targeting therapeutics. However, traditional biophysical approaches such as X-ray crystallography, NMR, and cryo-EM remain technically challenging and time-consuming, leaving the Protein Data Bank (PDB) with ~2,000 RNA structures compared to nearly 200,000 proteins. This severe data scarcity renders direct, end-to-end deep learning models (such as AlphaFold) ineffective for RNA. While high-throughput 2D chemical probing experiments offer an accessible alternative by measuring local nucleotide flexibility, their use has traditionally been restricted to informing 2D secondary structure prediction. Given the hierarchical nature of RNA, with primary sequence determining 2D structure and 2D structure governing 3D folds, it seems plausible that RNA 3D structures could be modeled from 2D chemical probing data. Here, we demonstrate that an autonomous AI agent, powered by a frozen Large Language Model (LLM), can bridge this gap by directly translating 2D chemical reactivity profiles into 3D distance restraints for tertiary structure reconstruction. Equipped with domain-specific tools for quantifying base flexibility, deriving distance restraints, and iteratively validating structures, our agent autonomously orchestrates the multi-step reasoning required to fold an RNA in 3D space. On a dataset of 148 RNAs, the agent generated structures as close as 3.18{\\AA} to a target PDB structure by heavy-atom RMSD, validating 2D probing as a robust proxy for 3D modeling while compressing nearly three years of manual heuristic engineering into three months of autonomous development. These results establish a novel paradigm for RNA structure determination and demonstrate that reframing biophysical modeling as an LLM-guided constrained search can unlock entirely new methods from accessible experimental data.",
+      "pdf_url": "https://arxiv.org/abs/2612.17689",
       "comment": "",
       "technologies": [],
       "maturity": "early",
@@ -262,104 +194,161 @@
       "domain_applications": []
     },
     {
-      "id": "2611.41874",
-      "title": "Millie 2: Streaming a 177-Billion-Parameter Language Model on Phones at Million-Token Context",
+      "id": "2612.18117",
+      "title": "Beyond Recall: A Fine-Grained Multimodal Benchmark for Agent Memory across Images, Videos, and Documents",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-14",
+      "updated": "2026-12-14",
+      "summary": "arXiv:2612.18117v1 Announce Type: new Abstract: Existing agent-memory benchmarks test factual recall from text, while multimodal benchmarks place visual evidence in a single turn or short context. They rarely distribute multimodal evidence across sessions occurring at different times, and their broad task categories make it difficult to evaluate specific memory abilities. We introduce Beyond Recall, a fine-grained benchmark for long-term agent memory containing 1,865 unique images, 85 multi-page PDF documents, and 314 videos. We organize the benchmark into 11 tasks across three dimensions: retrieval, reasoning, and management. Its questions require task-relevant multimodal evidence, reducing the chance of answering them from text alone. We construct the benchmark through a human-in-the-loop pipeline. Human experts create evidence, distractors, questions, and answers from real-world multimodal materials, while language models summarize topics and adapt context from open-source datasets into multi-session conversations. Human reviewers then check the resulting examples for evidence grounding, consistency, ambiguity, and answer leakage. Beyond Recall contains 1,163 long-term conversation trajectories, 1,269 question-answer pairs, and 23,775 timestamped sessions. We evaluate agent-memory frameworks, retrieval-augmented pipelines, and full-context baselines under a unified protocol. Performance varies greatly across memory abilities, and no single method performs best on all tasks. Across the evaluated retrieval and memory systems, complete evidence access averages 70.0%, yet average answer accuracy on these cases is only 40.7%. Together with our error analysis, this gap shows that current systems still struggle to use multimodal evidence effectively and combine information across sessions.",
+      "pdf_url": "https://arxiv.org/abs/2612.18117",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.4,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.18215",
+      "title": "RedRSI-RL: Recursive Self-Improvement of Post-Training Infrastructure via Memory-Driven Evolving Workflows and Runtime Co-Design",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-14",
+      "updated": "2026-12-14",
+      "summary": "arXiv:2612.18215v1 Announce Type: new Abstract: Recursive self-improvement (RSI) via coding agents offers a promising paradigm for automating ML infrastructure iteration. In our production post-training and reinforcement learning (RL) stack, tightly coupling distributed training (Megatron-LM), rollout sampling (SGLang), asynchronous orchestration (Ray), and online weight synchronization, deploying coding-agent RSI exposed two practical bottlenecks: (1) static, stateless workflows stall as bottlenecks shift across tasks and stages, while serial agents leave GPUs idle and uncoordinated parallel agents collide on shared code; and (2) static launch bindings waste 34%-86% of trial time on cold restarts and prevent live adaptation as sequence lengths and rollout loads drift mid-training. We introduce RedRSI-RL, an algorithm-system co-designed RSI framework unifying: (i) memory-driven self-evolving multi-agent workflows, backed by persistent cross-run infrastructure and orchestration memory to plan stages, enforce guarded verification, and allocate parallel specialist agents across disjoint code scopes and GPU slices; and (ii) in-engine hot-tuning, testing candidate operators or configurations directly inside a running job before committing, avoiding full-job restarts via multi-tier state residency while enabling online RL rollout co-adaptation (1.12x vs. static and 1.55x vs. cold search on 3-stage SFT; 6.09x wall-clock speedup on a 320-step MoE curriculum). Evaluated across four post-training scenarios on 24 GPUs, RedRSI-RL consistently outperforms InfraRSI and Codex(/goal), reaching 1.34x (46.8% Train MFU) on production 8xH800 RL (DAPO), 1.53x on Clip-Cov, and 3.18x higher throughput on Inkling-2-Mini. Moreover, extending RedRSI-RL to autonomous data construction and filtering inside the training loop lifts Qwen3-0.6B closed-book QA accuracy to 36.92% Val F1 (6.52x).",
+      "pdf_url": "https://arxiv.org/abs/2612.18215",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.4,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2607.09142",
+      "title": "MedRealMM: A Real-World Multimodal Benchmark for Chinese Online Medical Consultation",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-14",
+      "updated": "2026-12-14",
+      "summary": "arXiv:2607.09142v4 Announce Type: replace Abstract: Large language models (LLMs) are increasingly deployed in online medical consultation, yet existing benchmarks remain poorly aligned with real clinical practice. Many use synthetic conversations or patient simulators, omit patient-uploaded medical images, or rely on multiple-choice tasks and lexical-overlap metrics that do not adequately capture the clinical quality of open-ended responses. We introduce MedRealMM, a benchmark comprising 5,620 de-identified Chinese-language consultation cases from 64 clinical departments at a nationwide internet hospital. We identify Multimodal Clinical Challenge Points (MCCPs), clinically demanding turns at which models must generate the physician's next response given the dialogue and patient-uploaded images. An LLM agent uses physician feedback to iteratively refine a rubric for each case. Each rubric rewards desirable clinical behaviors and penalizes errors. We evaluate 19 general-purpose and medical LLMs, including text-only and multimodal systems. On these challenge points, access to images improves model performance, and frontier models achieve overall scores comparable to those of treating physicians. Some frontier models satisfy more positive criteria and trigger more negative criteria than treating physicians do, highlighting the difficulty of avoiding potentially unsafe responses.",
+      "pdf_url": "https://arxiv.org/abs/2607.09142",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.4,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2605.09492",
+      "title": "APCD: Adaptive Path-Contrastive Decoding for Reliable Large Language Model Generation",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-14",
+      "updated": "2026-12-14",
+      "summary": "arXiv:2605.09492v4 Announce Type: replace-cross Abstract: Reliable text generation is critical for deploying large language models (LLMs) in real-world applications, particularly in high-stakes domains such as medicine. To improve factual reliability, various inference-time methods have been proposed, including logit-level methods that modify token probability distributions and representation-level methods that manipulate intermediate model representations. However, most existing approaches operate on a single decoding trajectory, limiting their ability to explore alternative reasoning paths and making them susceptible to error accumulation. To address this limitation, we propose Adaptive Path-Contrastive Decoding (APCD), an adaptive multi-path contrastive decoding framework that improves factual reliability without model retraining or fine-tuning. APCD comprises two key components: Entropy-Driven Path Expansion, which adaptively expands the decoding process only at high-uncertainty decision points, and Divergence-Aware Path Contrast, which dynamically regulates contrastive interactions among parallel decoding paths based on their distributional divergence to balance diversity and coherence. We evaluate APCD on four LLM backbones across eight benchmarks spanning both general-domain and medical question answering tasks. Experimental results demonstrate that APCD achieves competitive and often superior factual accuracy compared with strong inference-time baselines, while maintaining comparable inference efficiency. These results demonstrate the effectiveness of APCD across diverse models and tasks, suggesting its potential as a practical inference-time decoding framework for improving the factual reliability of LLM generation, including in medical question answering. Code is available at https://github.com/zty-king/APCD.",
+      "pdf_url": "https://arxiv.org/abs/2605.09492",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.4,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.11873",
+      "title": "A Survey of Expectation-Maximization Methods for Policy Optimization in Deep Reinforcement Learning",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-14",
+      "updated": "2026-12-14",
+      "summary": "arXiv:2612.11873v3 Announce Type: replace-cross Abstract: Policy optimization is a central problem in reinforcement learning (RL) for which many approaches have been developed to address convergence, stability, and sample efficiency. Expectation-Maximization (EM) brings a probabilistic perspective on policy optimization, viewing it as maximum-likelihood estimation in a latent-variable model, spanning continuous control and robotics, offline RL, preference-based alignment of large language models, self-training with verifiable rewards, learning in world models, diffusion and flow-matching models. In this view, optimality is introduced as observed evidence, and policy optimization is accomplished by inferring which actions are most likely conditioned on achieving future returns. We survey and unify EM-based methods for policy optimization in deep RL through a framework that we term materialize-then-project. In the canonical E-step, a non-parametric target policy is materialized by reweighting an anchor policy by exponentiated advantages, and in the M-step, a parametric policy is projected onto that target through weighted maximum-likelihood estimation. We organize the surveyed literature according to modifications that methods make to the canonical EM loop's E-step or M-step. In addition, we consolidate the practical implementation techniques, including temperature adaptation, advantage estimation and filtering, and trust-region constraints. Finally, we empirically examine a subset of these techniques and provide diagnostics, code-level optimizations, and reproducible implementations.",
+      "pdf_url": "https://arxiv.org/abs/2612.11873",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.4,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2604.26779",
+      "title": "Accelerating RL Post-Training Rollouts via System-Integrated Speculative Decoding",
       "authors": [],
       "categories": [
         "cs.CL"
       ],
-      "published": "2026-12-09",
-      "updated": "2026-12-09",
-      "summary": "arXiv:2611.41874v3 Announce Type: replace Abstract: Millie 2 is a family of 177-billion-parameter language models adapted from Qwen3.8-Flash-Next to run on phones with minimal accuracy loss. At a million tokens, its compressed weights and attention data occupy 69.5 GB. On an iPhone Pro with 12 GB of RAM, it generates 14.1 tokens/s at short context and 9.9 tokens/s when answering a question about a million-token document. To stream model weights efficiently, we use an earlier layer's state to decide which experts to make available to the next layer, favoring experts already in RAM. To stream the attention cache efficiently, we introduce Residency-Biased Attention (RBA), which scores a compact index of the full history and favors blocks whose keys and values are already in RAM when deciding what to load. To recover model quality, we keep the compressed weight codes fixed and train their shared scales under the same expert-selection constraints used on the phone. Millie 2 scores close to its parent across reasoning, coding, instruction-following, and agentic benchmarks, including browser and Android tasks where Millie 2 runs directly on phones. These methods make it practical to run a large language model at long context on a phone even when its compressed weights and attention history together far exceed the phone's RAM. We release the model weights and inference code.",
-      "pdf_url": "https://arxiv.org/abs/2611.41874",
+      "published": "2026-12-14",
+      "updated": "2026-12-14",
+      "summary": "arXiv:2604.26779v2 Announce Type: replace-cross Abstract: Reinforcement learning (RL) post-training of frontier language models is increasingly bottlenecked by autoregressive rollout generation, and most rollout accelerators gain throughput by changing the sampling or optimization regime. We describe the design, implementation, and evaluation of speculative decoding as a lossless rollout accelerator in NeMo RL, an open-source RL post-training framework with a vLLM rollout engine and a Megatron learner. The integration works with both synchronous and asynchronous pipelines and supports EAGLE-3 draft heads, standalone draft models, and native multi-token-prediction (MTP) heads. In a reasoning post-training workload at 8B scale, speculative decoding speeds up rollout generation by up to 1.8$\\times$ and the overall RL step by up to 1.4$\\times$ without changing learning dynamics, and the gains carry over to a 30B mixture-of-experts policy. Our measurements show that acceptance length alone does not determine speedup, since standalone and $n$-gram drafts are slower than autoregressive decoding despite non-trivial acceptance lengths, and that under asynchronous RL speculative decoding shifts the optimal GPU allocation toward training, making the best speculative configuration up to 2.0$\\times$ faster than the best non-speculative one at a fixed GPU budget. Using a performance simulator, we project up to 2.2$\\times$ end-to-end training speedup at 235B scale.",
+      "pdf_url": "https://arxiv.org/abs/2604.26779",
       "comment": "",
       "technologies": [],
       "maturity": "early",
       "confidence": 0.0,
-      "curator_score": 5.2,
+      "curator_score": 5.4,
       "product_potential": [],
       "domain_applications": []
     },
     {
-      "id": "2610.10343",
-      "title": "Real-Time Joint Audio-Video Generation by Parallel Adapter Composition",
+      "id": "2611.16402",
+      "title": "Teach with Blinks: Breaking Linguistic Momentum in On-Policy Distillation for Fine-Grained Multimodal Perception",
       "authors": [],
       "categories": [
         "cs.CV"
       ],
-      "published": "2026-12-09",
-      "updated": "2026-12-09",
-      "summary": "arXiv:2610.10343v3 Announce Type: replace Abstract: Deploying a joint audio-video diffusion transformer for real-time, interactive generation normally requires two essential modifications: block-autoregressive attention, so frames can be emitted before the whole clip is finished, and few-step sampling, so each block is cheap. Conventionally, the streaming video literature obtains both capabilities from a chained pipeline. It first distills a bidirectional teacher into a causal student, then into a few-step one, or proceeds in reverse order. Each stage of such a chain fine-tunes the weights the previous one produced, so a later objective can undo an earlier capability. Following the idea of model merging, we show that on a packed audio-video backbone the two capabilities can be acquired in parallel. A causal adapter is trained against the frozen backbone, and an off-the-shelf few-step adapter provides the few-step capability. As the two edit different functional axes, we predict, and then verify, that their weight-update directions are near-orthogonal, without any explicit orthogonality constraint during training. Orthogonal updates should combine without interfering, so parallel composition is a direct sum. The two adapters are simply added at inference, with no joint training, yielding few-step, streaming audio-video whose image quality tracks the bidirectional teacher. On held-out and public talking-head sets, the composed model beats same budget sequential adaptation and holds visual fidelity better than multi-stage self-rollout distillation, trading modest lip-sync tightness and long-monologue timbre stability for single-stage simplicity, while transferring zero-shot to non-speech clips. The resulting streaming system generates joint audio-video in real time, ~26 fps at 480x832 without quantization and 1.6-1.7 s to the first packet, for interactive dialogue turns. Demo Page: https://pac-demo-2027.github.io/demo/",
-      "pdf_url": "https://arxiv.org/abs/2610.10343",
+      "published": "2026-12-14",
+      "updated": "2026-12-14",
+      "summary": "arXiv:2611.16402v2 Announce Type: replace Abstract: On-policy distillation (OPD) has emerged as an effective post-training approach to improving fine-grained perception in multimodal large language models by amortizing costly inference-time zooming operations into a single-pass recipe. However, vanilla OPD is inherently susceptible to linguistic momentum: the teacher can follow the student's erroneous prefixes, thus weakening corrective supervision. To address this, we propose Blink On-Policy Distillation (BlinkOPD), in which the teacher \"blinks\" at every token: it reads the same prefix once with its eyes open and once with its eyes closed. A first-glance gain further strengthens the correction on rollouts that conflict with the teacher. By extracting more effective supervision from each on-policy trajectory, BlinkOPD achieves state-of-the-art average performance across six fine-grained benchmarks using only 500 training images (12x less data) than existing OPD methods. Beyond fine-grained perception, BlinkOPD also demonstrates strong zero-shot improvements across ten held-out benchmarks spanning general visual perception, visual hallucination, and multimodal reasoning abilities. Code: https://github.com/Supltz/BlinkOPD",
+      "pdf_url": "https://arxiv.org/abs/2611.16402",
       "comment": "",
       "technologies": [],
       "maturity": "early",
       "confidence": 0.0,
-      "curator_score": 5.2,
+      "curator_score": 5.4,
       "product_potential": [],
       "domain_applications": []
     },
     {
-      "id": "2610.00613",
-      "title": "Spatial Strategies, Not Actions: Vector-Quantized Geodesics as Tools for LLM-Driven Agents",
+      "id": "2612.17741",
+      "title": "SwingState: Benchmarking How AI Forecasters Search, Revise and Commit to Decisions",
       "authors": [],
       "categories": [
         "cs.AI"
       ],
-      "published": "2026-12-11",
-      "updated": "2026-12-11",
-      "summary": "arXiv:2610.00613v2 Announce Type: replace Abstract: Large language model (LLM) based agents are often criticized for lacking spatial understanding and mainly exploiting statistical text patterns. We investigate their spatial comprehension through an architecture combining geometrical tools with an LLM serving as a high-level orchestrator in a grid-world environment. The agent first collects geodesic trajectories, which are then vector-quantized to extract a small set of representative prototypes. Offline, the LLM associates a natural language description with each prototype, which turns it into a tool. Online, the LLM chooses the appropriate tool conditioned on the current partial observation and goal, and primitive actions execute the multi-step trajectory associated with the chosen tool. From an agentic AI perspective, this approach separates learning into two levels: tool discovery handled through unsupervised quantization of trajectories, while reasoning and decision-making are handled by the LLM. We test the approach in a partially observable, dynamic 2D grid environment with an open vision-language model (Qwen3.6-35B-A3B). Without geometric tools, a non-reasoning configuration reaches the goal in 2\\% of 100 episodes. Adding the geometric tools with reasoning raises this to 66\\%, each decision taking about 5.5 minutes. The geometric toolkit also allows the construction of an efficient deterministic collision check that removes unsafe tools before the LLM decides. With this check, a non-reasoning configuration reaches 68\\% in about 5 seconds per decision, improving both quality and decision time. This is not significantly different from the reasoning configuration with the check (65\\%), nor from a non-LLM Monte Carlo planner that is also given the exact goal cell (75\\%). Choosing at random among the same safe tools reaches the goal in only 36\\% of episodes, so the LLM contributes beyond the filter.",
-      "pdf_url": "https://arxiv.org/abs/2610.00613",
+      "published": "2026-12-14",
+      "updated": "2026-12-14",
+      "summary": "arXiv:2612.17741v1 Announce Type: new Abstract: We introduce SwingState, a capability and safety benchmark for AI forecasting agents. First, it evaluates forecast accuracy against the collective judgment reflected in prediction market prices. Second, it enables human oversight and control by tracing and intervening in agents' forecasting decisions. Seven language models predict 506 races' outcomes in the 2026 U.S. midterm elections over the course of five weeks up to Election Day. SwingState archives each agent's objective, search query, prediction market quotes, and subsequent forecasts. We then replay selected decision points to understand how counterfactual information influences agentic behavior. Polymarket's prices achieve a lower average Brier loss (lower is better) than every agent across the five weeks, even after agents see its prices. Moreover, we learn that agents frequently fail to construct concrete search plans and execute on them--and cannot always calibrate their forecasts with new information. Interestingly, we find that agents prematurely choose to stop researching, hastily arriving at a decision. Yet requiring them to search one more time reduces their Brier loss by 0.92 points. Finally, agents exhibit large heterogeneity: Claude Opus 5.5 forecasts best but searches poorly, and pairing GPT-6 Luna's search with Opus's reading achieved a lower Brier loss than any model working alone on hard races. Although frontier AI agents fall short of collective human intelligence in forecasting electoral behavior, understanding their decisions offers an opportunity to improve them. As such, we release 121,236 forecasts and 23,465 search records at https://www.swingstatebench.com.",
+      "pdf_url": "https://arxiv.org/abs/2612.17741",
       "comment": "",
       "technologies": [],
       "maturity": "early",
       "confidence": 0.0,
-      "curator_score": 5.2,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2602.07092",
-      "title": "Lemon: Evidence-Risk-Aware Adaptive Organization for Long-Horizon LLM Agents",
-      "authors": [],
-      "categories": [
-        "cs.AI"
-      ],
-      "published": "2026-12-11",
-      "updated": "2026-12-11",
-      "summary": "arXiv:2602.07092v2 Announce Type: replace-cross Abstract: Large language model agents now combine tools, long context, memory, and multi-step workflows, yet they still fail when execution loses track of the evidence required for a reliable answer. Common failure modes include missing support, unresolved contradictions, and evidence lost under context pressure. We present Lemon, an evidence-risk-aware framework that uses evidence risk to guide execution-time organization. At the intra-instance level, a prompt-based, state-conditioned controller coordinates reasoning, tool invocation, worker expansion, and verification, while a recoverable evidence substrate pairs anchored context compression with reusable semantic memory, preserving raw tool outputs while storing transferable process fragments. We further extend Lemon to an inter-instance setting in which heterogeneous personalized agents expose expertise, exchange evidence-bearing proposals, critique unsupported claims, and internalize useful collaboration artifacts. Empirically, Lemon reaches 91.36% on the GAIA test leaderboard and 80% in an in-house xbench-DeepSearch-2510 evaluation. With a shared GPT-5 backbone, it uses 50-88% fewer tokens per task than three open-source agent systems, and on a 165-task collaboration stress set, inter-instance organization raises accuracy from 80.6% to 90.9% at about 3.4x the tokens per correct answer.",
-      "pdf_url": "https://arxiv.org/abs/2602.07092",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.2,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2610.11526",
-      "title": "MSGAT: Multi-Head Spiking Graph Attention with Similarity-Space Fusion for Image-Text Retrieval",
-      "authors": [],
-      "categories": [
-        "cs.AI"
-      ],
-      "published": "2026-12-11",
-      "updated": "2026-12-11",
-      "summary": "arXiv:2610.11526v3 Announce Type: replace-cross Abstract: Spiking neural networks (SNNs) offer an energy-efficient computing paradigm through sparse event-driven computation, showing great potential for efficient multimodal learning. However, applying SNNs to high-level multimodal tasks, such as image-text retrieval (ITR), remains challenging, since sparse spike representations make it difficult to capture semantic structures required for cross-modal alignment. Existing spiking ITR methods rely on local alignment and additional soft-label supervision during training, while lacking awareness of structural and multi-granularity relationships. To address these issues, we propose a Multi-head Spiking Graph Attention Network (MSGAT) for structural modeling and equip it with dynamic attention heads to capture complementary relational patterns and enable spike-driven graph reasoning and aggregation. However, within a two-branch multi-granularity fusion framework, the fine-grained spike representations generated by MSGAT are sparse and discrete, whereas the global representations are continuous, making conventional feature-level fusion susceptible to interference across heterogeneous representations. Therefore, we introduce Sim-Fuse, a similarity-space fusion alignment strategy integrating coarse- and fine-grained matching relations while avoiding direct fusion of heterogeneous representations. Experiments on Flickr30K and MSCOCO show our method outperforms ANN methods under matched settings and existing SNN retrieval baselines. Moreover, with only two time steps, our SNN achieves comparable or superior performance to its ANN counterpart while reducing the theoretical energy consumption of the graph attention module by 55\\%. The code is available at https://github.com/zxt6174/MSGAT.",
-      "pdf_url": "https://arxiv.org/abs/2610.11526",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.2,
+      "curator_score": 5.3,
       "product_potential": [],
       "domain_applications": []
     }
   ],
   "technologies": [
     {
-      "name": "Reinforcement Learning",
+      "name": "Multimodal",
       "papers": 1,
       "maturity": "early",
       "confidence": 0.5,
@@ -369,7 +358,17 @@
       ]
     },
     {
-      "name": "Multimodal",
+      "name": "Bayesian",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Multi-Agent",
       "papers": 1,
       "maturity": "early",
       "confidence": 0.5,
@@ -399,7 +398,7 @@
       ]
     },
     {
-      "name": "GAN",
+      "name": "Reinforcement Learning",
       "papers": 1,
       "maturity": "early",
       "confidence": 0.5,
@@ -409,7 +408,7 @@
       ]
     },
     {
-      "name": "Attention",
+      "name": "RL",
       "papers": 1,
       "maturity": "early",
       "confidence": 0.5,
@@ -419,7 +418,7 @@
       ]
     },
     {
-      "name": "Graph Attention",
+      "name": "Speculative Decoding",
       "papers": 1,
       "maturity": "early",
       "confidence": 0.5,
