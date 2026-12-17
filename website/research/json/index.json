@@ -1,10 +1,10 @@
 {
   "meta": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "papers_tracked": 15,
-    "technologies_discovered": 5,
+    "technologies_discovered": 7,
     "opportunities_identified": 0,
-    "last_update": "2026-12-16 16:13 UTC",
+    "last_update": "2026-12-17 11:52 UTC",
     "backend": "llm7",
     "model": "Research Curator v1"
   },
@@ -13,17 +13,17 @@
     {
       "id": "new_technologies",
       "title": "New Technologies",
-      "value": "5",
+      "value": "7",
       "label": "discovered this scan",
-      "detail": "RL, Segmentation, Transformer, Multi-Agent, Multimodal",
+      "detail": "RL, Segmentation, Speculative Decoding, Transformer, Multi-Agent, Multimodal, Embedding",
       "color": "accent"
     },
     {
       "id": "emerging_trends",
       "title": "Emerging Trends",
-      "value": "5",
+      "value": "7",
       "label": "active trend clusters",
-      "detail": "RL, Segmentation, Transformer, Multi-Agent, Multimodal",
+      "detail": "RL, Segmentation, Speculative Decoding, Transformer, Multi-Agent",
       "color": "green"
     },
     {
@@ -53,7 +53,7 @@
     {
       "id": "most_innovative",
       "title": "Most Innovative",
-      "value": "5",
+      "value": "7",
       "label": "early-stage technologies",
       "detail": "",
       "color": "blue"
@@ -156,32 +156,6 @@
       "domain_applications": []
     },
     {
-      "id": "2612.24503",
-      "title": "Evaluating MLLM Self-Awareness via Sensorimotor Agency Matching",
-      "authors": [
-        "Shengyu Guo",
-        "Geshan Xu",
-        "Tongrui Ye",
-        "Jianbo Zhang",
-        "Chunyi Li"
-      ],
-      "categories": [
-        "cs.AI",
-        "cs.CV"
-      ],
-      "published": "2026-12-15",
-      "updated": "2026-12-15",
-      "summary": "Recent advances in Multimodal Large Language Models (MLLMs) have enabled increasingly sophisticated perception, reasoning, and embodied interaction. Yet whether these systems possess any functional form of self-awareness remains largely unexplored. Inspired by developmental psychology, we introduce an operational definition of MLLM self-awareness termed Sensorimotor Agency Matching: the capability to infer both who am I and how do I act by aligning internal intentions with their externally observable consequences. We instantiate this formulation into a comprehensive evaluation framework comprising a multi-testbed suite spanning controlled 2D worlds, adversarial multi-agent environments, and realistic 3D simulations, together with a progressive three-level protocol assessing Discovery, Robustness, and Alignment. Experiments across contemporary MLLMs reveal substantial gaps between multimodal competence and embodied self-awareness. Our findings expose significant limitations in current MLLMs and highlight embodied self-awareness as an unresolved challenge for future multimodal agents. Project: https://fflahm.github.io/vk-self-page.",
-      "pdf_url": "https://arxiv.org/pdf/2612.24503v1",
-      "comment": "Accepted to AAAI 2027 (Main Track). Extended version with technical appendix. Code: [https://github.com/fflahm/Sensorimotor-Agency-Matching](https://github.com/fflahm/Sensorimotor-Agency-Matching)",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 6.0,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
       "id": "2607.22014",
       "title": "Zero-Shot Mission-Level Evaluation for Aerial MLLM Agents",
       "authors": [],
@@ -211,6 +185,25 @@
       "updated": "2026-12-16",
       "summary": "arXiv:2606.10803v2 Announce Type: replace-cross Abstract: Multimodal Large Language Models (MLLMs) excel at utilizing digital APIs and increasingly serve as the \"brain\" of embodied AI, instructing robots to interact with the physical world. In such embodied settings, a central capability is the use of physical tools, which underpins MLLMs' ability to assist humans in real-world tasks. Despite its importance, MLLMs' proficiency in physical tool use remains largely unexplored. To address this gap, we introduce PTU-Bench, the Physical Tool-Use benchmark designed to evaluate MLLMs' ability to comprehend real-world scenarios, identify physical tools, and especially to plan their multi-step use. PTU-Bench comprises 2,510 queries over 2,687 real-world physical tools spanning diverse domains, including manufacturing, electrical work, agriculture, and healthcare. We evaluate models along two primary dimensions: 1) recognizing all physical tools present in the scene, and 2) planning the tool selection and use sequence based on the instruction and visual context. Across 14 leading MLLMs, no model exceeds 62.4% F1 when enumerating the tools present in a scene, and the best planner, Gemini-3.1-Pro, completes only 19.7% of queries end-to-end under exact match. Our analysis reveals a two-level deficit: MLLMs under-recognize the tools present in realistic scenes, and the much larger drop at the planning stage further reflects a lack of functional commonsense for mapping recognized tools onto task semantics, pinpointing a critical bottleneck for the development of practical embodied AI.",
       "pdf_url": "https://arxiv.org/abs/2606.10803",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.0,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.26162",
+      "title": "Ocyroe: Learning and Verifying Draft Trees for Long-Horizon Speculative Decoding",
+      "authors": [],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-17",
+      "updated": "2026-12-17",
+      "summary": "arXiv:2612.26162v1 Announce Type: new Abstract: Tree-based speculative decoding accelerates autoregressive large language models by verifying branching multi-token continuations in parallel. However, in long-horizon generation with large contexts and extended outputs, draft trees lose speedup to two bottlenecks: uncalibrated drafts discard likely continuations under finite tree budgets, while unified masked verification inflates latency with context length and concurrency. In this paper, we introduce Ocyroe, a framework that addresses both bottlenecks across draft-tree training and verification. For training, Ocyroe distills draft-tree models from soft target distributions over full trajectories, supervising both candidate token selection and path-conditional branch scoring so draft probabilities stay calibrated throughout long generations. For verification, Ocyroe decomposes tree attention into an unmasked prefix pass and a masked suffix pass combined via log-sum-exp merging, confining the tree mask to the compact draft tree rather than the full context. Across Qwen3-4B, 8B, and 14B on reasoning, coding, and agent benchmarks in thinking mode, Ocyroe consistently achieves the highest acceptance length and delivers up to 4.19x lossless speedup over autoregressive decoding, with strong gains in long-context and concurrent serving. Code is available at https://github.com/hzeng2000/Ocyroe.",
+      "pdf_url": "https://arxiv.org/abs/2612.26162",
       "comment": "",
       "technologies": [],
       "maturity": "early",
@@ -296,84 +289,64 @@
       "domain_applications": []
     },
     {
-      "id": "2612.22396",
-      "title": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
+      "id": "2612.27012",
+      "title": "Learner Insight Tracing: Natural Language Knowledge States that Predict Future Work",
       "authors": [
-        "Hao Ai",
-        "Qi Cai",
-        "Jingwen Chen",
-        "Yang Chen",
-        "Chengmin Gao",
-        "Zijian Gong",
-        "Dong Li",
-        "Yehao Li",
-        "Chang Liu",
-        "Tao Mei",
-        "Yingwei Pan",
-        "Yi Peng",
-        "Zhaofan Qiu",
-        "Zhen Shen",
-        "Leilei Shi",
-        "Liwu Xu",
-        "Jing Wang",
-        "Shipeng Wang",
-        "Yimeng Wang",
-        "Ting Yao",
-        "Kai Yu",
-        "Yiheng Zhang",
-        "Rui Zheng"
+        "Juliette Woodrow",
+        "Zikun Zhu",
+        "Chris Piech"
       ],
       "categories": [
-        "cs.CV",
-        "cs.MM"
-      ],
-      "published": "2026-12-14",
-      "updated": "2026-12-14",
-      "summary": "Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video models, namely \\textbf{HiDream-O1-Video} and \\textbf{HiDream-A1}, as complementary paths toward this objective. HiDream-O1-Video develops learned event coherence through multi-level causal binding at the levels of structure, distribution, and preference: event orchestration, native text--video--audio generation under synchronized audiovisual supervision, and diffusion reinforcement learning with multimodal rewards. It supports content-adaptive 5--20-second generation at 1080p and ranks first on the VBench leaderboard with a Total Score of 89.74. In Artificial Analysis's Image-to-Video arena, HiDream-O1-Video-1.1 ranks fourth without audio (1131 Elo) and ninth with audio (1129 Elo). HiDream-A1 extends the same objective to agentic, programmable, and interactive worlds. A coding agent constructs executable environments, and modify entity states, physical parameters, and behavior rules. Successive interventions update a persistent world state. Semantic rollouts guide video diffusion, while entity-grounded World Memory supports visual continuity. We specifically construct a new \\textbf{API World Bench} to evaluate physical consistency, causal response, and counterfactual behavior in video generation across 38 task families and 1,064 episodes.",
-      "pdf_url": "https://arxiv.org/pdf/2612.22396v1",
-      "comment": "We release the API World Bench and HiDream-A1 at https://github.com/HiDream-ai/API-World",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.7,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2612.19234",
-      "title": "Can Multimodal Large Language Models Empathize with You? A Physiology-Oriented, Privacy-Preserving Benchmark for Empathy Accuracy",
-      "authors": [],
-      "categories": [
+        "cs.CL",
         "cs.AI"
       ],
       "published": "2026-12-16",
       "updated": "2026-12-16",
-      "summary": "arXiv:2612.19234v1 Announce Type: new Abstract: Multimodal large language models (MLLMs) are increasingly deployed as empathetic agents in companionship and psychological support. However, generating warm and supportive responses does not necessarily imply an accurate understanding of how a person actually feels. Existing empathy evaluations largely rely on explicit facial expressions and behavioral cues, while treating predefined answers as ground truth. This raises a fundamental yet underexplored question: when a persons face is not visible, can MLLMs accurately infer their internal affective state from the surrounding context? To investigate this question, we introduce PhysioToM, a hierarchical benchmark grounded in the empathic accuracy paradigm. PhysioToM integrates eight public datasets with a newly collected stimulus response dataset and evaluates three complementary capabilities: perception, reasoning, and attribution. We further propose PACE, a reinforcement learning approach that uses verifiable intermediate mental states as process rewards. Extensive experiments reveal that the empathic capabilities of existing MLLMs remain largely confined to surface level contextual understanding. By contrast, Theory of Mind guided chain of thought reasoning and PACE substantially improve their performance on tasks requiring deeper empathy. Our work provides the community with a systematic framework for evaluating and enhancing physiologically grounded empathic understanding, while offering a viable path toward more privacy-preserving empathetic MLLMs. Our code and datasets are publicly available at https://github.com/SLLMLab/physiotom.",
-      "pdf_url": "https://arxiv.org/abs/2612.19234",
-      "comment": "",
+      "summary": "Summarizing what a student understands is at the heart of nearly every task in education, yet reliably automating this process has remained a grand challenge. Large language models offer a new opportunity: they can ingest rich records of student work and produce concise natural-language summaries that are interpretable by teachers and transferable across systems. But using these summaries effectively requires a principled way to measure their quality. We introduce Learner Insight Tracing (LIT), a framework for generating short natural-language insights that describe what a student understands and where they are struggling, and for evaluating them zero-shot. We evaluate insights by their ability to predict future student work, using contrastive prediction to compare unstructured future work without relying on exact string matching over code or mathematical reasoning. Our best method, recurrent structured generation, outperforms many baselines and preserves much of the predictive signal of the full student history while reducing representation size by more than an order of magnitude. We evaluate across 2,240 students on nine assignments spanning three courses, including one open-source dataset for reproducibility. We also deploy LIT in a large online programming course, surfacing insights for 5,449 students to 451 volunteer teachers. We release all prompts and code.",
+      "pdf_url": "https://arxiv.org/pdf/2612.27012v1",
+      "comment": "Accepted for publication in the Journal of Learning Analytics (LAK 2027 full research paper). 15 pages, 3 figures",
       "technologies": [],
       "maturity": "early",
       "confidence": 0.0,
-      "curator_score": 5.7,
+      "curator_score": 5.9,
       "product_potential": [],
       "domain_applications": []
     },
     {
-      "id": "2612.21852",
-      "title": "Retrieve, Read, or Reason? Dynamic Action Trajectory Optimization for Multimodal Document Understanding",
+      "id": "2612.25920",
+      "title": "Generative vs. Embedding-Based Emotion Recognition in Dialogue: The Role of Symbolic Multimodal Cues",
       "authors": [],
       "categories": [
-        "cs.AI"
+        "cs.CL"
       ],
-      "published": "2026-12-16",
-      "updated": "2026-12-16",
-      "summary": "arXiv:2612.21852v1 Announce Type: new Abstract: Multimodal Document Understanding (MDU) requires grounding answers in documents spanning hundreds of pages with dense text and complex layouts. Current approaches, ranging from one-shot retrieval to iterative RAG, struggle to navigate this massive information space, often falling into a Paradox of Path Length: extending cross-modal reasoning chains to bridge semantic gaps leads to information dispersion and the propagation of local retrieval failures. To address this, we propose ATOM, a training-free framework for inference-time trajectory planning that reformulates MDU as an action trajectory optimization problem. To tackle information dispersion, ATOM introduces three Memory-Centric Atomic Actions (Retrieve, Read, Reason) that crystallize scattered evidence into a persistent unified memory. To mitigate propagated misguidance, we design a Visual-Semantic Lookahead Planner (VSLP). By simulating future steps in a latent belief space, VSLP evaluates intermediate actions via a hybrid value function, allowing the agent to prioritize promising trajectories and reduce further investment in low-value continuations. Extensive experiments on four benchmarks show that ATOM attains the best average accuracy under both tested backbones. Notably, average gains across the tested backbones (+3.81% on GLM and +3.62% on Qwen) indicate broad effectiveness across these backbones. The code is available at https://github.com/SuDIS-ZJU/ATOM.",
-      "pdf_url": "https://arxiv.org/abs/2612.21852",
+      "published": "2026-12-17",
+      "updated": "2026-12-17",
+      "summary": "arXiv:2612.25920v1 Announce Type: new Abstract: Emotion recognition in conversation (ERC) requires inferring affect that is often implicit, context-dependent, and unevenly distributed across classes. Large language model (LLM) approaches enrich transcripts with history, emotion interpretations, and retrieved demonstrations, but it remains unclear whether voice and face still help once text is enriched. We study this question on IEMOCAP and MELD under two formulations. In the generative setting, we add verbalised facial Action Units and prosodic descriptors to a strong LLM pipeline and test focal loss. In the discriminative setting, we propose ProCL, a parameter-efficient Prototype-guided Contrastive Learning framework combining Qwen3-Embedding-8B, low-rank adaptation, a class-balanced memory bank, supervised contrastive learning, and multiple HDBSCAN prototypes per emotion. Experiments show that context is the dominant signal and that multimodal gains depend on the formulation: visual cues help IEMOCAP generation most, whereas audio cues are more reliable for ProCL. ProCL achieves 70.98 accuracy and 70.85 weighted F1 on IEMOCAP, outperforming five discriminative baselines while training only 15M parameters, 17.2% of the 87.29M used by the generative reference. Code is available at https://anonymous.4open.science/r/procl-erc-212E/.",
+      "pdf_url": "https://arxiv.org/abs/2612.25920",
       "comment": "",
       "technologies": [],
       "maturity": "early",
       "confidence": 0.0,
-      "curator_score": 5.7,
+      "curator_score": 5.9,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2604.04443",
+      "title": "DeonticBench: A Benchmark for Reasoning over Rules",
+      "authors": [],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-17",
+      "updated": "2026-12-17",
+      "summary": "arXiv:2604.04443v2 Announce Type: replace Abstract: Reasoning with complex, context-specific rules remains challenging for large language models (LLMs). In legal and policy settings, this manifests as deontic reasoning: applying explicit rules to case-specific facts to answer questions directly or indirectly regarding obligations, permissions, and prohibitions. Despite growing interest in reasoning benchmarks, long-context deontic reasoning grounded in complex, real-world rules remains underexplored. To address this gap, we introduce DeonticBench, a benchmark of 1,942 tasks across U.S. federal taxes, airline baggage policies, U.S. immigration administration, and U.S. state housing law. DeonticBench supports both direct deontic reasoning in natural language and an optional solver-based workflow. In the solver-based setting, models translate statutes and case facts into executable Prolog, producing a formal problem representation and an explicit execution trace. We release reference Prolog programs for all instances. Across frontier LLMs and coding models, the best hard-subset performance reaches only 74.4% accuracy on numerical tax reasoning and 72.6 macro-F1 on state housing law. We further study training with supervised fine-tuning and reinforcement learning for symbolic program generation. In our experiments, these methods do not improve on the base model, so better training methods for deontic reasoning are still needed. Overall, DeonticBench provides a benchmark for studying context-grounded rule reasoning in real-world domains under both symbolic and non-symbolic settings.",
+      "pdf_url": "https://arxiv.org/abs/2604.04443",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.9,
       "product_potential": [],
       "domain_applications": []
     }
@@ -391,6 +364,16 @@
     },
     {
       "name": "Segmentation",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Speculative Decoding",
       "papers": 1,
       "maturity": "early",
       "confidence": 0.5,
@@ -421,6 +404,16 @@
     },
     {
       "name": "Multimodal",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Embedding",
       "papers": 1,
       "maturity": "early",
       "confidence": 0.5,
