@@ -1,0 +1,446 @@
+{
+  "meta": {
+    "date": "2026-12-18",
+    "papers_tracked": 15,
+    "technologies_discovered": 6,
+    "opportunities_identified": 0,
+    "last_update": "2026-12-18 11:32 UTC",
+    "backend": "llm7",
+    "model": "Research Curator v1"
+  },
+  "brief": [],
+  "top_cards": [
+    {
+      "id": "new_technologies",
+      "title": "New Technologies",
+      "value": "6",
+      "label": "discovered this scan",
+      "detail": "RL, Speculative Decoding, Diffusion, Vision-Language, Multimodal, Embedding",
+      "color": "accent"
+    },
+    {
+      "id": "emerging_trends",
+      "title": "Emerging Trends",
+      "value": "6",
+      "label": "active trend clusters",
+      "detail": "RL, Speculative Decoding, Diffusion, Vision-Language, Multimodal",
+      "color": "green"
+    },
+    {
+      "id": "highest_potential",
+      "title": "Highest Potential",
+      "value": "0",
+      "label": "avg opportunity score",
+      "detail": "N/A",
+      "color": "amber"
+    },
+    {
+      "id": "biggest_surprise",
+      "title": "Biggest Surprise",
+      "value": "—",
+      "label": "",
+      "detail": "",
+      "color": "purple"
+    },
+    {
+      "id": "most_practical",
+      "title": "Most Practical",
+      "value": "—",
+      "label": "highest confidence paper",
+      "detail": "",
+      "color": "success"
+    },
+    {
+      "id": "most_innovative",
+      "title": "Most Innovative",
+      "value": "6",
+      "label": "early-stage technologies",
+      "detail": "",
+      "color": "blue"
+    }
+  ],
+  "papers": [
+    {
+      "id": "2612.28983",
+      "title": "Pelican-Sim 2.0: A Unified World Model Simulator for Open-World Embodied Interaction",
+      "authors": [
+        "Shilong Zou",
+        "Qinghua Xing",
+        "Guoze Sun",
+        "Shilin Zhang",
+        "Zeyuan Ding",
+        "Yi Zhang",
+        "Yuhang Huang",
+        "Lingfeng Tan",
+        "Junwei Liao",
+        "Zebin Huang",
+        "Wei Li",
+        "Ke Cheng",
+        "Han Dong",
+        "Yijie Tang",
+        "Yong Dai",
+        "Jian Tang",
+        "Xiaozhu Ju"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "published": "2026-12-17",
+      "updated": "2026-12-17",
+      "summary": "Scaling embodied intelligence requires extensive interaction with the physical world, yet collecting robot experiences and repeatedly executing candidate behaviors in real environments remain costly. Generative world models offer a complementary route to scalable interaction, but extending them from localized manipulation to open-world settings requires composable control, learning from heterogeneous supervision, and persistent scene context. We introduce Pelican-Sim 2.0, a unified world model simulator that predicts the visual consequences of specified actions or instructions across navigation, autonomous driving, robotic manipulation, and mobile manipulation. We represent global movement and local manipulation as composable visual action videos and model their coupled consequences with a three-stream diffusion transformer. A three-stage training strategy progressively adapts visual dynamics to general and embodied videos, learns factorized controls through cross-domain multi-task supervision, and models their coupled effects using jointly annotated mobile-manipulation trajectories. Our Agentic Keyframe Memory (AKM) module retrieves earlier views of relevant scenes and objects to guide generation beyond the recent observation window. Benefiting from these designs, Pelican-Sim 2.0 ranks first among the compared models on WorldOracle (SV Score on Core, Policy, and Long), WorldSimProbe (RMFA on RoboTwin T2 and T3), and HTEWorld (EWMScore), and leads the official TriWorldBench rankings for tri-view consistency (87.68) and task alignment (87.65). Its SV Score exceeds that of the best listed baseline by 5.53 to 10.53 points across the five WorldOracle settings. Its EWMScore of 64.50 surpasses WEM (Wan2.2) by 3.02 points. We will release our training code and model weights.",
+      "pdf_url": "https://arxiv.org/pdf/2612.28983v1",
+      "comment": "Project page: https://zoushilong1024.github.io/Pelican-Sim2.0/",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.2,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.26162",
+      "title": "Ocyroe: Learning and Verifying Draft Trees for Long-Horizon Speculative Decoding",
+      "authors": [],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-17",
+      "updated": "2026-12-17",
+      "summary": "arXiv:2612.26162v1 Announce Type: new Abstract: Tree-based speculative decoding accelerates autoregressive large language models by verifying branching multi-token continuations in parallel. However, in long-horizon generation with large contexts and extended outputs, draft trees lose speedup to two bottlenecks: uncalibrated drafts discard likely continuations under finite tree budgets, while unified masked verification inflates latency with context length and concurrency. In this paper, we introduce Ocyroe, a framework that addresses both bottlenecks across draft-tree training and verification. For training, Ocyroe distills draft-tree models from soft target distributions over full trajectories, supervising both candidate token selection and path-conditional branch scoring so draft probabilities stay calibrated throughout long generations. For verification, Ocyroe decomposes tree attention into an unmasked prefix pass and a masked suffix pass combined via log-sum-exp merging, confining the tree mask to the compact draft tree rather than the full context. Across Qwen3-4B, 8B, and 14B on reasoning, coding, and agent benchmarks in thinking mode, Ocyroe consistently achieves the highest acceptance length and delivers up to 4.19x lossless speedup over autoregressive decoding, with strong gains in long-context and concurrent serving. Code is available at https://github.com/hzeng2000/Ocyroe.",
+      "pdf_url": "https://arxiv.org/abs/2612.26162",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.0,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.27680",
+      "title": "TurboReflect: Infrastructure Optimization for Efficient Agentic Reflection",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-18",
+      "updated": "2026-12-18",
+      "summary": "arXiv:2612.27680v1 Announce Type: cross Abstract: Agentic reflection improves the reliability of large language models (LLMs) by chaining generation, feedback, and refinement stages over a shared context, while multiplying their inference cost. However, efficient agentic reflection faces two coupled challenges: inference engines run each stage as an independent request, causing redundant prefill of the shared context, and accelerating redundant decoding under KV cache quantization incurs deployment-dependent verification time over this context that can cancel its gains. We propose TurboReflect, a training-free, model-agnostic system that accelerates each reflection program as one unit. For the first challenge, program-level context reuse resumes each later stage from its predecessor's KV cache in place, KV cache quantization fits more resident contexts, and locality-aware prefill-decode (P/D) disaggregation favors the instance that holds each stage's context, within a relative decode-latency budget {\\delta}. For the second, adaptive draft length sets draft lengths from verification times measured on the deployment. Evaluated on offline batches over an internal agentic benchmark, LongBench-Internal, across four models spanning latent, grouped-query, and hybrid attention, TurboReflect reduces cost by up to 3.1x and decode latency by up to 5.2x relative to vLLM, and reduces cost by up to 2.7x even when vLLM enables its native speculative decoding, KV cache quantization, and P/D disaggregation, while preserving overall task performance.",
+      "pdf_url": "https://arxiv.org/abs/2612.27680",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.0,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2611.15238",
+      "title": "Towards Robust Vision-Language Reasoning: A Multi-Stage Optimization Pipeline with Masked Diffusion Model",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-18",
+      "updated": "2026-12-18",
+      "summary": "arXiv:2611.15238v2 Announce Type: replace Abstract: Discrete diffusion generation is emerging as a competitive alternative to autoregressive generation by denoising the entire token sequence through iterative refinement. Its global planning and progressive correction capabilities are particularly well suited to autonomous driving. However, transferring this generation paradigm from general-purpose settings to driving introduces substantial domain gaps in both training and inference. To unlock its potential, we propose a multi-stage optimization pipeline for standard vision-language model architectures, without auxiliary action experts or specialized mixture-of-experts Transformer, spanning post-training and inference. During supervised fine-tuning, we optimize the representation of planning inputs to suppress hallucinations in task responses. During reinforcement learning, we introduce metric-guided diversity filtering to identify stronger learning starting points and improve policy exploration. At inference time, we propose Dynamic Autonomous Driving Decoding (DAD), which adaptively adjusts decoding modes according to scene complexity. Based on this pipeline, we develop Masked Diffusion Drive (MD-Drive), improving its performance by 29.7\\% over the unoptimized model. Experiments on the NAVSIM closed loop benchmark and the nuScenes and DriveCoT open loop datasets show that MD-Drive outperforms autoregressive VLM baselines with the same architecture, while achieving a more favorable balance between performance and computational cost than systems with different architectures through discrete diffusion training and inference.",
+      "pdf_url": "https://arxiv.org/abs/2611.15238",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.0,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.28370",
+      "title": "Enhancing 3D Medical MLLM via Reverse Chain-of-Thought Reasoning",
+      "authors": [],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-18",
+      "updated": "2026-12-18",
+      "summary": "arXiv:2612.28370v1 Announce Type: new Abstract: Reasoning multimodal large language models (MLLMs) excel in general domains, but extending this success to 3D medical imaging remains challenging. Most existing medical MLLMs typically following a forward reasoning paradigm that progresses from image observations to sign detection and finally to disease identification. However, in 3D medical images where diagnostic-related signals are sparse and subtle, sign detection is often as difficult as recognizing disease semantics itself, forward reasoning yields only modest gains in diagnostic accuracy. This is further aggravated by 2D slice input-based medical MLLMs with inherently limited volumetric understanding. In this paper, we present MORSE, a knowledge-guided and hypothesis-driven reverse reasoning MLLM for 3D medical imaging that generates verifiable pathways and improves diagnostic performance. To provide the essential visual and linguistic grounding for reverse reasoning over 3D medical images, we first train a diagnosis-aware 3D vision tokenizer via organ-level contrastive learning to capture volumetric semantics. We then align this tokenizer with a general-purpose LLM through a lightweight transformer, using a curriculum of four increasingly complex VQA tasks to inject diagnostic capability. Finally, we ignite reverse reasoning: starting from potential diseases, the model queries the medical knowledge graph for corresponding signs and verifies their presence in the image space, transforming diagnosis into a hypothesis-verification process. MORSE outperforms competing MLLMs on EmergeCT, an internal dataset of patients with acute abdominal pain, and generalizes well to the public Merlin dataset, achieving the highest average AUC across 19 acute abdominal diseases on both datasets.",
+      "pdf_url": "https://arxiv.org/abs/2612.28370",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.0,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.25920",
+      "title": "Generative vs. Embedding-Based Emotion Recognition in Dialogue: The Role of Symbolic Multimodal Cues",
+      "authors": [],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-17",
+      "updated": "2026-12-17",
+      "summary": "arXiv:2612.25920v1 Announce Type: new Abstract: Emotion recognition in conversation (ERC) requires inferring affect that is often implicit, context-dependent, and unevenly distributed across classes. Large language model (LLM) approaches enrich transcripts with history, emotion interpretations, and retrieved demonstrations, but it remains unclear whether voice and face still help once text is enriched. We study this question on IEMOCAP and MELD under two formulations. In the generative setting, we add verbalised facial Action Units and prosodic descriptors to a strong LLM pipeline and test focal loss. In the discriminative setting, we propose ProCL, a parameter-efficient Prototype-guided Contrastive Learning framework combining Qwen3-Embedding-8B, low-rank adaptation, a class-balanced memory bank, supervised contrastive learning, and multiple HDBSCAN prototypes per emotion. Experiments show that context is the dominant signal and that multimodal gains depend on the formulation: visual cues help IEMOCAP generation most, whereas audio cues are more reliable for ProCL. ProCL achieves 70.98 accuracy and 70.85 weighted F1 on IEMOCAP, outperforming five discriminative baselines while training only 15M parameters, 17.2% of the 87.29M used by the generative reference. Code is available at https://anonymous.4open.science/r/procl-erc-212E/.",
+      "pdf_url": "https://arxiv.org/abs/2612.25920",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.9,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2604.04443",
+      "title": "DeonticBench: A Benchmark for Reasoning over Rules",
+      "authors": [],
+      "categories": [
+        "cs.CL"
+      ],
+      "published": "2026-12-17",
+      "updated": "2026-12-17",
+      "summary": "arXiv:2604.04443v2 Announce Type: replace Abstract: Reasoning with complex, context-specific rules remains challenging for large language models (LLMs). In legal and policy settings, this manifests as deontic reasoning: applying explicit rules to case-specific facts to answer questions directly or indirectly regarding obligations, permissions, and prohibitions. Despite growing interest in reasoning benchmarks, long-context deontic reasoning grounded in complex, real-world rules remains underexplored. To address this gap, we introduce DeonticBench, a benchmark of 1,942 tasks across U.S. federal taxes, airline baggage policies, U.S. immigration administration, and U.S. state housing law. DeonticBench supports both direct deontic reasoning in natural language and an optional solver-based workflow. In the solver-based setting, models translate statutes and case facts into executable Prolog, producing a formal problem representation and an explicit execution trace. We release reference Prolog programs for all instances. Across frontier LLMs and coding models, the best hard-subset performance reaches only 74.4% accuracy on numerical tax reasoning and 72.6 macro-F1 on state housing law. We further study training with supervised fine-tuning and reinforcement learning for symbolic program generation. In our experiments, these methods do not improve on the base model, so better training methods for deontic reasoning are still needed. Overall, DeonticBench provides a benchmark for studying context-grounded rule reasoning in real-world domains under both symbolic and non-symbolic settings.",
+      "pdf_url": "https://arxiv.org/abs/2604.04443",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.9,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.28288",
+      "title": "Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-18",
+      "updated": "2026-12-18",
+      "summary": "arXiv:2612.28288v1 Announce Type: new Abstract: Large language models (LLMs) are becoming central tools in scientific discovery. We present a chemically grounded agentic nuclear magnetic resonance (NMR) elucidation pipeline that assigns molecular connectivity from a formula and experimental 1D data ($^{1}\\text{H}$, $^{13}\\text{C}$), reducing errors by verifying each candidate via forward simulation, which single-pass solvers lack and spectral libraries cannot offer for novel compounds. It pairs physics-guided simulation with a modular Gemini agent and simulated 2D correlations (COSY, HSQC, HMBC, NOESY) to aid structure elucidation and verification. Forward simulation achieves 0.101-0.168 ppm non-labile $^{1}\\text{H}$ mean absolute error (MAE) across four datasets. On a 20-compound experimental inverse-problem benchmark designed to challenge the base agent, standalone models score 50.0%-80.0% exact match, reflecting frontier LLMs' growing capability in chemistry. Without web or database access, the agentic pipeline (operated by an Agents Team with Gemini 4 Argon) reaches 95.0% (19/20) Top-1 and 100.0% (20/20) Top-3 exact match (mean Morgan Tanimoto 0.98), nearly saturating the benchmark and demonstrating capabilities for frontier structure elucidation. A 2$\\times$2 ablation on Gemini 4 Argon suggests this lift requires both multi-agent reasoning and the NMR verifier (single agent with verifier 65.0%; Agents Team without verifier 35.0%). Deeper Search stress-tests ambiguous predictor-agent picks against 10.26$\\times$ more close contenders on average without changing Top-1 accuracy, and localized parity analysis separates isomers whose global shift errors differ by only 0.045-0.069 ppm ($^{1}\\text{H}$) and 0.15-0.28 ppm ($^{13}\\text{C}$). We release the reference specification, benchmark dataset, and Antigravity Teamwork guides in the Supplementary Information to regenerate and adapt a variant of the pipeline.",
+      "pdf_url": "https://arxiv.org/abs/2612.28288",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.9,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2610.32212",
+      "title": "SOPO: Socratic Guided Policy Optimization for Span-Level Hallucination Detection",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-18",
+      "updated": "2026-12-18",
+      "summary": "arXiv:2610.32212v3 Announce Type: replace-cross Abstract: Large Language Models (LLMs) have gained widespread adoption in various natural language processing tasks, but suffer from hallucination issues where they generate unfaithful or inconsistent content. While Reinforcement Learning with Verifiable Rewards (RLVR) has shown promising applications in reasoning tasks, its application to span-level hallucination detection is challenged by localization ambiguity, reward sparsity on hard examples, and uncontrolled length inflation. To address these issues, we introduce Socratic Guided Policy Optimization (SOPO), a multi-turn RL framework for robust hallucination detection. The key innovation of SOPO is a Socratic feedback mechanism, where a teacher model guides the reasoning trajectories during rollout by providing indirect hints inferred from the ground truth. This teacher-guided approach enables the model to generate more effective reasoning trajectories for hard examples, thus alleviating reward sparsity. Furthermore, we incorporate Turn-based Advantage Scaling to penalize verbosity bias, encouraging the model to develop efficient and autonomous reasoning capabilities. Empirical results on RAGTruth demonstrate that SOPO (4B) achieves state-of-the-art performance, surpassing leading proprietary models (e.g., GPT-5) and standard RL baselines, while obtaining higher reported mean scores than GRPO on four out-of-domain benchmarks, with mixed evidence against CAPO. We release our training and evaluation code alongside the 1.7B and 4B SOPO models at https://github.com/patsnap/SOPO.",
+      "pdf_url": "https://arxiv.org/abs/2610.32212",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.9,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.21664",
+      "title": "Fish Audio Realtime1-Mini Technical Report",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-16",
+      "updated": "2026-12-16",
+      "summary": "arXiv:2612.21664v1 Announce Type: cross Abstract: We present Fish Audio Realtime1-Mini, the speech-in, text-out reasoning model behind Fish Audio's full-duplex real-time voice agent. It pairs a causal streaming audio encoder with Realtime1-Mini-Thinker, a 35B-A3B hybrid linear-attention mixture-of-experts language model that reasons in an explicit thinking block before it replies or calls a tool. We convert a pre-trained non-causal audio encoder into a causal one, so that audio can be encoded as it arrives and never has to be encoded again, then align it to the frozen Realtime1-Mini-Thinker and keep it frozen for the rest of training. Realtime1-Mini-Thinker is then trained with audio-text mid-training, supervised fine-tuning for reasoning and voice-agent behavior, and three stages of reinforcement learning, the last on simulated noisy phone calls with interrupting callers, where one outcome reward trains how the model uses what it hears together with how it thinks and acts; during this stage its thinking per turn became about a fifth shorter. With a language model that activates 3B of its 35B parameters per token, our voice agent reaches an index of 84.9 on the Artificial Analysis Speech-to-Speech leaderboard, fifth among 23 systems; among the flagship real-time systems of major labs that we compare against, it is third on the index and first on Big Bench Audio (99.7) and $\\tau$-Voice 2.0 (80.7). On Audio MultiChallenge, evaluated on the standalone Thinker model (offline text-output, not the full-duplex voice agent) using the open-source release, Realtime1-Mini passes 63.6% of the multi-turn spoken dialogues; only Gemini 4 models score higher on the official text-output leaderboard. We open-source Realtime1-Mini, and readers can try our real-time voice agents at https://fish.audio.",
+      "pdf_url": "https://arxiv.org/abs/2612.21664",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.29210",
+      "title": "TriLoupe: A Self-Evolving Multimodal Reasoning Agent for Hierarchical Taxonomic Identification and Discovery",
+      "authors": [
+        "Jiawei Wang",
+        "Shenghao Wang",
+        "Zexin Huang",
+        "Peijie Ye",
+        "Chuanqi Wang",
+        "Qiwei Ma",
+        "Quanlin Chen",
+        "Zheqi Lv",
+        "Xueqi Li",
+        "Da Cao",
+        "Tat-Seng Chua"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CV",
+        "cs.IR",
+        "cs.MM"
+      ],
+      "published": "2026-12-17",
+      "updated": "2026-12-17",
+      "summary": "Taxonomic identification and discovery are essential to insect biodiversity surveys, where specimens accumulate far faster than experts can examine them. Existing automated methods compare a specimen with known species and make a taxonomic decision from similarity, confidence, or hierarchical scores, or from a multimodal large language model's comparison of retrieved references. However, these methods decide from evidence that is fixed in advance. They cannot reason over image, DNA, and taxonomic text evidence jointly or acquire further evidence when a known or an undescribed species closely resembles its known relatives. To address this limitation, we propose TriLoupe, a self-evolving multimodal agent for hierarchical taxonomic identification and discovery that takes image, DNA, or paired queries, reasons over image, DNA, and taxonomic text evidence jointly, and answers at the most specific rank that the evidence supports. TriLoupe consists of two components. First, progressive tri-modal evidence reasoning uses a taxonomic harness of tools and skills to retrieve reference evidence step by step and to combine whichever modalities are available, through the model's own comparison or through tools that compute on their features. Second, taxonomic harness self-improvement records harness versions with their reasoning traces and scores in an evolution history graph. Over this graph, it iterates Taxonomic Harness Analysis, Evolution, and Evaluation to improve the tools and skills on both identification and discovery. To evaluate both tasks, we build BIOSCAN-Nova on BIOSCAN-5M, the first multimodal benchmark for hierarchical taxonomic identification and discovery. Extensive experiments on BIOSCAN-Nova show that TriLoupe achieves the highest joint identification and discovery score with both image queries and DNA queries.",
+      "pdf_url": "https://arxiv.org/pdf/2612.29210v1",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.28180",
+      "title": "IMA-XR: A Modular Architecture for Lifelong-Learning Motion Agents in XR",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-18",
+      "updated": "2026-12-18",
+      "summary": "arXiv:2612.28180v1 Announce Type: cross Abstract: Virtual agents in Extended Reality (XR) increasingly need to interpret human movement, respond to language and scene context, and produce embodied actions under real-time and computational constraints. This paper presents IMA-XR, a conceptual architecture and research agenda for interactive motion agents based on Small Foundation Models (SFMs) and continual personalization. Building on an initial XR motion-agent architecture and offline prototype, IMA-XR generalizes the system perspective by integrating multimodal capture, scene-aware reasoning, motion-language processing, hybrid modular memory, and embodied execution in a closed interaction loop. It outlines a continual-learning design that combines retrieval-based in-context adaptation with parameter-efficient in-weight learning, and discusses proactive clarification and contact-aware physical interaction as architectural capabilities. Four application scenarios, sign-language assistance, humanoid robotics and assembly, industrial ergonomics, and healthcare, illustrate the intended scope. Finally, the paper proposes evaluation dimensions for motion-language quality, scene and contact consistency, real-time performance, continual adaptation, and user-centered effectiveness. The contribution is architectural and conceptual: a complete implementation and empirical validation of the integrated framework remain future work.",
+      "pdf_url": "https://arxiv.org/abs/2612.28180",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2605.10426",
+      "title": "CoWorld-VLA: Thinking in a Multi-Expert World Model for Autonomous Driving",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-18",
+      "updated": "2026-12-18",
+      "summary": "arXiv:2605.10426v4 Announce Type: replace-cross Abstract: Vision-Language-Action (VLA) models have emerged as a promising paradigm for end-to-end autonomous driving. However, existing reasoning mechanisms still struggle to provide planning-oriented intermediate representations: textual Chain-of-Thought (CoT) fails to preserve continuous spatiotemporal structure, while latent world representations are often weakly coupled with downstream action generation. In this paper, we propose CoWorld-VLA, a multi-expert world reasoning framework that transforms complementary world knowledge into explicit conditions for action planning. CoWorld-VLA distills semantic interaction, geometric structure, dynamic evolution, and ego-trajectory priors into expert tokens, forming a planning-oriented multi-expert Latent CoT within the VLA. To translate these latent reasoning states into executable actions, we further introduce a diffusion-based Hierarchical Multi-Expert Fusion (HMEF) planner that jointly integrates expert representations and scene context throughout the denoising process to generate continuous ego trajectories. Experiments on NAVSIM demonstrate both effective future-scene modeling and strong planning performance, achieving 90.0 PDMS and 90.0 EPDMS. Extensive ablations further validate the complementarity of the expert representations and their effectiveness as explicit planning conditions. Code is available at https://github.com/AFARI-Research/CoWorld-VLA.",
+      "pdf_url": "https://arxiv.org/abs/2605.10426",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2610.01892",
+      "title": "Selection-Based Structured Reasoning: Toward Efficient Multimodal Search Agents",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-18",
+      "updated": "2026-12-18",
+      "summary": "arXiv:2610.01892v3 Announce Type: replace-cross Abstract: Multimodal agents commonly generate free-form reasoning before each action. For small models, limited model capacity can result in lengthy reasoning that provides little useful guidance for action generation while incurring substantial inference cost. To address this challenge, we introduce Selection-based Structured Reasoning (SSR), a framework that reformulates reasoning as selection instead of open-ended generation. SSR represents recurring high-level reasoning as pre-specified, reusable natural-language candidates. At each turn, the model selects from these reasoning candidates based on their likelihoods given the current context, without requiring an auxiliary task head. Using pre-specified reasoning traces enables parallel scoring, where teacher-forced prefilling computes token likelihoods concurrently within and across candidates using a shared context KV cache. We evaluate SSR on seven multimodal search benchmarks using 2B and 4B models. Across multiple reinforcement learning objectives and supervised fine-tuning, SSR delivers significant efficiency gains without sacrificing task performance. SSR achieves an average success rate competitive with leading search agents of the same scale, while reducing per-turn reasoning latency by over 90% and total per-question model inference latency by 28-54%. Project page: https://zfy0314.github.io/ssr-webpage/.",
+      "pdf_url": "https://arxiv.org/abs/2610.01892",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.27115",
+      "title": "Mind and Hand: Unifying Visual Imagination and Tool Use for Visual Reasoning",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-18",
+      "updated": "2026-12-18",
+      "summary": "arXiv:2612.27115v2 Announce Type: replace-cross Abstract: Visual reasoning often benefits from intermediate visual steps. Multimodal models can obtain them through one of two routes: generating images themselves (visual imagination) or calling external programs that return images (visual tool use). However, existing visual reasoning models typically rely on a single route, which has two drawbacks. No route works best across all tasks, and a model cannot turn to an alternative when its current route fails. We introduce ThinkMorph-MiHa (Mind and Hand), a single model that learns both, alongside direct answering and text reasoning. To make this possible, every route is demonstrated on the same questions, so that the choice of route is not tied to the dataset a question comes from. A small share of training trajectories also switch to the other visual route when the first one fails. Learned this way, the routes strengthen each other, and each route usually matches or beats the same route trained alone. When the first visual step fails on a navigation benchmark, training with the switching trajectories raises the accuracy from 44.7% to 65.2%. With supervised fine-tuning alone, our model achieves the highest five-benchmark average among the published models we compare with. Reinforcement learning with only a final-answer reward then shifts its route use toward the visual routes and strengthens the routes it favors, raising this average further. A visual reasoner need not choose between mind and hand.",
+      "pdf_url": "https://arxiv.org/abs/2612.27115",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    }
+  ],
+  "technologies": [
+    {
+      "name": "RL",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Speculative Decoding",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Diffusion",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Vision-Language",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Multimodal",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Embedding",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    }
+  ],
+  "product_opportunities": []
+}
