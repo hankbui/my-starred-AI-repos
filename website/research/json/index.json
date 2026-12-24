@@ -1,10 +1,10 @@
 {
   "meta": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "papers_tracked": 15,
     "technologies_discovered": 6,
     "opportunities_identified": 0,
-    "last_update": "2026-12-23 12:35 UTC",
+    "last_update": "2026-12-24 12:43 UTC",
     "backend": "llm7",
     "model": "Research Curator v1"
   },
@@ -15,7 +15,7 @@
       "title": "New Technologies",
       "value": "6",
       "label": "discovered this scan",
-      "detail": "Multi-Agent, RAG, RL, Diffusion, KV Cache, Autoregressive",
+      "detail": "RL, Multimodal, Diffusion, Vision-Language, Self-Supervised, Multi-Agent",
       "color": "accent"
     },
     {
@@ -23,7 +23,7 @@
       "title": "Emerging Trends",
       "value": "6",
       "label": "active trend clusters",
-      "detail": "Multi-Agent, RAG, RL, Diffusion, KV Cache",
+      "detail": "RL, Multimodal, Diffusion, Vision-Language, Self-Supervised",
       "color": "green"
     },
     {
@@ -61,6 +61,25 @@
   ],
   "papers": [
     {
+      "id": "2612.28983",
+      "title": "Pelican-Sim 2.0: A Unified World Model Simulator for Open-World Embodied Interaction",
+      "authors": [],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "arXiv:2612.28983v2 Announce Type: replace-cross Abstract: Scaling embodied intelligence requires extensive interaction with the physical world, yet collecting robot experiences and repeatedly executing candidate behaviors in real environments remain costly. Generative world models offer a complementary route to scalable interaction, but extending them from localized manipulation to open-world settings requires composable control, learning from heterogeneous supervision, and persistent scene context. We introduce Pelican-Sim 2.0, a unified world model simulator that predicts the visual consequences of specified actions or instructions across navigation, autonomous driving, robotic manipulation, and mobile manipulation. We represent global movement and local manipulation as composable visual action videos and model their coupled consequences with a three-stream diffusion transformer. A three-stage training strategy progressively adapts visual dynamics to general and embodied videos, learns factorized controls through cross-domain multi-task supervision, and models their coupled effects using jointly annotated mobile-manipulation trajectories. Our Agentic Keyframe Memory (AKM) module retrieves earlier views of relevant scenes and objects to guide generation beyond the recent observation window. Benefiting from these designs, Pelican-Sim 2.0 ranks first among the compared models on WorldOracle (SV Score on Core, Policy, and Long), WorldSimProbe (RMFA on RoboTwin T2 and T3), and HTEWorld (EWMScore), and leads the official TriWorldBench rankings for tri-view consistency (87.68) and task alignment (87.65). Its SV Score exceeds that of the best listed baseline by 5.53 to 10.53 points across the five WorldOracle settings. Its EWMScore of 64.50 surpasses WEM (Wan2.2) by 3.02 points. We will release our training code and model weights.",
+      "pdf_url": "https://arxiv.org/abs/2612.28983",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 6.2,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
       "id": "2611.21003",
       "title": "K2-Horizon: A Frontier Fleet of Open Source Language Models",
       "authors": [],
@@ -75,7 +94,7 @@
       "technologies": [],
       "maturity": "early",
       "confidence": 0.0,
-      "curator_score": 6.5,
+      "curator_score": 6.0,
       "product_potential": [],
       "domain_applications": []
     },
@@ -118,16 +137,16 @@
       "domain_applications": []
     },
     {
-      "id": "2511.17729",
-      "title": "M^3-Bench: Multi-Modal, Multi-Hop, Multi-Threaded Tool-Using MLLM Agent Benchmark",
+      "id": "2612.38225",
+      "title": "Capabilities of Gemini 4 in Medicine",
       "authors": [],
       "categories": [
         "cs.AI"
       ],
-      "published": "2026-12-22",
-      "updated": "2026-12-22",
-      "summary": "arXiv:2511.17729v5 Announce Type: replace Abstract: We present M^3-Bench, the first benchmark for evaluating multimodal tool use under the Model Context Protocol. The benchmark targets realistic, multi-hop and multi-threaded workflows that require visual grounding and textual reasoning, cross-tool dependencies, and persistence of intermediate resources across steps. We introduce a similarity-driven alignment that serializes each tool call, embeds signatures with a sentence encoder, and performs similarity-bucketed Hungarian matching to obtain auditable one-to-one correspondences. On top of this alignment, we report interpretable metrics that decouple semantic fidelity from workflow consistency. The benchmark spans 28 servers with 231 tools, and provides standardized trajectories curated through an Executor & Judge pipeline with human verification; an auxiliary four large language models (LLMs) judge ensemble reports end-task Task Completion and information grounding. Evaluations of representative state-of-the-art Multimodal LLMs (MLLMs) reveal persistent gaps in multimodal MCP tool use, particularly in argument fidelity and structure consistency, underscoring the need for methods that jointly reason over images, text, and tool graphs. Our Benchmark's anonymous repository is at https://github.com/EtaYang10th/Open-M3-Bench",
-      "pdf_url": "https://arxiv.org/abs/2511.17729",
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "arXiv:2612.38225v1 Announce Type: new Abstract: Medical AI has moved from research pilots into routine clinical use, yet evidence on real-world workflow performance, clinical safety, and scalable efficiency lags behind. Evaluation must move beyond static, text-only benchmarks to test retrieval and synthesis from electronic health records (EHRs), multimodal and agentic reasoning, patient and care-team interactions, and clinical software operation. We evaluated four Gemini 4 models (Neon, Carbon, Helium, and Hydrogen) alongside Claude Opus 5.5 and GPT-6 Astra across three effort levels on 12 benchmark suites (11,359 tasks) spanning scanned charts, imaging, telehealth, clinical cases, and live software. Without custom fine-tuning or specialization, Gemini 4 formed the full empirical cost-accuracy frontier and led 10 of 12 benchmarks at peak effort. Neon achieved the highest overall average at 2.6-fold lower estimated API cost than Opus 5.5, the top evaluated external model, and Helium matched Opus 5.5's accuracy at 6.1-fold lower cost. Gemini 4 sustained deep multi-turn tool use, avoided unwarranted refusals on acute emergency cases, and gained further accuracy with multi-agent verification, code execution, and medical literature. Six partner case studies spanning target discovery, clinical genomics, wet-lab drug design, hospital EHR review, outpatient prescribing, and preventive care showed both the promise and risks of frontier AI in practice: Gemini 4 accelerated research and clinical analysis while surfacing upstream data anomalies, prescribing errors, and safety contradictions, yet post-run audits identified factual and planning gaps underscoring the need for source verification and clinician oversight. Together, these findings mark a foundational step toward abundant, trustworthy medical intelligence across discovery, clinical practice, and care delivery.",
+      "pdf_url": "https://arxiv.org/abs/2612.38225",
       "comment": "",
       "technologies": [],
       "maturity": "early",
@@ -137,54 +156,16 @@
       "domain_applications": []
     },
     {
-      "id": "2612.33962",
-      "title": "MedDoX: Multi-Agent Experience Learning for Document-Grounded Clinical Reasoning",
-      "authors": [],
-      "categories": [
-        "cs.CL"
-      ],
-      "published": "2026-12-22",
-      "updated": "2026-12-22",
-      "summary": "arXiv:2612.33962v1 Announce Type: new Abstract: Although large language models (LLMs) achieve impressive performance on medical question answering, real-world clinical reasoning requires integrating external documents, yet fine-tuning and snippet-based retrieval methods fail to provide sufficient contextual information. We propose MedDoX, an agentic framework that transforms medical documents into an expandable repository of reasoning experience. Inspired by human medical learning, we view a multi-agent system as a self-evolving experience synthesis engine, to simulate progressive learning from target documents. The resulting structured experiences are evidence-grounded and directly reusable as in-context learning exemplars, enabling plug-and-play adaptation of any foundation model without parameter updates. Experimental results on rare-disease clinical guideline benchmark show consistent improvements across both open-source and commercial models: Qwen3.5-9B achieves a 10.43 pp Top-1 accuracy absolute gain on the subset of RareArena, surpassing GPT-4o by 9.01 pp, while GPT-4o further improved by +16.2% and GPT-5.2 by +7.4% relatively. MedDoX also demonstrated its performance on CMExam and MedQA in evidence-based experiments. These results show that experience learning offers a scalable mechanism for integrating evolving knowledge into LLMs for reliable reasoning.",
-      "pdf_url": "https://arxiv.org/abs/2612.33962",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 6.0,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2612.31592",
-      "title": "ParaGen-Bench: A Benchmark for Neural Network Parameter Generation",
-      "authors": [],
-      "categories": [
-        "cs.CL"
-      ],
-      "published": "2026-12-22",
-      "updated": "2026-12-22",
-      "summary": "arXiv:2612.31592v1 Announce Type: cross Abstract: Neural network parameter generation is a paradigm of producing the trained weights of a target network through a learned generator. It has emerged as a new direction for acquiring model parameters beyond hand-designed algorithms and backpropagation. However, the field still lacks a benchmark that enables comprehensive and standardized comparison across existing methods and provides a systematic understanding of the current state of development. To close this gap, we introduce ParaGen-Bench, the first benchmark for neural network parameter generation, covering image classification, text classification, image segmentation, reasoning, coding, multimodal understanding, and reinforcement learning. It comprises 44,000 trained checkpoints across 41 architectures and 29 datasets, each paired with 50 paraphrased prompts and structured metadata capturing training trajectories and hyperparameters. We conduct a comprehensive evaluation of ten representative methods spanning three paradigms: diffusion-based, hypernetwork-based, and large language model (LLM)-conditioned approaches. Results show that larger and more structurally complex target models exhibit greater performance gaps, parameter errors cause particularly severe downstream degradation in image segmentation and reinforcement learning, and gaps remain between generated and trained LoRA adapters across reasoning, coding, and multimodal tasks. Finally, we propose simple yet effective LLM-instructed parameter generation (LPG), a two-stage baseline that combines structure-aware weight tokenization with prompt-conditioned latent generation.",
-      "pdf_url": "https://arxiv.org/abs/2612.31592",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 6.0,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2612.33569",
-      "title": "Embodied Studio: Benchmarking Robot-Use Agents with Agent-Driven Task Generation",
+      "id": "2606.28049",
+      "title": "AirGroundBench: How Well Do Multimodal Large Language Models Perceive, Align, Reason, and Act in Air-Ground Embodied Environments?",
       "authors": [],
       "categories": [
         "cs.CV"
       ],
-      "published": "2026-12-22",
-      "updated": "2026-12-22",
-      "summary": "arXiv:2612.33569v1 Announce Type: cross Abstract: Frontier multimodal large language models (MLLMs) are increasingly used as robot-use agents (RUAs), and their rapid progress quickly saturates fixed evaluation suites. Keeping evaluation ahead of these policies requires a steady supply of new tasks, but existing simulation benchmarks are confined to what their asset and component libraries support. We present Embodied Studio, an agent-driven platform that turns task descriptions, written as text, images, and scoring rules, into executable simulated tasks. For each task, the agent implements the required scene, physics, and scoring code, refines it with feedback from independent critics, and can later edit it into harder variants. Using Embodied Studio, we construct RoboCha-40, a benchmark of 40 tasks at three difficulty levels that tests reasoning and precision as well as dynamic manipulation and heterogeneous multi-robot cooperation, two capabilities seldom found in prior benchmarks. We evaluate 10 configurations from five MLLM families on a public leaderboard, where the strongest succeeds in only 55.0% of episodes overall and 30.0% on cooperation tasks. Together, Embodied Studio and RoboCha-40 provide a benchmark that can grow alongside the policies it evaluates.",
-      "pdf_url": "https://arxiv.org/abs/2612.33569",
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "arXiv:2606.28049v2 Announce Type: replace Abstract: Air-ground embodied systems combine global aerial coverage with local ground-level sensing and interaction, providing complementary information for search and rescue, disaster response, infrastructure inspection, and autonomous navigation. However, integrating heterogeneous observations under large viewpoint changes, scale gaps, asymmetric occlusions, and inconsistent reference frames remains challenging for MLLMs. Existing benchmarks often evaluate platforms, views, or capabilities in isolation. To address this gap, we introduce AirGroundBench, a dataset and benchmark for evaluating perception, cross-agent alignment, spatial reasoning, and embodied action in heterogeneous air-ground environments. It contains 13 simulated and real-world scenarios, 20 collaboration configurations, 1,221 synchronized aerial-ground observations, over 46K VQA questions, and 115 closed-loop VLN trajectories across 10 tasks. Structured object identities, coordinates, and geometric annotations support fine-grained analysis. Evaluations of over 20 proprietary, open-source, and spatial reasoning-oriented MLLMs reveal substantial challenges in alignment, reasoning, and action. Fine-tuning Qwen3.5 and LLaVA-OneVision improves in-domain performance and shows promising transfer to external benchmarks and real-world observations, highlighting the value of AirGroundBench for evaluation and capability learning.",
+      "pdf_url": "https://arxiv.org/abs/2606.28049",
       "comment": "",
       "technologies": [],
       "maturity": "early",
@@ -194,150 +175,21 @@
       "domain_applications": []
     },
     {
-      "id": "2612.31735",
-      "title": "NusaStack: An Open Zero-PyTorch Sovereign Indonesian AI Suite and NusaBench 1.0 Zero-Leakage Benchmarks",
-      "authors": [],
-      "categories": [
-        "cs.AI"
-      ],
-      "published": "2026-12-22",
-      "updated": "2026-12-22",
-      "summary": "arXiv:2612.31735v1 Announce Type: cross Abstract: Production Indonesian AI deployments across enterprises, education, law, primary care, GovTech engineering, agriculture, and public services fail systematically under off-the-shelf English-centric model stacks due to short context limits, unredacted national identifiers violating Indonesia's Personal Data Protection Law (UU PDP No. 27/2022), dialect and code-switching collapse, domain hallucination, and edge quantization instability. We present NusaStack v2.4 and NusaBench 1.0, an open-weight, zero-PyTorch 15-model sovereign Indonesian AI suite spanning 12-genre multimodal document OCR (NusaDoc v3.0: 3.01%->95.14% exact record, 99.52% field accuracy across n=432 with standalone Q4_K_M + mmproj GGUF), speech ASR/TTS (NusaVoice, NusaSpeak), UU-PDP privacy guardrails (TamengNusa: 0.9756 ONNX / 0.9967 judge F1), eight Nusantara regional varieties (NusaDialek-4B: 11.25%->70.00% register accuracy, 96.74% strict code-switch JSON), 8K Matryoshka retrieval (NusaRAG: 0.994570 cosine parity at 162.85 MB, 26.4 ms/query), six vertical 8B specialists (NusaEdu-8B 69.72%, NusaHukum-8B 68.61%, NusaMed-8B 75.83% with 100% IGD triage recall, NusaFin-8B 63.06% with 66.67% live SQLite, NusaCode-8B 48.89% v1 exec, NusaAgri-8B 60.56% v1 exact), tool-calling agents (NusaAgent-4B 99.76%, NusaAgent-8B v2), and token-level span auditing (NusaVerif: 0.9824 long-context F1, 0.0000 drop). Using sensitivity-guided DP knapsack GGUF quantization (LAMQ Tier B, 1.95 GB), 4B edge models match BF16 accuracy (99.76% at 87.65 tok/s) without the 54.98-60.77 MB/tok cold flash I/O bottleneck of 35B MoE models. We release NusaBench 1.0 (pip/CLI zero-leakage and SHA-256 parity auditor), all 18 clean-room benchmarks, 31 models, and 19 interactive Spaces openly.",
-      "pdf_url": "https://arxiv.org/abs/2612.31735",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.9,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2610.10374",
-      "title": "TaoD2C-Bench: Benchmarking MLLMs for Industrial UI Code Generation Beyond Visual Fidelity",
-      "authors": [],
-      "categories": [
-        "cs.AI"
-      ],
-      "published": "2026-12-22",
-      "updated": "2026-12-22",
-      "summary": "arXiv:2610.10374v2 Announce Type: replace-cross Abstract: A key challenge for multimodal large language models (MLLMs) is moving beyond visual recognition to constraint-aware cross-modal reasoning. This involves combining visual cues with information from other modalities to understand elements' relationships under domain-specific rules. This challenge is acutely evident in industrial design-to-code (D2C), which converts user interface (UI) designs into code and requires MLLMs to connect design images with disorganized layer metadata, infer component and layout implementation requirements, and realize them in code under target-library constraints. However, these capabilities remain insufficiently evaluated in realistic industrial settings. To fill this gap, we present TaoD2C-Bench, a benchmark for evaluating MLLMs' ability to generate UI code that satisfies implementation requirements in industrial applications. The TaoD2C dataset consists of 2,861 production designs from 17 commercial platforms with 97,652 expert annotations across four categories: Component, Group, Alignment, and Position. These annotations distinguish required constraints from permitted implementation choices. TaoD2C-Bench defines three tasks: end-to-end UI code generation, requirement inference, and requirement realization. Evaluating eight MLLMs reveals substantial gaps in generating UI code that satisfies implementation requirements, alongside distinct performance profiles in inference and realization. We further show that MLLMs' visual reconstruction ability does not necessarily imply an ability to generate code that meets these requirements. We release TaoD2C to support research on industrial UI code generation.",
-      "pdf_url": "https://arxiv.org/abs/2610.10374",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.9,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2612.01144",
-      "title": "FastCWM: Streaming Code World Models That Learn from Their Own Renders",
-      "authors": [],
-      "categories": [
-        "cs.AI"
-      ],
-      "published": "2026-12-22",
-      "updated": "2026-12-22",
-      "summary": "arXiv:2612.01144v4 Announce Type: replace-cross Abstract: Code world models combine executable scene programs with video diffusion for physically structured simulation, yet existing pipelines compile full scripts before offline rendering. Consequently, mid-stream user edits take minutes and force full prefix recomputation, while open-loop execution prevents the code policy from learning from rendered frames. We introduce FastCWM, a chunk-synchronized code world model that allows users to steer a simulation in seconds without re-rendering prefix history and learns from its own rendered feedback. At each $17$-frame causal chunk, a code agent emits compact state-transition patches $\\Delta c_t$ over explicit $3$D proxies, while a $4$-step streaming renderer synthesizes matching video frames over a sliding key-value cache so edits branch immediately from cached memory. One-to-one chunk alignment further enables render-in-the-loop learning during offline training, where physical and visual verifiers localize errors to individual patches and resample suffixes from cached states before distilling repairs into single-pass inference. Evaluated on our FastCWM-Bench suite across five rigid-body and articulated domains plus a held-out split, FastCWM runs at $0.38\\times$ real-time playback pacing ($1.85$ s per $0.71$ s chunk on five H$100$ GPUs) while keeping interactive edit latency to $3.73$ s ($4.3$ s warm start) and reaching $83.1\\%$ task success. We plan to release the model weights and source code.",
-      "pdf_url": "https://arxiv.org/abs/2612.01144",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.9,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2605.09681",
-      "title": "Forcing-KV: Hybrid KV Cache Compression for Efficient Autoregressive Video Diffusion",
+      "id": "2509.25681",
+      "title": "dVLA: Diffusion Vision-Language-Action Model with Multimodal Chain-of-Thought",
       "authors": [],
       "categories": [
         "cs.CV"
       ],
-      "published": "2026-12-22",
-      "updated": "2026-12-22",
-      "summary": "arXiv:2605.09681v2 Announce Type: replace Abstract: Autoregressive (AR) video diffusion models adopt a streaming generation framework, enabling long-horizon video generation with real-time responsiveness, as exemplified by the Self Forcing training paradigm. However, existing AR video diffusion models still suffer from significant attention complexity and severe memory overhead due to the redundant key-value (KV) caches across historical frames, which limits scalability. In this paper, we tackle this challenge by introducing KV cache compression into autoregressive video diffusion. We observe that attention heads in mainstream AR diffusion models exhibit markedly distinct attention patterns and functional roles that remain stable across samples and denoising steps. Building on our empirical study of head-wise functional specialization, we divide the attention heads into two categories: static heads, which focus on transitions across autoregressive chunks and intra-frame fidelity, and dynamic heads, which govern inter-frame motion and consistency. We then propose Forcing-KV, a hybrid KV cache compression strategy that performs structured static pruning for static heads and dynamic pruning based on segment-wise similarity for dynamic heads. While maintaining output quality, our method achieves a generation speed of over 29 frames per second on a single NVIDIA H200 GPU along with 30% cache memory reduction, delivering up to 1.35x and 1.50x speedups on LongLive and Self Forcing at 480P resolution. The efficiency gains further scale with resolution, sliding window size, and serving batch size, achieving up to \\textbf{2.82}$\\times$ at 1080P. Code and demo videos are provided at https://zju-jiyicheng.github.io/Forcing-KV-Page.",
-      "pdf_url": "https://arxiv.org/abs/2605.09681",
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "arXiv:2509.25681v2 Announce Type: replace-cross Abstract: Vision-Language-Action (VLA) models are emerging as a next-generation paradigm for robotics. We introduce dVLA, a diffusion-based VLA that leverages a multimodal chain-of-thought to unify visual perception, language reasoning, and robotic control in a single system. dVLA jointly optimizes perception, language understanding, and action under a single diffusion objective, enabling stronger cross-modal reasoning and better generalization to novel instructions and objects. For practical deployment, we mitigate inference latency by incorporating two acceleration strategies--a prefix attention mask and key-value (KV) caching--yielding up to approximately 2x speedup at test-time inference. We evaluate dVLA in both simulation and the real world: on the LIBERO benchmark it achieves state-of-the-art performance with a 96.4% average success rate, consistently surpassing both discrete and continuous action policies; on a real Franka robot, it succeeds across a diverse task suite, including a challenging bin-picking task that requires multi-step planning, demonstrating robust real-world performance. Together, these results underscore the promise of unified diffusion frameworks for practical, high-performance VLA robotics.",
+      "pdf_url": "https://arxiv.org/abs/2509.25681",
       "comment": "",
       "technologies": [],
       "maturity": "early",
       "confidence": 0.0,
-      "curator_score": 5.9,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2612.37607",
-      "title": "AttuneKV: Receiver-Aware KV-Cache Handoff for Efficient Multi-Agent Inference",
-      "authors": [
-        "Hung-Chun Lin",
-        "Ching-Lun Tai",
-        "Cheng-Yeh Chen",
-        "Yuan-Hsiang Lu",
-        "Raghupathy Sivakumar"
-      ],
-      "categories": [
-        "cs.AI",
-        "cs.CL",
-        "cs.LG"
-      ],
-      "published": "2026-12-22",
-      "updated": "2026-12-22",
-      "summary": "Multi-agent large language model (LLM) systems frequently process messages generated by other agents. When agents share a model, the sender's key-value (KV) cache can be transferred to avoid redundant prefilling, but the imported cache is context-dependent and may not match the receiver's context. Moreover, the receiver may need only part of the message during decoding. KV handoff therefore poses two receiver-side resource decisions: where to spend recomputation and which transferred entries to keep in memory. We present AttuneKV, the first KV handoff method to study how to efficiently bring both receiver time to first token (TTFT) and memory below dense prefill. AttuneKV forwards only the first receiver-side token after the message, before any recomputation. Its layerwise attention ranks message positions for recomputation, while the attention-output change induced by removing each entry ranks positions for retention. The same observation supports both decisions without forwarding the incoming message positions for selection or maintaining a persistent KV reference pool. At 12,288 incoming tokens, AttuneKV achieves a 2.92x TTFT speedup over dense prefill, 1.45x over RelayCaching, and 1.12x over CacheBlend. It also reduces KV-handoff memory by 2.0x relative to dense prefill, CacheBlend, and RelayCaching (0.75 vs. 1.50 GiB of message KV), and it avoids the persistent anchor pool of KVCOMM, which occupies about 24 GiB. On a long-message workload of about 10K input tokens, it reaches 76.95% accuracy against 77.10% for dense prefill, and across math problem solving, broad-domain knowledge evaluation, and code generation, the largest drop relative to dense prefill is 3.56 pp.",
-      "pdf_url": "https://arxiv.org/pdf/2612.37607v1",
-      "comment": "Accepted at ICLR 2027. Code: https://github.com/hungchun0201/attunekv-release",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.9,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2612.33931",
-      "title": "LawBranch: Branch-Aware Evaluation of Multi-Turn Legal Consultation",
-      "authors": [],
-      "categories": [
-        "cs.AI"
-      ],
-      "published": "2026-12-22",
-      "updated": "2026-12-22",
-      "summary": "arXiv:2612.33931v1 Announce Type: new Abstract: Large language models (LLMs) hold promise for making legal consultation more accessible. In realistic legal consultation, however, user queries are often initially underspecified and incomplete, so legal experts must ask clarification questions over multiple turns to elicit missing legal facts. Since different answers can lead to substantially different legal reasoning and advice, existing benchmarks, which typically evaluate a single fixed scenario per case and report average-case metrics, obscure failures on consequential factual branches. Meanwhile, cloud-based LLMs achieve strong performance but incur high costs and privacy risks, whereas smaller local models are more affordable yet typically lack sufficient legal-reasoning capabilities. To address these gaps, we introduce LawBranch, a branch-aware Chinese civil-law benchmark comprising 1,500 human-verified cases and 5,399 factual branches. Further analysis reveals that both clarification and advice quality degrade consistently in multi-turn dialogue, while worst-branch reliability is at least 40% lower than the corresponding average-branch metric. We therefore propose Clarification-First Edge-Cloud Collaboration (CFCol), where a cloud agent handles clarification planning and legal advice generation, while an on-device agent and a memory manager are responsible for de-identification and dialogue coordination. Across diverse cloud and edge LLM instantiations, CFCol improves both clarification and advice performance, reduces cloud cost by at least 25%, and offers privacy advantages over cloud-only deployment.",
-      "pdf_url": "https://arxiv.org/abs/2612.33931",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.7,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2612.37545",
-      "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
-      "authors": [
-        "Andrea Miele",
-        "Riccardo Tripodi",
-        "Robin Faro",
-        "Kimon Protopapas",
-        "Aurelien Lucchi",
-        "Ilija Bogunovic"
-      ],
-      "categories": [
-        "cs.LG"
-      ],
-      "published": "2026-12-22",
-      "updated": "2026-12-22",
-      "summary": "We present Basil 1B, a one-billion-parameter block diffusion language model trained from scratch to reason about mathematics, code and science. Pretraining and fine-tuning used about 89B tokens and 1,500 H200 GPU-hours on a single node, and the whole pipeline, reinforcement learning included, about $2\\times10^{21}$ FLOPs, far less than we estimate for the models we compare with. Basil uses uniform-state diffusion inside blocks of 32 tokens, a diffusion transformer whose middle layers are looped, and self-conditioning between denoising passes. After supervised fine-tuning, we post-train it with reinforcement learning, train three domain experts and merge them, rescaling each merged update so that the sum does not break the model. On four reasoning benchmarks, Basil matches diffusion models of 1.7B to 8B parameters trained with 55 to 185 times more compute, and outperforms autoregressive models of its size. Self-speculative decoders and a dedicated inference engine let it commit several tokens per forward pass: it generates about 900 tokens per second on one H200 at its best accuracy, and more than 1,400 in FP8. We describe the full recipe: the training mixtures, what each stage cost, and the role of each component.",
-      "pdf_url": "https://arxiv.org/pdf/2612.37545v1",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 5.7,
+      "curator_score": 6.0,
       "product_potential": [],
       "domain_applications": []
     },
@@ -359,31 +211,159 @@
       "curator_score": 5.7,
       "product_potential": [],
       "domain_applications": []
+    },
+    {
+      "id": "2612.39727",
+      "title": "A harness for evaluating coding agents that build surrogate models",
+      "authors": [
+        "Maxwell Bolt",
+        "Maurice Reimer",
+        "Ilias Bilionis"
+      ],
+      "categories": [
+        "cs.CE",
+        "cs.LG"
+      ],
+      "published": "2026-12-23",
+      "updated": "2026-12-23",
+      "summary": "Common engineering tasks, such as optimization and uncertainty quantification, require a large number of forward model solves and are often infeasible for expensive simulators. Approximating these simulators with machine learning surrogates pays the cost of training upfront to create an approximate model that computes a forward solve in milliseconds. Powerful reasoning large language models with coding agent software, such as Codex and Claude Code, provide the foundation to automate time-intensive scientific machine learning tasks. Evaluation of these agents needs careful consideration and formalism since an agent may choose to read its grader, reuse earlier work or score itself on data of its own choosing. Our contribution is a harness for agentic surrogate modeling, the fixed code around the agent, which we define mathematically using the category-theoretic formalism Harn. The definition states what is frozen for a fair evaluation and what may change. The task, the time limit, the isolation of each session and grading on a test set the agent never sees are frozen, and only the tooling given to the agent may change. We apply the harness to ten surrogate problems that range from tabular datasets to PDE solves. We use three levels of tooling, namely a bare coding agent, a guided agent with skills that encode surrogate modeling knowledge, and a planning agent that also has planning tools. Each problem is run ten times at each level, so that reliability is reported as a pass rate with a stated credibility. The agents deliver a passing surrogate model in 283 of the 300 sessions. Under this harness we find that coding agents are ready to take over the model-building part of the scientific machine learning expert's role on most of the problems we pose.",
+      "pdf_url": "https://arxiv.org/pdf/2612.39727v1",
+      "comment": "33 pages, 16 figures, 8 tables",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2606.28747",
+      "title": "Self-Supervised Discovery of Useful Theorems in Formal Axiomatic Systems",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "arXiv:2606.28747v2 Announce Type: replace Abstract: Artificial intelligence (AI) systems have recently advanced significantly in mathematical reasoning. Many approaches, including large language models (LLMs), use human prior knowledge from mathematical text, code, or theorem libraries. Although these approaches are highly effective in practice, it remains an open question whether an agent can autonomously discover useful theorems without human-provided theorem, proof, or training-problem data. To examine this question, we develop an agent for discovering useful theorems from axioms alone. Our self-supervised theorem-discovery agent alternates between proof search and useful-theorem extraction, using generality and low reprovability under the current policy to select reusable lemmas for further search. The agent discovers tens of thousands of theorems across three Hilbert-style propositional axiom systems, and its classical-logic instance also proves human-written benchmark problems. Providing the discovered theorems as prompt lemmas improves proof performance across multiple external LLMs on human-written and synthetic benchmarks. The benefits are larger on harder problems and persist in our evaluation with GPT-6 Astra. Qualitative examples show that both well-known and less obvious theorems can provide reusable guidance for constructing different proofs. Further experiments show that our theorem-discovery approach can be extended to first-order logic fragments. These results show that theorem discovery without human-provided theorem or problem data can reveal useful lemmas that humans did not explicitly provide.",
+      "pdf_url": "https://arxiv.org/abs/2606.28747",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2609.39382",
+      "title": "SkillFM: Generating Skills for LLM Agents via Latent Flow Matching",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "arXiv:2609.39382v2 Announce Type: replace Abstract: Textual skills provide reusable guidance for large language model agents, but existing approaches often rely on manually curated skill banks or reinforcement learning with indirect and delayed feedback. We introduce SkillFM (Skill Flow Matching), a generative framework that synthesizes task-conditioned textual skills directly without test-time skill retrieval. Our framework combines a codec for encoding and reconstructing textual skills in a continuous latent space with a conditional flow model trained using improved MeanFlow. At inference time, the learned velocity field enables single-step latent sampling, and an LLM-based decoder converts the sampled representation into textual guidance for a frozen downstream agent. We evaluate the framework on embodied tasks, question answering, and web shopping. On ALFWorld and Search-QA, our method achieves the best overall performance among the compared vector-based skill approaches. Our analyses further demonstrate that latent skill generation is an effective alternative to retrieval-based skill augmentation. Our code and training skill libraries are available at https://github.com/lulushang999/SkillFM.",
+      "pdf_url": "https://arxiv.org/abs/2609.39382",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2608.01980",
+      "title": "AdaThinkV: Adaptive Thinking for Token-Efficient Video Reasoning",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "arXiv:2608.01980v2 Announce Type: replace-cross Abstract: Chain-of-thought (CoT) reasoning can improve performance on difficult video questions but often wastes decoding tokens on simple ones. We study whether a video multimodal large language model can adapt its reasoning effort to each question. We propose AdaThinkV, an adaptive framework for video reasoning that learns whether to reason explicitly without offline difficulty labels, manually tuned confidence thresholds, or an external router. During reinforcement learning, AdaThinkV samples matched rollouts in explicit reasoning and direct answering modes for each prompt. ThinkGain estimates the prompt-level utility of explicit reasoning by balancing its accuracy gain against additional response length, providing supervision for both conditional response generation and autonomous mode selection. For difficult prompts, limited rollout exploration can yield groups in which every response is unsuccessful and accuracy rewards show little variation, providing insufficient signal for learning. We therefore introduce Variance Recovery Policy Optimization (VRPO), which retains and progressively expands these groups to recover informative signals from prompts that are difficult yet solvable. At inference, AdaThinkV selects a response mode and generates the response in a single autoregressive sequence. Across a unified suite of video reasoning evaluations, AdaThinkV achieves a mean accuracy of 40.79 with an average of 257.20 output tokens, outperforming the strongest evaluated adaptive baseline by 2.98 points while using 22.7% fewer tokens. Project page: https://trilarflagz.github.io/AdaThinkV/",
+      "pdf_url": "https://arxiv.org/abs/2608.01980",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2608.06865",
+      "title": "Multi-Agent Forensic Reasoning for Generalizable Deepfake Video Detection",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "arXiv:2608.06865v2 Announce Type: replace-cross Abstract: The malicious use of generative artificial intelligence to create highly realistic deepfake videos raises serious ethical concerns and poses substantial challenges to AI safety. However, existing deepfake video benchmarks provide limited coverage of recent synthesis methods and generally lack reliable fine-grained textual annotations. Meanwhile, conventional detectors and multimodal large language models (MLLMs), whether operating as a single model or relying on a single analytical perspective, often fail to capture subtle forgery artifacts, limiting their generalization to emerging AI-generated methods. To address these limitations, we introduce FaceVid-Forensics-100K, a large-scale deepfake video dataset comprising 100,000 videos and spanning 33 synthesis methods across face swapping, face reenactment, and entire-face synthesis, including recent generators such as Seedance 2.0. The dataset provides fine-grained textual annotations of visual observations and verdict-consistent forensic explanations, automatically synthesized through a multi-model aggregation and conflict-resolution pipeline powered by advanced MLLMs. Building on this benchmark, we propose a multi-agent forensic reasoning framework that employs four specialized domain-expert agents to independently analyze forgery cues from four perspectives: texture, lighting, motion, and physics. A judge agent then reconciles their reports to produce a final prediction together with an explanation. Extensive out-of-domain evaluations show that, despite being composed entirely of small open-source MLLMs, our framework outperforms all methods, including closed-source GPT and Gemini models, across all reported metrics on this benchmark.",
+      "pdf_url": "https://arxiv.org/abs/2608.06865",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.35449",
+      "title": "DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "arXiv:2612.35449v2 Announce Type: replace-cross Abstract: Agentic robotics extends the capabilities of vision-language models (VLMs) from the digital realm to the physical world. However, directly relying on VLMs for physical execution often incurs high computational overhead and leads to open-loop control, which is particularly problematic in dexterous manipulation. We advocate for a two-level architecture for agentic dexterous manipulation, with a general-purpose VLM for semantic reasoning and an embodied foundation model for reactive physical control, and instantiate the latter as a Dexterous World-Language-Action (DexWLA) model. We design DexWLA around three core capabilities: (i) multi-granularity instruction following with diverse linguistic and visual prompts, (ii) heterogeneous data integration, from egocentric videos to teleoperated tactile recordings, and (iii) omni-world modeling with privileged information about physical dynamics across modalities. We also develop an agentic harness to connect DexWLA with the VLM through multimodal prompts and a critic, for real-time human-robot interaction and closed-loop recovery. As we scale egocentric video pre-training to 32k hours, DexWLA shows a more favorable scaling law on dexterous hand tasks than on parallel-jaw gripper tasks, with success rate gains 2.4x as large under matched downstream supervision. In simulation, DexWLA achieves state-of-the-art results on MoMaInf Kitchen10 with the 22-DoF Sharpa W01 hand, as well as Bench2Dex, DexJoCo, and RoboCasa-GR1. On the real-world Sharpa North platform, DexWLA runs at 25 Hz, achieves 65% zero-shot success rate on 10 diverse tasks, and outperforms the strongest baselines by up to 35% on 6 contact-rich tasks after fine-tuning. Our agentic system reacts to user interruptions in 146.6 ms on average. In a puzzle game with external disturbances, it completes 92.1% of puzzles, whereas a Code as Policy baseline completes only 55.6%.",
+      "pdf_url": "https://arxiv.org/abs/2612.35449",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.38425",
+      "title": "One Image, Parallel Decisions: Structured Querying for Zero-Shot Multi-Label Recognition",
+      "authors": [],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "arXiv:2612.38425v1 Announce Type: new Abstract: Generative multimodal large language models (MLLMs) combine visual understanding with language-conditioned reasoning, offering considerable potential for zero-shot multi-label recognition. However, their generative interface does not naturally provide scores for multiple non-exclusive categories: label generation may omit candidates, while independent class-wise querying repeatedly processes shared context. We propose Structured Parallel Querying (SPQ), an inference framework that organizes class-presence questions as isolated suffixes over a shared visual and instructional prefix. class-isolated attention and aligned positions preserve the context of standalone queries, enabling parallel Yes/No scoring without autoregressive answer generation. We systematically evaluate SPQ across MLLM families and scales, examining recognition performance, component interactions, computational scalability, and sensitivity to input resolution and answer verbalizers. Category-level and qualitative analyses reveal pronounced advantages on several categories associated with small objects, alongside backbone- and dataset-dependent limitations. We further investigate parameter-efficient fine-tuning using only seen-category supervision and evaluate its transfer to unseen categories. Together, these experiments establish SPQ as a practical interface for studying and exploiting the potential of generative MLLMs in zero-shot multi-label recognition.",
+      "pdf_url": "https://arxiv.org/abs/2612.38425",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
     }
   ],
   "technologies": [
     {
-      "name": "Multi-Agent",
-      "papers": 1,
-      "maturity": "early",
-      "confidence": 0.5,
-      "trend": "emerging",
-      "applications": [
-        "general AI"
-      ]
-    },
-    {
-      "name": "RAG",
-      "papers": 1,
-      "maturity": "early",
-      "confidence": 0.5,
-      "trend": "emerging",
-      "applications": [
-        "general AI"
-      ]
-    },
-    {
       "name": "RL",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Multimodal",
       "papers": 1,
       "maturity": "early",
       "confidence": 0.5,
@@ -403,7 +383,7 @@
       ]
     },
     {
-      "name": "KV Cache",
+      "name": "Vision-Language",
       "papers": 1,
       "maturity": "early",
       "confidence": 0.5,
@@ -413,7 +393,17 @@
       ]
     },
     {
-      "name": "Autoregressive",
+      "name": "Self-Supervised",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "Multi-Agent",
       "papers": 1,
       "maturity": "early",
       "confidence": 0.5,
