@@ -1,10 +1,10 @@
 {
   "meta": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "papers_tracked": 15,
-    "technologies_discovered": 6,
+    "technologies_discovered": 7,
     "opportunities_identified": 0,
-    "last_update": "2026-12-24 12:43 UTC",
+    "last_update": "2026-12-25 12:30 UTC",
     "backend": "llm7",
     "model": "Research Curator v1"
   },
@@ -13,17 +13,17 @@
     {
       "id": "new_technologies",
       "title": "New Technologies",
-      "value": "6",
+      "value": "7",
       "label": "discovered this scan",
-      "detail": "RL, Multimodal, Diffusion, Vision-Language, Self-Supervised, Multi-Agent",
+      "detail": "RL, Multimodal, Diffusion, Vision-Language, ViT, Self-Supervised, Multi-Agent",
       "color": "accent"
     },
     {
       "id": "emerging_trends",
       "title": "Emerging Trends",
-      "value": "6",
+      "value": "7",
       "label": "active trend clusters",
-      "detail": "RL, Multimodal, Diffusion, Vision-Language, Self-Supervised",
+      "detail": "RL, Multimodal, Diffusion, Vision-Language, ViT",
       "color": "green"
     },
     {
@@ -53,7 +53,7 @@
     {
       "id": "most_innovative",
       "title": "Most Innovative",
-      "value": "6",
+      "value": "7",
       "label": "early-stage technologies",
       "detail": "",
       "color": "blue"
@@ -90,44 +90,6 @@
       "updated": "2026-12-22",
       "summary": "arXiv:2611.21003v2 Announce Type: replace Abstract: We present K2-Horizon, a fleet of six fully open language models, from a 0.9B dense model to a 375B-A23B MoE, built for general-purpose reasoning and agentic work across math and science, software engineering, deep research, office automation, and beyond. The models lead or are competitive with strong open models of their size on agentic and coding benchmarks. On the modeling side, to strengthen reasoning, we introduce Mixture-of-Value Attention (MoVA), applying MoE to attention value projections, and softplus attention gating, a more flexible, theoretically motivated gate. Our 36B-A4B model uses both and nearly matches a 32B dense model trained on the same data, with one-seventh the active parameters. We also introduce Uno, lossless diffusion adapters that speed up decoding by up to 2.2x without a separate draft model. Our release follows the LLM360 definition of open source for transparency and reproducibility: the full development history, including intermediate checkpoints from every training stage, pre-training data, training logs, and all training, evaluation, and infrastructure code, notably our production-scale xLLM framework for dense and MoE training and the RL360 reinforcement-learning stack. Beyond the data itself, we release and document in detail every pipeline that built it, the part of model development that open releases most rarely disclose. These pipelines produced roughly 10T synthetic pre-training tokens, showing that synthetic data can be a major ingredient of pre-training at scale. Four of the models share one 22T-token pre-training corpus and recipe, revealing consistent scaling behavior and enabling controlled studies of scale and sparsity. All artifacts are available at https://ifm.ai/k2/",
       "pdf_url": "https://arxiv.org/abs/2611.21003",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 6.0,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2612.30158",
-      "title": "Harnessing Frontier Models for Closed-Loop Driving",
-      "authors": [],
-      "categories": [
-        "cs.AI"
-      ],
-      "published": "2026-12-21",
-      "updated": "2026-12-21",
-      "summary": "arXiv:2612.30158v1 Announce Type: new Abstract: Edge cases that induce driving policy failures in simulation can reveal what a policy needs to learn, but often do not provide the expert demonstrations needed to facilitate learning. Common approaches acquire these demonstrations either through reinforcement learning, which requires expensive per-scenario training, or human annotation, which is costly to scale. We instead propose to use the world knowledge and reasoning of frontier models to fill this gap: an agentic driving harness built on top of a multimodal foundation model which serves as a general-purpose solver for challenging scenarios that lack expert trajectories. Our framework, DriveTutor, equips a frontier model with generalized driving skills to reason about difficult situations and execute trajectories in closed-loop simulation. As frontier models are too costly to run onboard, we distill these trajectories and the agent's accompanying reasoning into a compact vision-language-action model that runs without the agent at inference. The DriveTutor harness enables Claude Opus 5.5 to improve from 15.8% to 65.3% completion rate on a held-out subset of HUGSIM, and from 27.9 to 69.0 in HD-Score, when compared against a naive baseline harness. Fine-tuning ReCogDrive on DriveTutor's expert trajectories and reasoning captions yields 51.2 HD-Score, versus 18.2 when fine-tuning on logged human driving. DriveTutor thus offers a scalable path from identifying rare failures to generating the demonstrations needed to learn from them. We will publicly release all code and models to support further research.",
-      "pdf_url": "https://arxiv.org/abs/2612.30158",
-      "comment": "",
-      "technologies": [],
-      "maturity": "early",
-      "confidence": 0.0,
-      "curator_score": 6.0,
-      "product_potential": [],
-      "domain_applications": []
-    },
-    {
-      "id": "2609.26052",
-      "title": "Optimizing Denoising Trajectories in dLLMs: A Lightweight Evolutionary Heuristic Approach",
-      "authors": [],
-      "categories": [
-        "cs.CL"
-      ],
-      "published": "2026-12-21",
-      "updated": "2026-12-21",
-      "summary": "arXiv:2609.26052v2 Announce Type: replace Abstract: Diffusion Large Language Models (dLLMs) decode tokens in parallel, making generation quality highly sensitive to the inference-time denoising scheduler. Conventional confidence-based schedulers suffer from EOS Overflow and Proximal Bias, where premature end-of-sequence predictions distort decoding. Through attention analysis, we observe that high-confidence EOS predictions co-occur with weak attention to valid context, showing why confidence alone can mislead position selection. Coverage analysis further reveals that individual confidence and attention heuristics solve partially distinct questions, indicating that no single metric suffices across decoding states. Motivated by these findings, we propose a lightweight multi-signal scheduler that combines confidence, multi-layer valid attention, and positional features with a simple three-layer MLP of only 393 parameters, making it, to our knowledge, the most lightweight learning-based scheduler for dLLMs. We optimize this compact scorer directly on final-answer accuracy with CMA-ES while keeping the dLLM backbone frozen. Across LLaDA and Dream on four reasoning and planning benchmarks, our method achieves the highest accuracy in most evaluated scenarios, with the largest improvements under tight denoising budgets while adding only 5.1% to 6.6% of total runtime as scheduling overhead. Due to company policy, we regret that we cannot release our code.",
-      "pdf_url": "https://arxiv.org/abs/2609.26052",
       "comment": "",
       "technologies": [],
       "maturity": "early",
@@ -194,45 +156,63 @@
       "domain_applications": []
     },
     {
-      "id": "2612.36490",
-      "title": "Are You an Agent? MAC-Layer Detection of LLM-Agent Traffic with O-RAN dApps",
-      "authors": [],
-      "categories": [
-        "cs.AI"
+      "id": "2612.41332",
+      "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
+      "authors": [
+        "Yuchi Wang",
+        "Xinyu Fang",
+        "Rongyao Fang",
+        "Tiancheng Gu",
+        "Weihao Yu",
+        "Xilin Wei",
+        "Yizhou Wang",
+        "Dayiheng Liu",
+        "Hongsheng Li",
+        "Shuai Bai"
       ],
-      "published": "2026-12-23",
-      "updated": "2026-12-23",
-      "summary": "arXiv:2612.36490v1 Announce Type: new Abstract: Large Language Model (LLM) agents are a new kind of traffic source: they autonomously chain model calls and tool invocations, with no human in the loop between steps. A Radio Access Network (RAN) that recognizes this traffic could handle it with specific policies (e.g., dedicated scheduling or slicing). However, packet encryption, such as Encrypted Client Hello and DNS over HTTPS, prevents the gNB from using payload or server names for traffic classification. Nevertheless, the signature of an agent lies in its reasoning loop, which reacts to each response within milliseconds. Within the RAN, this rhythm is visible in the activity of the gNB at the level of individual MAC Protocol Data Units (PDUs), but is lost in the aggregated KPIs exported to O-RAN xApps. To capture it, we make two contributions. First, we implement in OpenAirInterface a custom E3 service model that streams one record per MAC PDU to an O-RAN dApp. Second, we design a dApp that classifies the traffic of each User Equipment (UE) as agent or non-agent in real time. To evaluate the dApp, we build a traffic dataset of live agents solving GAIA tasks, human chatbot sessions and Android applications. We compare four classifiers: XGBoost and a Multilayer Perceptron relying on handcrafted traffic statistics, and a Convolutional Neural Network (CNN) and a Transformer learning temporal patterns. With 30 s observation windows and a 5% false positive rate, the CNN achieves the highest detection rate (98.5%) and is the most robust to background traffic, maintaining a detection rate of 85.3% even at the highest background traffic intensity. XGBoost, instead, is the most robust to radio channel degradation, maintaining a detection rate above 87%. All four classifiers complete feature extraction and inference in less than 5 ms on a single CPU core, meeting the 10 ms real-time budget of dApps.",
-      "pdf_url": "https://arxiv.org/abs/2612.36490",
-      "comment": "",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.CV"
+      ],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Multimodal large language models are increasingly deployed as agents for professional work, making it essential to evaluate whether advances in their capabilities translate into reliable completion of workflows traditionally carried out by human experts. We study this question through computer-aided design (CAD), a representative productivity domain that demands visual-spatial reasoning and long-horizon tool use while providing explicit constraints for reliable evaluation. However, existing CAD benchmarks largely focus on simple parts and isolated operations, leaving complete professional workflows underexplored. We therefore introduce CADFlow, a benchmark of 130 professional CAD assignments spanning five domains, from mechanical design and architecture to circuit and PCB design. Each assignment pairs a detailed engineering brief with heterogeneous materials, such as drawings, specifications, and existing native CAD projects, requiring agents to coordinate interdependent operations in native CAD environments to deliver a coherent design. To evaluate these open-ended deliverables, we combine programmatic checks of explicit constraints with independent agent inspection, scoring functional correctness, engineering quality, and visual quality separately. Experiments across twelve frontier (M)LLMs show that even the strongest agent reaches only 71.93 out of 100, and most score below 50. While current models can often construct plausible basic geometry, they struggle to maintain coherence across long-horizon workflows and satisfy professional assembly and manufacturing requirements.",
+      "pdf_url": "https://arxiv.org/pdf/2612.41332v1",
+      "comment": "Project Page: https://cadflowbench.github.io/",
       "technologies": [],
       "maturity": "early",
       "confidence": 0.0,
-      "curator_score": 5.7,
+      "curator_score": 6.0,
       "product_potential": [],
       "domain_applications": []
     },
     {
-      "id": "2612.39727",
-      "title": "A harness for evaluating coding agents that build surrogate models",
+      "id": "2612.41068",
+      "title": "Plan Where You Can Predict: Continuous Visual Semantics for Video Generation",
       "authors": [
-        "Maxwell Bolt",
-        "Maurice Reimer",
-        "Ilias Bilionis"
+        "Ye Tian",
+        "Chao Tang",
+        "Qingyu Shi",
+        "Wanggui He",
+        "Mushui Liu",
+        "Aixi Zhang",
+        "Jason Li",
+        "Hao Jiang",
+        "Yunhai Tong"
       ],
       "categories": [
-        "cs.CE",
-        "cs.LG"
+        "cs.CV"
       ],
-      "published": "2026-12-23",
-      "updated": "2026-12-23",
-      "summary": "Common engineering tasks, such as optimization and uncertainty quantification, require a large number of forward model solves and are often infeasible for expensive simulators. Approximating these simulators with machine learning surrogates pays the cost of training upfront to create an approximate model that computes a forward solve in milliseconds. Powerful reasoning large language models with coding agent software, such as Codex and Claude Code, provide the foundation to automate time-intensive scientific machine learning tasks. Evaluation of these agents needs careful consideration and formalism since an agent may choose to read its grader, reuse earlier work or score itself on data of its own choosing. Our contribution is a harness for agentic surrogate modeling, the fixed code around the agent, which we define mathematically using the category-theoretic formalism Harn. The definition states what is frozen for a fair evaluation and what may change. The task, the time limit, the isolation of each session and grading on a test set the agent never sees are frozen, and only the tooling given to the agent may change. We apply the harness to ten surrogate problems that range from tabular datasets to PDE solves. We use three levels of tooling, namely a bare coding agent, a guided agent with skills that encode surrogate modeling knowledge, and a planning agent that also has planning tools. Each problem is run ten times at each level, so that reliability is reported as a pass rate with a stated credibility. The agents deliver a passing surrogate model in 283 of the 300 sessions. Under this harness we find that coding agents are ready to take over the model-building part of the scientific machine learning expert's role on most of the problems we pose.",
-      "pdf_url": "https://arxiv.org/pdf/2612.39727v1",
-      "comment": "33 pages, 16 figures, 8 tables",
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "summary": "Text-to-video diffusion models rely on prompts that often leave scene layout and motion underspecified. We propose Prax, a framework where a multimodal large language model (MLLM) autoregressively predicts continuous visual tokens as direct conditioning for a video diffusion transformer. This direct interface avoids both quantization error and secondary MLLM re-encoding. Our key observation is that high-dimensional vision features provide strong oracle guidance, yet lose much of that benefit when predicted from text. We therefore learn a compact channel bottleneck to trade minimal oracle fidelity for much stronger predictability. Within this space, teacher forcing trains on reference histories, whereas inference relies on sampled predictions. Perturbing training histories narrows this gap, but fixed reference targets may conflict with valid choices in the altered history. We therefore introduce History-Adaptive Supervision (HAS), which shifts the next-group target by the preceding group's feature residual, preserving the local reference increment. We further introduce Temporal Semantic Alignment (TSA) to couple sampling noise across groups and inject temporal positions into cross-attention, and post-train the predictor with rewards on synthesized videos. With a 5B synthesizer, Prax reaches 82.83 Semantic Score and 27.93 Overall Consistency on VBench. It also extends naturally to instruction-guided video editing, achieving 3.26 on OpenVE-Bench and remaining competitive with several larger unified models.",
+      "pdf_url": "https://arxiv.org/pdf/2612.41068v1",
+      "comment": "27 pages, 17 figures. Project page: https://multimedia-semantic-analytics-lab.github.io/Prax/ | Code: https://github.com/Multimedia-Semantic-Analytics-Lab/Prax | Models: https://huggingface.co/tyfeld/Prax",
       "technologies": [],
       "maturity": "early",
       "confidence": 0.0,
-      "curator_score": 5.7,
+      "curator_score": 6.0,
       "product_potential": [],
       "domain_applications": []
     },
@@ -349,6 +329,44 @@
       "curator_score": 5.7,
       "product_potential": [],
       "domain_applications": []
+    },
+    {
+      "id": "2511.06804",
+      "title": "AgentSUMO: An Agentic Framework for Interactive Simulation Scenario Generation in SUMO via Large Language Models",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "summary": "arXiv:2511.06804v2 Announce Type: replace-cross Abstract: Traffic simulation is an established tool for evaluating transportation interventions, yet platforms such as Simulation of Urban MObility (SUMO) remain confined to domain experts. Large Language Model (LLM) integrations lower this barrier through natural-language commands, but they automate SUMO operation rather than support the decision process of urban stakeholders, which requires translating an abstract policy objective into a valid scenario, comparing alternatives, and interpreting outcomes. We present AgentSUMO, an open-source agentic framework that turns SUMO into a decision-support workflow through natural-language dialogue and direct map interaction. A reasoning layer governed by an Interactive Planning Protocol (IPP) identifies missing parameters and clarifies them with the user before any tool runs. An execution layer integrates simulation, result storage, and configuration editing under the Model Context Protocol. An interaction layer provides geospatial visualization, simulation replay, and database-driven scenario comparison. Two ablation studies on Seoul and Manhattan networks evaluate these design choices. With the IPP, the agent sought clarification in all 20 sessions. Without it, the agent never asked and assumed defaults, in one session simulating an 80% electric vehicle share against an intended 30%. SQLite-backed queries answered 95% of human-verified questions on simulation results, versus 35 to 40% for file access. In a case study of post-event traffic near Madison Square Garden, the agent translated an open-ended congestion goal into a comparison of signal-control policies. Green Wave improved vehicle, corridor, and network indicators, while Webster improved the network mean but raised corridor density by 24%. These results indicate that the reliability of LLM-mediated simulation depends on architectural design, not on the language model alone.",
+      "pdf_url": "https://arxiv.org/abs/2511.06804",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
+    },
+    {
+      "id": "2612.33287",
+      "title": "Generative Co-Evolution: Rethinking Weakly-Supervised Video Highlight Detection in the MLLM Era",
+      "authors": [],
+      "categories": [
+        "cs.AI"
+      ],
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "summary": "arXiv:2612.33287v2 Announce Type: replace-cross Abstract: Weakly-supervised video highlight detection (WSVHD) aims to localize highlight moments using only video-level labels. While Multimodal Large Language Models (MLLMs) possess strong reasoning capabilities, adapting them to WSVHD remains underexplored and is severely bottlenecked by sparse supervision and complex topic semantics. Conventional supervised fine-tuning (SFT) struggles under this signal scarcity, whereas semi-supervised approaches are constrained by static unlabeled datasets and laborious manual curation that stall rapid model iteration. To address this problem, we introduce a novel generative-adversarial post-training framework that drives MLLM performance improvement for WSVHD without human-curated unlabeled data. Rather than relying on isolated multiple instance learning, we introduce a generative model that co-evolves with the MLLM using an efficient video synthesis tool. Through parameter updates guided by Group Relative Policy Optimization (GRPO), the generative model moves beyond a static data generator and synthesizes realistic, topic-relevant training video clips to increase the MLLM's discriminative capability for WSVHD. Extensive experiments demonstrate that our co-evolutionary paradigm consistently outperforms standard supervised fine-tuning and classical semi-supervised learning, establishing new state-of-the-art performance for WSVHD across three public benchmarks. Code will be made publicly available.",
+      "pdf_url": "https://arxiv.org/abs/2612.33287",
+      "comment": "",
+      "technologies": [],
+      "maturity": "early",
+      "confidence": 0.0,
+      "curator_score": 5.7,
+      "product_potential": [],
+      "domain_applications": []
     }
   ],
   "technologies": [
@@ -384,6 +402,16 @@
     },
     {
       "name": "Vision-Language",
+      "papers": 1,
+      "maturity": "early",
+      "confidence": 0.5,
+      "trend": "emerging",
+      "applications": [
+        "general AI"
+      ]
+    },
+    {
+      "name": "ViT",
       "papers": 1,
       "maturity": "early",
       "confidence": 0.5,
