@@ -1,7 +1,7 @@
 /* Shared whole-page translation for the GitHub Pages site.
  *
  * Ported from the browser app's in-place translation engine
- * (app RN: pageTranslationScript.ts + usePageTranslation.ts + translationService.ts).
+ * (RN app: pageTranslationScript.ts + usePageTranslation.ts + translationService.ts).
  *
  * How it works:
  *  - A fixed globe button (top-right) opens a small menu: English (default/off),
