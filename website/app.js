@@ -26,7 +26,7 @@ const state = {
     trendingMode: 'bootstrap',
     selectedRepoId: null,
     starHistoryMap: null,
-    mobileView: localStorage.getItem('mobileView') === 'true',
+    mobileView: localStorage.getItem('mobileView') === 'true' || window.innerWidth < 720,
     drawerHistory: [],
 };
 
